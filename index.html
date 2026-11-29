@@ -110,6 +110,10 @@ const today=()=>ymd(new Date());
 $("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola Sensi Kings, quiero consultar una cita");
 $("svl").innerHTML=SV.map(s=>`<div class="sv"><span>${esc(s[0])}</span><b>S/ ${s[1]}</b></div>`).join("");
 
+const NTFY="sensikings-ba6jukpf16hsmp6l";
+function notify(title,msg){
+  try{fetch("https://ntfy.sh/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({topic:NTFY,title:title,message:msg,tags:["scissors"]})}).catch(()=>{})}catch(e){}
+}
 let user=null,isAdmin=false,tab="res",mode="login";
 const S={svc:0,date:today(),hour:null,taken:{},mine:[],adm:[],sales:[],adate:today(),msg:"",err:false};
 
@@ -149,6 +153,7 @@ function render(){
   }
   let h=`<div class="tabs"><button class="tab ${tab==="res"?"on":""}" data-t="res">Reservar</button><button class="tab ${tab==="mis"?"on":""}" data-t="mis">Mis citas</button>${isAdmin?`<button class="tab ${tab==="adm"?"on":""}" data-t="adm">Agenda</button><button class="tab ${tab==="ven"?"on":""}" data-t="ven">Ventas</button>`:""}</div>`;
   if(user.email===ADMIN&&!user.emailVerified)h+=`<div class="card"><b>Verifica tu correo de administrador</b><p class="mut">Te enviamos un mensaje a ${esc(user.email)}. Ábrelo, toca el enlace y luego pulsa el botón.</p><button class="btn s" data-a="ver">Ya verifiqué</button> <button class="btn o s" data-a="resend">Reenviar correo</button></div>`;
+  if(S.wal)h+=`<div class="card"><b>Último paso: avisa a la barbería</b><p class="mut">Toca el botón y luego <b>Enviar</b> en WhatsApp para que el barbero reciba tu cita al instante.</p><a class="btn" href="${S.wal}" target="_blank" rel="noopener">Enviar aviso por WhatsApp</a> <button class="btn o s" data-a="xwa">Cerrar</button></div>`;
   h+=`<div class="msg ${S.err?"e":""}">${esc(S.msg)}</div>`;
   if(tab==="res")h+=viewRes();else if(tab==="mis")h+=viewMis();else if(tab==="adm"&&isAdmin)h+=viewAdm();else if(tab==="ven"&&isAdmin)h+=viewVen();
   a.innerHTML=h;
@@ -208,7 +213,9 @@ function csv(name,rows){
 }
 async function cancelB(id){
   if(!confirm("¿Cancelar esta cita?"))return;
+  const bk=S.mine.find(x=>x.id===id)||S.adm.find(x=>x.id===id)||{};
   try{const b=db.batch();b.delete(db.doc("bookings/"+id));b.delete(db.doc("slots/"+id));await b.commit();say("Cita cancelada.");
+  notify("Cita cancelada",(bk.name||"Un cliente")+" · "+(bk.service||"")+" · "+(bk.date||id.split("_")[0])+" a las "+hlabel(+id.split("_")[1])+".");
   await loadSlots();if(tab==="adm")await loadAdm();else await loadMine()}catch(e){say(errTxt(e),1);render()}
 }
 
@@ -239,8 +246,12 @@ document.addEventListener("click",async e=>{
     const b=db.batch();
     b.set(db.doc("bookings/"+id),{uid:user.uid,name:user.displayName||"",phone:p,email:user.email,service:s[0],price:s[1],date:S.date,hour:h,ts:firebase.firestore.FieldValue.serverTimestamp()});
     b.set(db.doc("slots/"+id),{uid:user.uid,date:S.date,hour:h});
-    await b.commit();S.hour=null;say("¡Cita confirmada! "+S.date+" a las "+hlabel(h)+".");await loadSlots();await loadMine();tab="mis";render();
+    await b.commit();S.hour=null;
+    S.wal="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola Sensi Kings, soy "+(user.displayName||"un cliente")+". Reservé: "+s[0]+" (S/ "+s[1]+") el "+S.date+" a las "+hlabel(h)+".");
+    notify("Nueva cita",(user.displayName||"Un cliente")+" reservó "+s[0]+" (S/ "+s[1]+") el "+S.date+" a las "+hlabel(h)+".");
+    say("¡Cita confirmada! "+S.date+" a las "+hlabel(h)+".");await loadSlots();await loadMine();tab="mis";render();
   }
+  else if(a==="xwa"){S.wal="";render()}
   else if(a==="cancel")await cancelB(t.dataset.id);
   else if(a==="sale"){
     const p=$("vp").value.trim(),q=+$("vq").value,r=+$("vr").value;
