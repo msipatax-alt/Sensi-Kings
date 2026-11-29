@@ -65,6 +65,23 @@ h1 span{text-shadow:0 0 12px #b6ff3c,0 0 34px #b6ff3c99,0 0 70px #b6ff3c55;anima
 .tab.on,.hr.on{box-shadow:0 0 14px #b6ff3caa}
 input:focus,select:focus{box-shadow:0 0 14px #b6ff3c88}
 .sv b,.tot{text-shadow:0 0 10px #b6ff3c99}
+/* ===== Asesor de Estilo IA Sensi Kings ===== */
+.ai-btn{position:fixed;right:16px;bottom:calc(72px + env(safe-area-inset-bottom,0));background:var(--card);color:var(--tx);border:1px solid #b6ff3c88;border-radius:99px;padding:10px 16px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 6px 20px #0009,0 0 14px #b6ff3c33;z-index:9}
+.ai-box{position:fixed;right:16px;bottom:calc(124px + env(safe-area-inset-bottom,0));width:min(365px,calc(100vw - 32px));max-height:74vh;display:none;flex-direction:column;background:#101518f5;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #b6ff3c66;border-radius:20px;box-shadow:0 12px 32px #000b,0 0 22px #b6ff3c26;z-index:10;overflow:hidden}
+.ai-box.open{display:flex}
+.ai-hd{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);font-weight:700}
+.ai-hd span b{color:var(--g)}
+.ai-x{background:transparent;border:0;color:var(--mut);font-size:18px;cursor:pointer;padding:2px 6px}
+.ai-msgs{padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;flex:1}
+.ai-m{padding:9px 12px;border-radius:14px;font-size:13.5px;max-width:90%;white-space:pre-line}
+.ai-m.bot{background:#0b0f11;border:1px solid var(--line);align-self:flex-start}
+.ai-m.usr{background:var(--g);color:#0a1200;font-weight:600;align-self:flex-end}
+.ai-cta{margin-top:8px;display:inline-block;background:var(--g);color:#0a1200;border:0;border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer}
+.ai-q{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px}
+.ai-chip{background:#0b0f11;border:1px solid #b6ff3c55;color:var(--tx);border-radius:99px;padding:6px 11px;font-size:12px;cursor:pointer}
+.ai-chip:hover,.ai-chip:active{background:var(--g);color:#0a1200;font-weight:700}
+.ai-in{display:flex;gap:6px;padding:10px 12px;border-top:1px solid var(--line)}
+.ai-in input{padding:9px 11px;font-size:14px;border-radius:10px}
 @media (prefers-reduced-motion:reduce){.glow,h1 span{animation:none}#flo{display:none}}
 </style>
 </head>
@@ -83,6 +100,16 @@ input:focus,select:focus{box-shadow:0 0 14px #b6ff3c88}
 <div id="app"></div>
 <footer>© Sensi Kings · Citas de 1 hora</footer>
 </div>
+<button class="ai-btn" id="aiToggle" type="button" aria-expanded="false">Asesor IA</button>
+<aside class="ai-box" id="aiBox" aria-label="Asesor de estilo Sensi Kings">
+  <div class="ai-hd"><span>Asesor IA <b>Sensi Kings</b></span><button class="ai-x" id="aiClose" type="button" aria-label="Cerrar">✕</button></div>
+  <div class="ai-msgs" id="aiMsgs"></div>
+  <div class="ai-q" id="aiChips"></div>
+  <form class="ai-in" id="aiForm">
+    <input id="aiInput" type="text" placeholder="Escribe o toca una opción..." autocomplete="off">
+    <button class="btn s" type="submit">Enviar</button>
+  </form>
+</aside>
 <a class="wa" id="wa" target="_blank" rel="noopener">WhatsApp</a>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -208,8 +235,9 @@ async function loadSales(){
   render();
 }
 function csv(name,rows){
-  const t=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\n");
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+t],{type:"text/csv"}));a.download=name;a.click();
+  const t=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("
+");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+t],{type:"text/csv"}));a.download=name;a.click();
 }
 async function cancelB(id){
   if(!confirm("¿Cancelar esta cita?"))return;
@@ -270,6 +298,170 @@ document.addEventListener("change",e=>{
   if(e.target.id==="ad"){S.adate=e.target.value||today();loadAdm()}
 });
 render();
+
+/* ===== Asesor de estilo y asistente virtual (sin costo ni API keys) ===== */
+(function(){
+  const box=$("aiBox"),btn=$("aiToggle"),closeBtn=$("aiClose"),msgs=$("aiMsgs"),chips=$("aiChips"),form=$("aiForm"),inp=$("aiInput");
+  const HOME_CHIPS=["¿Qué corte me va?","Precios","Horarios","Cómo reservar"];
+  const FACES=["Ovalado","Redondo","Cuadrado","Alargado","Diamante"];
+  const HAIRS=["Lacio","Ondulado","Rizado / Afro","Poco cabello / Entradas"];
+  const EXTRAS=["Solo corte clásico","Corte moderno / Fade","Corte + Barba","Full (Corte + Barba + Cejas)"];
+  const quiz={step:0,face:"",hair:"",extra:""};
+
+  function setChips(list){
+    chips.innerHTML=list.map(q=>`<button type="button" class="ai-chip">${esc(q)}</button>`).join("");
+  }
+  function addMsg(txt,who,ctaSvcIdx){
+    const d=document.createElement("div");
+    d.className="ai-m "+(who||"bot");
+    d.textContent=txt;
+    if(typeof ctaSvcIdx==="number"){
+      const b=document.createElement("button");
+      b.type="button";
+      b.className="ai-cta";
+      b.textContent="Elegir "+SV[ctaSvcIdx][0]+" (S/ "+SV[ctaSvcIdx][1]+")";
+      b.addEventListener("click",()=>{
+        S.svc=ctaSvcIdx;
+        if(user)tab="res";
+        render();
+        box.classList.remove("open");
+        btn.setAttribute("aria-expanded","false");
+        document.getElementById("app")?.scrollIntoView({behavior:"smooth"});
+      });
+      d.appendChild(document.createElement("br"));
+      d.appendChild(b);
+    }
+    msgs.appendChild(d);
+    msgs.scrollTop=msgs.scrollHeight;
+  }
+
+  function startQuiz(){
+    quiz.step=1;quiz.face="";quiz.hair="";quiz.extra="";
+    addMsg("¡Vamos a encontrar tu corte ideal! Primero dime: ¿qué tipo de rostro tienes?\n\n• Ovalado: proporciones equilibradas\n• Redondo: mejillas llenas y mentón suave\n• Cuadrado: mandíbula marcada\n• Alargado: frente y mentón más largos\n• Diamante: pómulos anchos y mentón fino","bot");
+    setChips(FACES);
+  }
+
+  function buildRecommendation(){
+    const f=quiz.face,h=quiz.hair,ex=quiz.extra;
+    let styleName="",why="",svcIdx=1;
+
+    if(f.includes("redondo")){
+      styleName="High Fade o Mid Fade con volumen arriba (Pompadour / Quiff)";
+      why="Al tener rostro redondo, bajar bien los lados con un degradado y dejar volumen arriba alarga visualmente tu cara.";
+    }else if(f.includes("cuadrado")){
+      styleName="Low Fade texturizado o Buzz Cut / Crop";
+      why="Tu mandíbula marcada ya tiene mucha fuerza; un degradado bajo o textura arriba equilibra tus facciones sin endurecerlas de más.";
+    }else if(f.includes("alargado")){
+      styleName="Corte clásico a tijera o Taper Fade con flequillo/textura";
+      why="En rostros alargados conviene no rapar demasiado alto los costados para dar armonía horizontal.";
+    }else if(f.includes("diamante")){
+      styleName="Mid Fade con flequillo texturizado o Fringe";
+      why="Suaviza los pómulos anchos y aporta volumen equilibrado en la frente.";
+    }else{
+      styleName="Mid Fade versátil, Taper Fade o Corte Clásico";
+      why="El rostro ovalado es el más proporcionado: te queda bien casi cualquier estilo, desde un fade limpio hasta un clásico elegante.";
+    }
+
+    if(h.includes("rizado")||h.includes("afro")){
+      styleName+=" + definición de rizos/esponja";
+      why+=" En cabello rizado/afro el contraste entre laterales limpios y textura natural arriba luce impecable.";
+    }else if(h.includes("poco")||h.includes("entrada")){
+      styleName="Buzz Cut con Low/Mid Fade o Crop corto texturizado";
+      why+=" Llevarlo corto y degradado disimula las entradas y da un aspecto mucho más limpio y denso.";
+    }else if(h.includes("ondulado")){
+      why+=" Tu onda natural ayuda a dar movimiento arriba sin esfuerzo.";
+    }
+
+    if(ex.includes("full")||ex.includes("cejas")){
+      svcIdx=6;
+    }else if(ex.includes("barba")){
+      svcIdx=2;
+    }else if(ex.includes("clásico")||ex.includes("clasico")){
+      svcIdx=0;
+    }else{
+      svcIdx=1;
+    }
+
+    quiz.step=0;
+    addMsg("✨ Tu recomendación personalizada:\n\n• Estilo ideal: "+styleName+"\n• Por qué te queda bien: "+why+"\n• Servicio recomendado: "+SV[svcIdx][0]+" (S/ "+SV[svcIdx][1]+")","bot",svcIdx);
+    setChips(["Probar otro estilo",...HOME_CHIPS]);
+  }
+
+  function handleInput(q){
+    const raw=q.trim();
+    if(!raw)return;
+    addMsg(raw,"usr");
+    const s=raw.toLowerCase();
+
+    if(s.includes("cancelar asesoria")||s.includes("salir")){
+      quiz.step=0;
+      addMsg("Asesoría reiniciada. ¿En qué más te ayudo?","bot");
+      setChips(HOME_CHIPS);
+      return;
+    }
+
+    if(quiz.step===1){
+      quiz.face=s;
+      quiz.step=2;
+      addMsg("Perfecto ("+raw+"). Ahora dime: ¿qué tipo de cabello tienes?","bot");
+      setChips(HAIRS);
+      return;
+    }
+    if(quiz.step===2){
+      quiz.hair=s;
+      quiz.step=3;
+      addMsg("Anotado. Por último, ¿qué acabado prefieres hoy?","bot");
+      setChips(EXTRAS);
+      return;
+    }
+    if(quiz.step===3){
+      quiz.extra=s;
+      buildRecommendation();
+      return;
+    }
+
+    if(s.includes("que corte")||s.includes("qué corte")||s.includes("me va")||s.includes("recomienda")||s.includes("estilo")||s.includes("rostro")||s.includes("otro estilo")){
+      startQuiz();
+      return;
+    }
+    if(s.includes("precio")||s.includes("costo")||s.includes("cuanto")||s.includes("cuánto")||s.includes("servicio")){
+      addMsg("Servicios y precios de Sensi Kings:\n"+SV.map(x=>"• "+x[0]+": S/ "+x[1]).join("\n")+"\n\nCada cita dura 1 hora.","bot");
+      setChips(HOME_CHIPS);
+      return;
+    }
+    if(s.includes("hora")||s.includes("abierto")||s.includes("cierran")){
+      addMsg("Atendemos todos los días de 6:00 a. m. a 11:00 p. m. (turnos desde las "+hlabel(H0)+" hasta las "+hlabel(H1)+").","bot");
+      setChips(HOME_CHIPS);
+      return;
+    }
+    if(s.includes("reservar")||s.includes("cita")||s.includes("turno")){
+      if(user){tab="res";render();}
+      document.getElementById("app")?.scrollIntoView({behavior:"smooth"});
+      addMsg(user
+        ? "Ya tienes sesión iniciada. Elige servicio, fecha y hora en Reservar y toca Confirmar cita."
+        : "Inicia sesión o regístrate en el panel de abajo, elige servicio, fecha y hora, y confirma tu cita.","bot");
+      setChips(HOME_CHIPS);
+      return;
+    }
+    if(s.includes("cancel")){
+      if(user){tab="mis";render();document.getElementById("app")?.scrollIntoView({behavior:"smooth"});}
+      addMsg(user?"Te llevé a 'Mis citas' para que canceles el turno que quieras.":"Inicia sesión y entra a 'Mis citas' para cancelar tu turno.","bot");
+      setChips(HOME_CHIPS);
+      return;
+    }
+
+    addMsg("Soy tu asesor de Sensi Kings. Puedo ayudarte a descubrir qué corte te queda mejor según tu rostro y cabello, o darte precios y horarios.","bot");
+    setChips(HOME_CHIPS);
+  }
+
+  addMsg("¡Hola! Soy el asesor de estilo de Sensi Kings. ¿Quieres que te recomiende el corte ideal según tu rostro y cabello, o consultar precios y horarios?","bot");
+  setChips(HOME_CHIPS);
+
+  chips.addEventListener("click",e=>{const c=e.target.closest(".ai-chip");if(c)handleInput(c.textContent)});
+  form.addEventListener("submit",e=>{e.preventDefault();const v=inp.value;inp.value="";handleInput(v)});
+  btn.addEventListener("click",()=>{const open=box.classList.toggle("open");btn.setAttribute("aria-expanded",String(open));if(open)inp.focus()});
+  closeBtn.addEventListener("click",()=>{box.classList.remove("open");btn.setAttribute("aria-expanded","false")});
+})();
 
 /* ===== Partículas blancas, negras y verdes ===== */
 (function(){
