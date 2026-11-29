@@ -142,7 +142,7 @@ function notify(title,msg){
   try{fetch("https://ntfy.sh/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({topic:NTFY,title:title,message:msg,tags:["scissors"]})}).catch(()=>{})}catch(e){}
 }
 let user=null,isAdmin=false,tab="res",mode="login";
-const S={svc:0,date:today(),hour:null,taken:{},mine:[],adm:[],sales:[],adate:today(),msg:"",err:false};
+const S={svc:0,date:today(),hour:null,taken:{},mine:[],adm:[],sales:[],adate:today(),msg:"",err:false,wal:""};
 
 function say(m,e){S.msg=m;S.err=!!e}
 function errTxt(e){
@@ -159,7 +159,7 @@ function errTxt(e){
 
 auth.onAuthStateChanged(async u=>{
   user=u;isAdmin=!!u&&u.email===ADMIN&&u.emailVerified;
-  if(u){await u.reload().catch(()=>{});user=auth.currentUser;isAdmin=user.email===ADMIN&&user.emailVerified}
+  if(u){await u.reload().catch(()=>{});user=auth.currentUser;isAdmin=!!user&&user.email===ADMIN&&user.emailVerified}
   say("");render();
   if(user){await loadSlots();await loadMine()}
 });
@@ -180,7 +180,7 @@ function render(){
   }
   let h=`<div class="tabs"><button class="tab ${tab==="res"?"on":""}" data-t="res">Reservar</button><button class="tab ${tab==="mis"?"on":""}" data-t="mis">Mis citas</button>${isAdmin?`<button class="tab ${tab==="adm"?"on":""}" data-t="adm">Agenda</button><button class="tab ${tab==="ven"?"on":""}" data-t="ven">Ventas</button>`:""}</div>`;
   if(user.email===ADMIN&&!user.emailVerified)h+=`<div class="card"><b>Verifica tu correo de administrador</b><p class="mut">Te enviamos un mensaje a ${esc(user.email)}. Ábrelo, toca el enlace y luego pulsa el botón.</p><button class="btn s" data-a="ver">Ya verifiqué</button> <button class="btn o s" data-a="resend">Reenviar correo</button></div>`;
-  if(S.wal)h+=`<div class="card"><b>Último paso: avisa a la barbería</b><p class="mut">Toca el botón y luego <b>Enviar</b> en WhatsApp para que el barbero reciba tu cita al instante.</p><a class="btn" href="${S.wal}" target="_blank" rel="noopener">Enviar aviso por WhatsApp</a> <button class="btn o s" data-a="xwa">Cerrar</button></div>`;
+  if(S.wal)h+=`<div class="card"><b>Último paso: avisa a la barbería</b><p class="mut">Toca el botón y luego <b>Enviar</b> en WhatsApp para que el barbero reciba tu cita al instante.</p><a class="btn" href="${esc(S.wal)}" target="_blank" rel="noopener">Enviar aviso por WhatsApp</a> <button class="btn o s" data-a="xwa">Cerrar</button></div>`;
   h+=`<div class="msg ${S.err?"e":""}">${esc(S.msg)}</div>`;
   if(tab==="res")h+=viewRes();else if(tab==="mis")h+=viewMis();else if(tab==="adm"&&isAdmin)h+=viewAdm();else if(tab==="ven"&&isAdmin)h+=viewVen();
   a.innerHTML=h;
@@ -197,13 +197,13 @@ function viewRes(){
   <button class="btn" data-a="book" ${S.hour==null?"disabled":""}>Confirmar cita</button></div>`;
 }
 function viewMis(){
-  return `<div class="card"><h2>Mis citas</h2>${S.mine.length?S.mine.map(b=>`<div class="row"><div>${esc(b.service)} · S/ ${b.price}<small>${esc(b.date)} · ${hlabel(b.hour)}</small></div><button class="btn o s" data-a="cancel" data-id="${b.id}">Cancelar</button></div>`).join(""):'<p class="mut">No tienes citas próximas.</p>'}</div>`;
+  return `<div class="card"><h2>Mis citas</h2>${S.mine.length?S.mine.map(b=>`<div class="row"><div>${esc(b.service)} · S/ ${b.price}<small>${esc(b.date)} · ${hlabel(b.hour)}</small></div><button class="btn o s" data-a="cancel" data-id="${esc(b.id)}">Cancelar</button></div>`).join(""):'<p class="mut">No tienes citas próximas.</p>'}</div>`;
 }
 function viewAdm(){
   const t=S.adm.reduce((a,b)=>a+b.price,0);
   return `<div class="card"><h2>Agenda del día</h2><div class="grid"><div><label>Fecha</label><input id="ad" type="date" value="${S.adate}"></div></div>
   <p class="mut">${S.adm.length} citas · S/ ${t}</p>
-  ${S.adm.length?S.adm.map(b=>`<div class="row"><div><b>${hlabel(b.hour)}</b> · ${esc(b.name)}<small>${esc(b.service)} · S/ ${b.price} · <a class="l" href="https://wa.me/51${esc(String(b.phone).replace(/\D/g,"").replace(/^51/,""))}" target="_blank" rel="noopener">${esc(b.phone)}</a></small></div><button class="btn o s" data-a="cancel" data-id="${b.id}">Cancelar</button></div>`).join(""):'<p class="mut">Sin citas este día.</p>'}
+  ${S.adm.length?S.adm.map(b=>`<div class="row"><div><b>${hlabel(b.hour)}</b> · ${esc(b.name)}<small>${esc(b.service)} · S/ ${b.price} · <a class="l" href="https://wa.me/51${esc(String(b.phone).replace(/\D/g,"").replace(/^51/,""))}" target="_blank" rel="noopener">${esc(b.phone)}</a></small></div><button class="btn o s" data-a="cancel" data-id="${esc(b.id)}">Cancelar</button></div>`).join(""):'<p class="mut">Sin citas este día.</p>'}
   <p><button class="btn o s" data-a="csvb">Exportar agenda (CSV)</button></p></div>`;
 }
 function viewVen(){
@@ -213,7 +213,7 @@ function viewVen(){
   <div><label>Precio (S/)</label><input id="vr" type="number" min="0" step="0.5"></div><div><label>Cliente</label><input id="vc"></div></div>
   <p><button class="btn" data-a="sale">Guardar venta</button></p></div>
   <div class="card"><div class="row"><h2 style="margin:0">Últimas ventas</h2><div class="tot">S/ ${t.toFixed(2)}</div></div>
-  ${S.sales.map(s=>`<div class="row"><div>${esc(s.product)} × ${s.qty}<small>${esc(s.client||"Sin cliente")} · ${esc(s.date)}</small></div><div><b>${(s.qty*s.price).toFixed(2)}</b> <button class="btn o s" data-a="dsale" data-id="${s.id}">✕</button></div></div>`).join("")||'<p class="mut">Aún no hay ventas.</p>'}
+  ${S.sales.map(s=>`<div class="row"><div>${esc(s.product)} × ${s.qty}<small>${esc(s.client||"Sin cliente")} · ${esc(s.date)}</small></div><div><b>${(s.qty*s.price).toFixed(2)}</b> <button class="btn o s" data-a="dsale" data-id="${esc(s.id)}">✕</button></div></div>`).join("")||'<p class="mut">Aún no hay ventas.</p>'}
   <p><button class="btn o s" data-a="csvv">Exportar ventas (CSV)</button></p></div>`;
 }
 
@@ -223,7 +223,7 @@ async function loadSlots(){
 }
 async function loadMine(){
   try{const q=await db.collection("bookings").where("uid","==",user.uid).get();
-  S.mine=q.docs.map(d=>({id:d.id,...d.data()})).filter(b=>b.date>=today()).sort((a,b)=>(a.date+pad(a.hour)).localeCompare(b.date+pad(b.hour)))}catch(e){say(errTxt(e),1)}
+  S.mine=q.docs.map(d=>({id:d.id,...d.data()})).filter(b=>b.date>=today()).sort((a,b)=>(a.date+pad(a.hour)).localeCompare(b.date+pad(a.hour)))}catch(e){say(errTxt(e),1)}
   render();
 }
 async function loadAdm(){
@@ -235,9 +235,8 @@ async function loadSales(){
   render();
 }
 function csv(name,rows){
-  const t=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("
-");
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+t],{type:"text/csv"}));a.download=name;a.click();
+  const t=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+t],{type:"text/csv"}));a.download=name;a.click();
 }
 async function cancelB(id){
   if(!confirm("¿Cancelar esta cita?"))return;
@@ -266,7 +265,7 @@ document.addEventListener("click",async e=>{
   }
   else if(a==="reset"){const em=$("re").value.trim();if(!em){say("Escribe tu correo arriba.",1);render();return}await auth.sendPasswordResetEmail(em);say("Te enviamos un correo para cambiar la contraseña.");render()}
   else if(a==="out"){await auth.signOut();tab="res"}
-  else if(a==="ver"){await user.reload();await user.getIdToken(true);user=auth.currentUser;isAdmin=user.email===ADMIN&&user.emailVerified;say(isAdmin?"Administrador activado.":"Aún no está verificado.",!isAdmin);render()}
+  else if(a==="ver"){await user.reload();await user.getIdToken(true);user=auth.currentUser;isAdmin=!!user&&user.email===ADMIN&&user.emailVerified;say(isAdmin?"Administrador activado.":"Aún no está verificado.",!isAdmin);render()}
   else if(a==="resend"){await user.sendEmailVerification();say("Correo reenviado.");render()}
   else if(a==="book"){
     const s=SV[S.svc],h=S.hour,id=S.date+"_"+pad(h);
