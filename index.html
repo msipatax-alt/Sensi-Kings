@@ -65,24 +65,230 @@ h1 span{text-shadow:0 0 12px #b6ff3c,0 0 34px #b6ff3c99,0 0 70px #b6ff3c55;anima
 .tab.on,.hr.on{box-shadow:0 0 14px #b6ff3caa}
 input:focus,select:focus{box-shadow:0 0 14px #b6ff3c88}
 .sv b,.tot{text-shadow:0 0 10px #b6ff3c99}
-/* ===== Asesor de Estilo IA Sensi Kings ===== */
-.ai-btn{position:fixed;right:16px;bottom:calc(72px + env(safe-area-inset-bottom,0));background:var(--card);color:var(--tx);border:1px solid #b6ff3c88;border-radius:99px;padding:10px 16px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 6px 20px #0009,0 0 14px #b6ff3c33;z-index:9}
-.ai-box{position:fixed;right:16px;bottom:calc(124px + env(safe-area-inset-bottom,0));width:min(365px,calc(100vw - 32px));max-height:74vh;display:none;flex-direction:column;background:#101518f5;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #b6ff3c66;border-radius:20px;box-shadow:0 12px 32px #000b,0 0 22px #b6ff3c26;z-index:10;overflow:hidden}
-.ai-box.open{display:flex}
-.ai-hd{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);font-weight:700}
-.ai-hd span b{color:var(--g)}
-.ai-x{background:transparent;border:0;color:var(--mut);font-size:18px;cursor:pointer;padding:2px 6px}
-.ai-msgs{padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;flex:1}
-.ai-m{padding:9px 12px;border-radius:14px;font-size:13.5px;max-width:90%;white-space:pre-line}
-.ai-m.bot{background:#0b0f11;border:1px solid var(--line);align-self:flex-start}
-.ai-m.usr{background:var(--g);color:#0a1200;font-weight:600;align-self:flex-end}
-.ai-cta{margin-top:8px;display:inline-block;background:var(--g);color:#0a1200;border:0;border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer}
-.ai-q{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px}
-.ai-chip{background:#0b0f11;border:1px solid #b6ff3c55;color:var(--tx);border-radius:99px;padding:6px 11px;font-size:12px;cursor:pointer}
-.ai-chip:hover,.ai-chip:active{background:var(--g);color:#0a1200;font-weight:700}
-.ai-in{display:flex;gap:6px;padding:10px 12px;border-top:1px solid var(--line)}
-.ai-in input{padding:9px 11px;font-size:14px;border-radius:10px}
-@media (prefers-reduced-motion:reduce){.glow,h1 span{animation:none}#flo{display:none}}
+
+/* ===== Escenario independiente del Asesor IA (otro espacio, otros colores) ===== */
+.ai-btn{position:fixed;right:16px;bottom:calc(72px + env(safe-area-inset-bottom,0));background:linear-gradient(135deg,#2a0944,#ff2e93);color:#fff;border:1px solid #ff79c6;border-radius:99px;padding:10px 16px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 6px 22px #000b,0 0 16px #ff2e9388;z-index:9}
+body.ai-active .w,
+body.ai-active .wa,
+body.ai-active .ai-btn,
+body.ai-active #fx,
+body.ai-active #flo,
+body.ai-active .glow{display:none!important}
+
+.ai-stage{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  display:none;
+  flex-direction:column;
+  background:
+    radial-gradient(760px 440px at 88% -8%,rgba(255,46,147,.28) 0%,transparent 60%),
+    radial-gradient(640px 420px at 8% 105%,rgba(0,229,255,.22) 0%,transparent 62%),
+    linear-gradient(180deg,#0c0716 0%,#140924 55%,#090d1a 100%);
+  color:#f7f4ff;
+  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
+  overflow:hidden;
+}
+.ai-stage.open{display:flex}
+
+.ai-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:14px 16px;
+  border-bottom:1px solid rgba(255,121,198,.28);
+  background:rgba(16,8,30,.78);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+.ai-brand{font-weight:800;font-size:17px;letter-spacing:.2px}
+.ai-brand b{color:#ff5cc8;text-shadow:0 0 12px rgba(255,92,200,.75)}
+.ai-brand small{display:block;font-size:11.5px;font-weight:500;color:#8be9fd}
+
+.ai-back{
+  background:rgba(0,229,255,.14);
+  color:#e6fbff;
+  border:1px solid rgba(0,229,255,.55);
+  border-radius:99px;
+  padding:9px 16px;
+  font-weight:700;
+  font-size:13.5px;
+  cursor:pointer;
+  box-shadow:0 0 16px rgba(0,229,255,.25);
+  white-space:nowrap;
+}
+.ai-back:hover,.ai-back:active{background:#00e5ff;color:#05131a}
+
+.ai-wrap{
+  width:min(760px,100%);
+  margin:0 auto;
+  padding:14px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  flex:1;
+  min-height:0;
+}
+
+.ai-hero-card{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:12px 14px;
+  border-radius:20px;
+  background:rgba(27,13,48,.85);
+  border:1px solid rgba(255,92,200,.42);
+  box-shadow:0 8px 26px rgba(0,0,0,.45),inset 0 0 20px rgba(255,92,200,.12);
+  overflow:visible;
+}
+.skull-stage{
+  position:relative;
+  width:84px;
+  height:92px;
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.skull-avatar{
+  width:78px;
+  height:86px;
+  flex:0 0 auto;
+  filter:drop-shadow(0 0 12px rgba(255,92,200,.45));
+  transition:transform .25s ease,filter .25s ease;
+  transform-origin:50% 65%;
+}
+.skull-hand{
+  transform-box:fill-box;
+  transform-origin:100% 65%;
+  opacity:0;
+  transform:translate(16px,10px) rotate(12deg);
+  transition:opacity .22s ease,transform .28s cubic-bezier(.22,1.25,.36,1);
+}
+.skull-stage.touching-face .skull-hand{
+  opacity:1;
+  animation:faceTouch .95s ease-in-out 2;
+}
+.skull-stage.touching-face .skull-avatar{
+  animation:skullTilt .95s ease-in-out 2;
+  filter:drop-shadow(0 0 16px rgba(0,229,255,.75));
+}
+.skull-stage.shooting-bullets .skull-avatar{
+  animation:recoil .22s ease-out 4;
+  filter:drop-shadow(0 0 18px rgba(255,214,70,.85));
+}
+
+@keyframes faceTouch{
+  0%{opacity:0;transform:translate(18px,10px) rotate(14deg)}
+  25%{opacity:1;transform:translate(-6px,-5px) rotate(-6deg)}
+  55%{opacity:1;transform:translate(-10px,-2px) rotate(-10deg)}
+  80%{opacity:1;transform:translate(-5px,-4px) rotate(-5deg)}
+  100%{opacity:0;transform:translate(16px,10px) rotate(12deg)}
+}
+@keyframes skullTilt{
+  0%,100%{transform:rotate(0deg) scale(1)}
+  35%{transform:rotate(7deg) scale(1.03)}
+  65%{transform:rotate(5deg) scale(1.02)}
+}
+@keyframes recoil{
+  0%{transform:translateX(0) rotate(0)}
+  45%{transform:translateX(-6px) rotate(-4deg)}
+  100%{transform:translateX(0) rotate(0)}
+}
+
+.bullet-fx{
+  position:absolute;
+  left:66px;
+  top:47px;
+  width:14px;
+  height:6px;
+  border-radius:3px 99px 99px 3px;
+  background:linear-gradient(90deg,#ff5cc8,#ffd84d 65%,#ffffff);
+  box-shadow:0 0 10px #ffd84d,0 0 18px #ff49ab;
+  pointer-events:none;
+  z-index:20;
+  animation:bulletFly var(--dur,.68s) cubic-bezier(.16,.84,.44,1) forwards;
+}
+@keyframes bulletFly{
+  0%{opacity:1;transform:translate(0,0) scale(1) rotate(var(--ang,0deg))}
+  85%{opacity:1}
+  100%{opacity:0;transform:translate(var(--dx,260px),var(--dy,-18px)) scale(.85) rotate(var(--ang,0deg))}
+}
+
+.ai-hero-txt h2{margin:0 0 4px;font-size:18px;color:#fff}
+.ai-hero-txt h2 span{color:#ff5cc8}
+.ai-hero-txt p{margin:0;font-size:13px;color:#c7bde0}
+
+.ai-msgs{
+  padding:14px;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  flex:1;
+  min-height:140px;
+  border-radius:20px;
+  background:rgba(12,7,23,.72);
+  border:1px solid rgba(139,233,253,.22);
+}
+.ai-m{padding:10px 13px;border-radius:15px;font-size:14px;max-width:90%;white-space:pre-line;line-height:1.45}
+.ai-m.bot{background:#1b102e;border:1px solid rgba(255,121,198,.35);color:#f7f4ff;align-self:flex-start}
+.ai-m.usr{background:linear-gradient(135deg,#ff3ea5,#00e5ff);color:#080814;font-weight:700;align-self:flex-end}
+.ai-cta{
+  margin-top:8px;
+  display:inline-block;
+  background:#00e5ff;
+  color:#06131a;
+  border:0;
+  border-radius:99px;
+  padding:7px 14px;
+  font-size:12.5px;
+  font-weight:800;
+  cursor:pointer;
+  box-shadow:0 0 14px rgba(0,229,255,.45);
+}
+
+.ai-q{display:flex;flex-wrap:wrap;gap:7px}
+.ai-chip{
+  background:#1a0f2c;
+  border:1px solid rgba(255,121,198,.5);
+  color:#f5efff;
+  border-radius:99px;
+  padding:7px 12px;
+  font-size:12.5px;
+  cursor:pointer;
+}
+.ai-chip:hover,.ai-chip:active{background:#ff49ab;color:#0b0514;border-color:#ff49ab;font-weight:700}
+
+.ai-in{
+  display:flex;
+  gap:8px;
+  padding:10px 12px;
+  border-radius:16px;
+  background:rgba(20,10,36,.92);
+  border:1px solid rgba(255,121,198,.35);
+}
+.ai-in input{
+  padding:10px 12px;
+  font-size:15px;
+  border-radius:12px;
+  background:#0b0614;
+  border-color:rgba(139,233,253,.35);
+  color:#fff;
+}
+.ai-in input:focus{outline:2px solid #00e5ff;border-color:transparent;box-shadow:0 0 12px rgba(0,229,255,.55)}
+.ai-send{
+  background:#ff49ab;
+  color:#0b0514;
+  box-shadow:0 0 14px rgba(255,73,171,.55);
+}
+
+@media (prefers-reduced-motion:reduce){
+  .glow,h1 span,.skull-hand,.skull-avatar,.bullet-fx{animation:none!important}
+  #flo{display:none}
+}
 </style>
 </head>
 <body>
@@ -100,16 +306,80 @@ input:focus,select:focus{box-shadow:0 0 14px #b6ff3c88}
 <div id="app"></div>
 <footer>© Sensi Kings · Citas de 1 hora</footer>
 </div>
+
 <button class="ai-btn" id="aiToggle" type="button" aria-expanded="false">Asesor IA</button>
-<aside class="ai-box" id="aiBox" aria-label="Asesor de estilo Sensi Kings">
-  <div class="ai-hd"><span>Asesor IA <b>Sensi Kings</b></span><button class="ai-x" id="aiClose" type="button" aria-label="Cerrar">✕</button></div>
-  <div class="ai-msgs" id="aiMsgs"></div>
-  <div class="ai-q" id="aiChips"></div>
-  <form class="ai-in" id="aiForm">
-    <input id="aiInput" type="text" placeholder="Escribe o toca una opción..." autocomplete="off">
-    <button class="btn s" type="submit">Enviar</button>
-  </form>
-</aside>
+
+<!-- Espacio independiente del Asesor IA -->
+<section class="ai-stage" id="aiBox" aria-label="Sala Asesor de estilo Sensi Kings" aria-hidden="true">
+  <header class="ai-top">
+    <div class="ai-brand">SALA IA · <b>SENSI KINGS</b><small>Estudio de Estilo · Modo Alterno</small></div>
+    <button class="ai-back" id="aiClose" type="button">← Regresar</button>
+  </header>
+
+  <div class="ai-wrap">
+    <div class="ai-hero-card" id="aiHeroCard">
+      <div class="skull-stage" id="skullStage">
+        <!-- Personaje: Calavera con Buzz Cut y ropa de barbero -->
+        <svg class="skull-avatar" viewBox="0 0 120 132" role="img" aria-label="Calavera barbero con buzz cut y delantal">
+          <defs>
+            <linearGradient id="buzzGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ff49ab"/>
+              <stop offset="100%" stop-color="#00e5ff"/>
+            </linearGradient>
+            <linearGradient id="apronGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#22123b"/>
+              <stop offset="100%" stop-color="#110920"/>
+            </linearGradient>
+          </defs>
+          <!-- Ropa / Delantal de barbero -->
+          <path d="M24 128 L30 88 Q60 78 90 88 L96 128 Z" fill="url(#apronGrad)" stroke="#ff5cc8" stroke-width="2.4"/>
+          <!-- Tirantes del delantal -->
+          <path d="M39 87 L45 64 M81 87 L75 64" stroke="#00e5ff" stroke-width="3.2" stroke-linecap="round"/>
+          <!-- Bolsillo de barbero con peine y tijera -->
+          <rect x="43" y="98" width="34" height="22" rx="5" fill="#170b2b" stroke="#8be9fd" stroke-width="1.8"/>
+          <path d="M51 105 L51 116 M55 105 L55 116 M59 105 L59 116" stroke="#ff5cc8" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="68" cy="105" r="2.3" fill="none" stroke="#00e5ff" stroke-width="1.6"/>
+          <circle cx="68" cy="112" r="2.3" fill="none" stroke="#00e5ff" stroke-width="1.6"/>
+          <path d="M69.5 107 L74 110 L69.5 111" fill="none" stroke="#00e5ff" stroke-width="1.5" stroke-linejoin="round"/>
+          <!-- Cuello -->
+          <rect x="51" y="60" width="18" height="14" rx="4" fill="#e8e4f3" stroke="#1b102e" stroke-width="2"/>
+          <!-- Buzz Cut (rapado uniforme texturizado + línea de fade) -->
+          <path d="M31 40 Q31 15 60 15 Q89 15 89 40 Q89 27 60 27 Q31 27 31 40 Z" fill="url(#buzzGrad)" stroke="#090612" stroke-width="2"/>
+          <path d="M36 22 L39 27 M46 18 L47 26 M56 16 L56 26 M64 16 L64 26 M74 18 L73 26 M84 22 L81 27" stroke="#090612" stroke-width="1.5" stroke-linecap="round" opacity=".75"/>
+          <!-- Cráneo -->
+          <path d="M31 38 Q31 25 60 25 Q89 25 89 38 Q91 53 81 60 L77 67 L43 67 L39 60 Q29 53 31 38 Z" fill="#f5f2fc" stroke="#190e2c" stroke-width="2.4"/>
+          <!-- Cuencas de ojos -->
+          <circle cx="47" cy="46" r="8.2" fill="#140924"/>
+          <circle cx="73" cy="46" r="8.2" fill="#140924"/>
+          <circle cx="46" cy="45" r="2.5" fill="#00e5ff"/>
+          <circle cx="72" cy="45" r="2.5" fill="#ff49ab"/>
+          <!-- Nariz nasal -->
+          <path d="M60 49 L56.5 56.5 L63.5 56.5 Z" fill="#140924"/>
+          <!-- Dientes de calavera -->
+          <path d="M47 61 L47 67 M53.5 61 L53.5 67 M60 61 L60 67 M66.5 61 L66.5 67 M73 61 L73 67" stroke="#190e2c" stroke-width="2"/>
+          <!-- Mano/guante que toca la cara -->
+          <g class="skull-hand">
+            <path d="M96 76 Q84 62 74 53" fill="none" stroke="#ff5cc8" stroke-width="4.5" stroke-linecap="round"/>
+            <ellipse cx="72" cy="51" rx="7" ry="5.5" transform="rotate(-24 72 51)" fill="#00e5ff" stroke="#140924" stroke-width="2"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="ai-hero-txt">
+        <h2>Calavera <span>Barber IA</span></h2>
+        <p>Buzz cut limpio, delantal listo. Dime tu rostro y cabello para recomendarte el corte ideal.</p>
+      </div>
+    </div>
+
+    <div class="ai-msgs" id="aiMsgs"></div>
+    <div class="ai-q" id="aiChips"></div>
+    <form class="ai-in" id="aiForm">
+      <input id="aiInput" type="text" placeholder="Escribe o toca una opción..." autocomplete="off">
+      <button class="btn s ai-send" type="submit">Enviar</button>
+    </form>
+  </div>
+</section>
+
 <a class="wa" id="wa" target="_blank" rel="noopener">WhatsApp</a>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -298,14 +568,65 @@ document.addEventListener("change",e=>{
 });
 render();
 
-/* ===== Asesor de estilo y asistente virtual (sin costo ni API keys) ===== */
+/* ===== Sala independiente del Asesor de Estilo IA ===== */
 (function(){
   const box=$("aiBox"),btn=$("aiToggle"),closeBtn=$("aiClose"),msgs=$("aiMsgs"),chips=$("aiChips"),form=$("aiForm"),inp=$("aiInput");
+  const skullStage=$("skullStage"),heroCard=$("aiHeroCard");
   const HOME_CHIPS=["¿Qué corte me va?","Precios","Horarios","Cómo reservar"];
   const FACES=["Ovalado","Redondo","Cuadrado","Alargado","Diamante"];
   const HAIRS=["Lacio","Ondulado","Rizado / Afro","Poco cabello / Entradas"];
   const EXTRAS=["Solo corte clásico","Corte moderno / Fade","Corte + Barba","Full (Corte + Barba + Cejas)"];
   const quiz={step:0,face:"",hair:"",extra:""};
+
+  function triggerFaceTouch(){
+    if(!skullStage)return;
+    skullStage.classList.remove("touching-face");
+    void skullStage.offsetWidth;
+    skullStage.classList.add("touching-face");
+    clearTimeout(triggerFaceTouch._t);
+    triggerFaceTouch._t=setTimeout(()=>skullStage.classList.remove("touching-face"),2000);
+  }
+
+  function triggerBullets(){
+    if(!skullStage||!heroCard)return;
+    skullStage.classList.remove("shooting-bullets");
+    void skullStage.offsetWidth;
+    skullStage.classList.add("shooting-bullets");
+    clearTimeout(triggerBullets._t);
+    triggerBullets._t=setTimeout(()=>skullStage.classList.remove("shooting-bullets"),1000);
+
+    const cardRect=heroCard.getBoundingClientRect();
+    const maxDx=Math.max(140,cardRect.width-95);
+    for(let i=0;i<7;i++){
+      setTimeout(()=>{
+        const b=document.createElement("span");
+        b.className="bullet-fx";
+        const dy=((Math.random()-.5)*46).toFixed(0)+"px";
+        const ang=((Math.random()-.5)*14).toFixed(1)+"deg";
+        b.style.setProperty("--dx",maxDx+"px");
+        b.style.setProperty("--dy",dy);
+        b.style.setProperty("--ang",ang);
+        b.style.setProperty("--dur",(0.58+Math.random()*0.25).toFixed(2)+"s");
+        heroCard.appendChild(b);
+        b.addEventListener("animationend",()=>b.remove());
+      },i*115);
+    }
+  }
+
+  function openRoom(){
+    box.classList.add("open");
+    box.setAttribute("aria-hidden","false");
+    document.body.classList.add("ai-active");
+    btn.setAttribute("aria-expanded","true");
+    window.scrollTo(0,0);
+    inp.focus();
+  }
+  function closeRoom(){
+    box.classList.remove("open");
+    box.setAttribute("aria-hidden","true");
+    document.body.classList.remove("ai-active");
+    btn.setAttribute("aria-expanded","false");
+  }
 
   function setChips(list){
     chips.innerHTML=list.map(q=>`<button type="button" class="ai-chip">${esc(q)}</button>`).join("");
@@ -323,8 +644,7 @@ render();
         S.svc=ctaSvcIdx;
         if(user)tab="res";
         render();
-        box.classList.remove("open");
-        btn.setAttribute("aria-expanded","false");
+        closeRoom();
         document.getElementById("app")?.scrollIntoView({behavior:"smooth"});
       });
       d.appendChild(document.createElement("br"));
@@ -336,6 +656,7 @@ render();
 
   function startQuiz(){
     quiz.step=1;quiz.face="";quiz.hair="";quiz.extra="";
+    triggerFaceTouch();
     addMsg("¡Vamos a encontrar tu corte ideal! Primero dime: ¿qué tipo de rostro tienes?\n\n• Ovalado: proporciones equilibradas\n• Redondo: mejillas llenas y mentón suave\n• Cuadrado: mandíbula marcada\n• Alargado: frente y mentón más largos\n• Diamante: pómulos anchos y mentón fino","bot");
     setChips(FACES);
   }
@@ -402,6 +723,7 @@ render();
     if(quiz.step===1){
       quiz.face=s;
       quiz.step=2;
+      triggerFaceTouch();
       addMsg("Perfecto ("+raw+"). Ahora dime: ¿qué tipo de cabello tienes?","bot");
       setChips(HAIRS);
       return;
@@ -424,6 +746,7 @@ render();
       return;
     }
     if(s.includes("precio")||s.includes("costo")||s.includes("cuanto")||s.includes("cuánto")||s.includes("servicio")){
+      triggerBullets();
       addMsg("Servicios y precios de Sensi Kings:\n"+SV.map(x=>"• "+x[0]+": S/ "+x[1]).join("\n")+"\n\nCada cita dura 1 hora.","bot");
       setChips(HOME_CHIPS);
       return;
@@ -435,31 +758,29 @@ render();
     }
     if(s.includes("reservar")||s.includes("cita")||s.includes("turno")){
       if(user){tab="res";render();}
+      closeRoom();
       document.getElementById("app")?.scrollIntoView({behavior:"smooth"});
-      addMsg(user
-        ? "Ya tienes sesión iniciada. Elige servicio, fecha y hora en Reservar y toca Confirmar cita."
-        : "Inicia sesión o regístrate en el panel de abajo, elige servicio, fecha y hora, y confirma tu cita.","bot");
-      setChips(HOME_CHIPS);
       return;
     }
     if(s.includes("cancel")){
-      if(user){tab="mis";render();document.getElementById("app")?.scrollIntoView({behavior:"smooth"});}
-      addMsg(user?"Te llevé a 'Mis citas' para que canceles el turno que quieras.":"Inicia sesión y entra a 'Mis citas' para cancelar tu turno.","bot");
-      setChips(HOME_CHIPS);
+      if(user){tab="mis";render();}
+      closeRoom();
+      document.getElementById("app")?.scrollIntoView({behavior:"smooth"});
       return;
     }
 
-    addMsg("Soy tu asesor de Sensi Kings. Puedo ayudarte a descubrir qué corte te queda mejor según tu rostro y cabello, o darte precios y horarios.","bot");
+    addMsg("Soy la Calavera Barber IA de Sensi Kings. Puedo recomendarte qué corte te queda mejor según tu rostro y cabello, o darte precios y horarios.","bot");
     setChips(HOME_CHIPS);
   }
 
-  addMsg("¡Hola! Soy el asesor de estilo de Sensi Kings. ¿Quieres que te recomiende el corte ideal según tu rostro y cabello, o consultar precios y horarios?","bot");
+  addMsg("¡Qué tal! Soy la Calavera Barber IA de Sensi Kings. Aquí estamos en otro espacio con mi buzz cut y delantal listo. ¿Buscamos tu corte ideal o revisamos precios y horarios?","bot");
   setChips(HOME_CHIPS);
 
+  skullStage?.addEventListener("click",triggerFaceTouch);
   chips.addEventListener("click",e=>{const c=e.target.closest(".ai-chip");if(c)handleInput(c.textContent)});
   form.addEventListener("submit",e=>{e.preventDefault();const v=inp.value;inp.value="";handleInput(v)});
-  btn.addEventListener("click",()=>{const open=box.classList.toggle("open");btn.setAttribute("aria-expanded",String(open));if(open)inp.focus()});
-  closeBtn.addEventListener("click",()=>{box.classList.remove("open");btn.setAttribute("aria-expanded","false")});
+  btn.addEventListener("click",openRoom);
+  closeBtn.addEventListener("click",closeRoom);
 })();
 
 /* ===== Partículas blancas, negras y verdes ===== */
