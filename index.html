@@ -97,13 +97,13 @@ input:focus,select:focus{outline:2px solid var(--g);border-color:transparent;box
   background:var(--card);color:var(--tx);font-weight:600;cursor:pointer;
   white-space:nowrap;font-size:14px;touch-action:manipulation;
 }
-.tab.on{background:var(--g);color:#0a1200;border-color:var(--g);box-shadow:0 0 14px #b6ff3ccaa}
+.tab.on{background:var(--g);color:#0a1200;border-color:var(--g);box-shadow:0 0 14px #b6ff3c66}
 .hrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:8px;margin:12px 0}
 .hr{
   padding:10px 4px;border-radius:12px;border:1px solid var(--line);
   background:#0b0f11;color:var(--tx);cursor:pointer;font-size:14px;touch-action:manipulation;
 }
-.hr.on{background:var(--g);color:#0a1200;border-color:var(--g);font-weight:700;box-shadow:0 0 14px #b6ff3ccaa}
+.hr.on{background:var(--g);color:#0a1200;border-color:var(--g);font-weight:700;box-shadow:0 0 14px #b6ff3c66}
 .hr[disabled]{opacity:.3;text-decoration:line-through;cursor:not-allowed}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
 .row:last-child{border:0}.row small{color:var(--mut);display:block}
@@ -131,7 +131,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 0 80px}
 .fl{position:absolute;bottom:-90px;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:0;animation:fup linear forwards}
 @keyframes fup{0%{opacity:0;transform:translateY(0) rotate(0)}15%{opacity:.5}80%{opacity:.35}100%{opacity:0;transform:translateY(-115vh) rotate(var(--rot))}}
 
-/* ===== Sala XECO IA ===== */
+/* Sala XECO IA */
 .ai-btn{
   position:fixed;right:16px;bottom:calc(72px + env(safe-area-inset-bottom,0));
   background:linear-gradient(135deg,#27272a,#52525b);color:#fff;
@@ -157,7 +157,6 @@ body.ai-active .glow{display:none!important}
 }
 .ai-stage.open{display:flex}
 
-/* Temas dinámicos de fondo por conjunto (sin animar botones) */
 .ai-stage.theme-deportivo{
   --xeco-bg:radial-gradient(760px 440px at 85% -8%,rgba(255,255,255,.16) 0%,transparent 60%),linear-gradient(180deg,#09090b 0%,#18181b 55%,#050505 100%);
   --xeco-tx:#fafafa;
@@ -186,14 +185,8 @@ body.ai-active .glow{display:none!important}
   --xeco-accent-ink:#18181b;
 }
 
-#xecoCanvas{
-  position:fixed;inset:0;width:100%;height:100%;
-  pointer-events:none;z-index:0;
-}
-
-.xeco-waves{
-  position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
-}
+#xecoCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.xeco-waves{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .xeco-orb{
   position:absolute;border-radius:50%;filter:blur(58px);opacity:.32;
   animation:xecoDrift 12s ease-in-out infinite alternate;
@@ -214,13 +207,7 @@ body.ai-active .glow{display:none!important}
 .ai-brand b{color:var(--xeco-accent,#facc15)}
 .ai-brand small{display:block;font-size:11px;font-weight:500;color:var(--xeco-mut,#cbd5e1)}
 
-/* Botones estáticos sin animación */
-.ai-back,
-.ai-photo-btn,
-.style-opt,
-.ai-chip,
-.ai-cta,
-.ai-send{
+.ai-back,.ai-photo-btn,.style-opt,.ai-chip,.ai-cta,.ai-send{
   animation:none!important;
   transition:background .16s ease,color .16s ease,border-color .16s ease;
   touch-action:manipulation;
@@ -247,18 +234,20 @@ body.ai-active .glow{display:none!important}
   box-shadow:0 10px 28px rgba(0,0,0,.45);
 }
 
-.human-left-box{
-  display:flex;align-items:center;gap:14px;flex:1;min-width:0;
-}
+.human-left-box{display:flex;align-items:center;gap:14px;flex:1;min-width:0}
 
 .human-stage{
-  position:relative;width:118px;height:178px;flex:0 0 auto;
+  position:relative;width:124px;height:142px;flex:0 0 auto;
   display:flex;align-items:center;justify-content:center;cursor:pointer;
   touch-action:manipulation;
 }
-.human-svg{
-  width:114px;height:174px;
-  filter:drop-shadow(0 8px 16px rgba(0,0,0,.55));
+.conjunto-emoji-badge{
+  width:112px;height:112px;border-radius:24px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:64px;line-height:1;
+  background:rgba(255,255,255,.06);
+  border:1px solid var(--xeco-border,rgba(255,255,255,.25));
+  filter:drop-shadow(0 10px 16px rgba(0,0,0,.55));
 }
 
 .ai-hero-txt{flex:1;min-width:0}
@@ -278,7 +267,6 @@ body.ai-active .glow{display:none!important}
 }
 .ai-photo-preview.show{display:inline-block}
 
-/* Panel lateral: Cambiar conjuntos */
 .style-switcher{
   flex:0 0 176px;
   display:flex;flex-direction:column;gap:6px;
@@ -365,10 +353,10 @@ body.ai-active .glow{display:none!important}
   </nav>
 
   <section class="about-entry" id="sobreNosotros">
-    <span class="about-badge">Sobre nosotros</span>
+    <span class="about-badge">Barbería Sensi King</span>
     <h1>Barbería <span>Sensi King</span></h1>
-    <p class="about-lead">Ofrecemos cortes a gusto del cliente; nos dedicamos 100 % a la barbería con precisión, limpieza y estilo propio.</p>
-    <p class="about-sub">Atención personalizada, degradados limpios, perfilado de barba y cejas, asesoría de estilo y citas de 1 hora todos los días de 6:00 a. m. a 11:00 p. m.</p>
+    <p class="about-lead">Cortes a gusto del cliente: nos dedicamos 100 % a la barbería con precisión, limpieza y estilo propio.</p>
+    <p class="about-sub">Atención personalizada, degradados limpios, perfilado de barba y cejas, asesoría de estilo de XECO IA y citas de 1 hora todos los días de 6:00 a. m. a 11:00 p. m.</p>
     <div class="entry-actions">
       <button class="btn" id="goReserveBtn" type="button">Reservar una cita</button>
       <button class="btn-ai-entry" id="openAiFromEntry" type="button">XECO IA</button>
@@ -376,17 +364,17 @@ body.ai-active .glow{display:none!important}
   </section>
 
   <div class="card">
-    <h2>Servicios</h2>
+    <h2>Servicios y precios · Barbería Sensi King</h2>
     <div id="svl"></div>
   </div>
 
   <div id="app"></div>
-  <footer>© Sensi Kings · Barbería 100 % · Citas de 1 hora</footer>
+  <footer>© Barbería Sensi King · Barbería 100 % · Citas de 1 hora</footer>
 </div>
 
 <button class="ai-btn" id="aiToggle" type="button" aria-expanded="false">XECO IA</button>
 
-<section class="ai-stage theme-deportivo" id="aiBox" aria-label="Sala XECO IA Barbería Sensi Kings" aria-hidden="true">
+<section class="ai-stage theme-deportivo" id="aiBox" aria-label="Sala XECO IA Barbería Sensi King" aria-hidden="true">
   <canvas id="xecoCanvas"></canvas>
   <div class="xeco-waves">
     <div class="xeco-orb o1"></div>
@@ -394,54 +382,20 @@ body.ai-active .glow{display:none!important}
   </div>
 
   <header class="ai-top">
-    <div class="ai-brand">SALA · <b>XECO IA</b><small>Persona IA Real · Urbano, Elegante y Deportivo</small></div>
+    <div class="ai-brand">SALA · <b>XECO IA</b><small>Barbería Sensi King · Conjuntos 1, 2 y 3</small></div>
     <button class="ai-back" id="aiClose" type="button">← Regresar</button>
   </header>
 
   <div class="ai-wrap">
     <div class="ai-hero-card" id="aiHeroCard">
       <div class="human-left-box">
-        <div class="human-stage" id="humanStage" title="XECO IA">
-          <svg class="human-svg" id="humanSvg" viewBox="0 0 136 202" role="img" aria-label="Persona IA de cuerpo completo">
-            <defs>
-              <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#e5b28c"/>
-                <stop offset="100%" stop-color="#c98e65"/>
-              </linearGradient>
-            </defs>
-
-            <path id="legLeft" d="M51 126 L47 172" stroke="#18181b" stroke-width="13" stroke-linecap="round"/>
-            <path id="legRight" d="M85 126 L89 172" stroke="#18181b" stroke-width="13" stroke-linecap="round"/>
-            <path id="footLeft" d="M33 173 Q46 168 54 176 Q51 185 32 184 Q27 179 33 173 Z" fill="#ffffff" stroke="#18181b" stroke-width="2"/>
-            <path id="footRight" d="M82 176 Q90 168 103 173 Q109 179 104 184 Q85 185 82 176 Z" fill="#ffffff" stroke="#18181b" stroke-width="2"/>
-
-            <path id="armLeft" d="M36 79 Q17 101 22 126" fill="none" stroke="url(#skinGrad)" stroke-width="9" stroke-linecap="round"/>
-            <ellipse cx="22" cy="129" rx="5.5" ry="6.5" fill="url(#skinGrad)" stroke="#9e6944" stroke-width="1.4"/>
-
-            <path id="armRight" d="M100 79 Q119 101 114 126" fill="none" stroke="url(#skinGrad)" stroke-width="9" stroke-linecap="round"/>
-            <ellipse cx="114" cy="129" rx="5.5" ry="6.5" fill="url(#skinGrad)" stroke="#9e6944" stroke-width="1.4"/>
-
-            <g id="outfitLayer"></g>
-
-            <rect x="60" y="54" width="16" height="17" rx="5" fill="url(#skinGrad)" stroke="#9e6944" stroke-width="1.3"/>
-            <ellipse cx="68" cy="37" rx="20" ry="23" fill="url(#skinGrad)" stroke="#9e6944" stroke-width="1.5"/>
-
-            <path d="M51 31 Q56 28 62 31" fill="none" stroke="#2c1d14" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M74 31 Q80 28 85 31" fill="none" stroke="#2c1d14" stroke-width="2.2" stroke-linecap="round"/>
-            <ellipse cx="57" cy="36" rx="3.2" ry="2.2" fill="#ffffff"/>
-            <circle cx="57" cy="36" r="1.7" fill="#271810"/>
-            <ellipse cx="79" cy="36" rx="3.2" ry="2.2" fill="#ffffff"/>
-            <circle cx="79" cy="36" r="1.7" fill="#271810"/>
-            <path d="M68 35 L66.5 43 L70 44" fill="none" stroke="#9e6944" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M61 50 Q68 54 75 50" fill="none" stroke="#8a4f38" stroke-width="2" stroke-linecap="round"/>
-
-            <g id="headWearLayer"></g>
-          </svg>
+        <div class="human-stage" id="humanStage" title="Conjunto activo de XECO IA">
+          <div id="conjuntoEmojiBadge" class="conjunto-emoji-badge" aria-hidden="true">🔥</div>
         </div>
 
         <div class="ai-hero-txt">
-          <h2><span>XECO IA</span> · Barbería</h2>
-          <p id="conjuntoDesc">Deportivo: Conjunto Nike / Adidas, corte limpio y zapatillas.</p>
+          <h2><span>XECO IA</span> · Barbería Sensi King</h2>
+          <p id="conjuntoDesc">Conjunto número 3 · Deportivo: estilo activo, degradado limpio y acabado pro en Barbería Sensi King.</p>
           <div class="ai-photo-bar">
             <input type="file" id="facePhotoInput" accept="image/*" style="display:none">
             <button type="button" class="ai-photo-btn" id="facePhotoBtn">📷 Subir foto de rostro</button>
@@ -496,7 +450,7 @@ const SV=[
 ];
 const H0=6,H1=22;
 const $=id=>document.getElementById(id);
-const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&","<":"<",">":">",'"':"""}[c]));
 const pad=n=>String(n).padStart(2,"0");
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const hlabel=h=>{const x=h%12||12;return x+":00 "+(h<12?"a. m.":"p. m.")};
@@ -516,14 +470,14 @@ const S={svc:0,date:today(),hour:null,taken:{},mine:[],adm:[],sales:[],adate:tod
 function say(m,e){S.msg=m;S.err=!!e}
 function errTxt(e){
   const c=e&&e.code||"";
-  if(c.includes("email-already"))return "Ese correo ya está registrado. Inicia sesión.";
+  if(c.includes("email-already"))return "Ese correo ya está registrado en Barbería Sensi King. Inicia sesión.";
   if(c.includes("invalid-credential")||c.includes("wrong-password")||c.includes("user-not-found"))return "Correo o contraseña incorrectos.";
   if(c.includes("weak-password"))return "La contraseña debe tener al menos 6 caracteres.";
   if(c.includes("invalid-email"))return "El correo no es válido.";
   if(c.includes("too-many"))return "Demasiados intentos. Espera unos minutos.";
-  if(c.includes("permission"))return "No se pudo guardar. Ese horario ya fue tomado o no tienes permiso.";
+  if(c.includes("permission"))return "No se pudo guardar en Barbería Sensi King. Ese horario ya fue tomado o no tienes permiso.";
   if(c.includes("network"))return "Sin conexión. Revisa tu internet.";
-  return "Ocurrió un error. Intenta de nuevo.";
+  return "Ocurrió un error en Barbería Sensi King. Intenta de nuevo.";
 }
 
 auth.onAuthStateChanged(async u=>{
@@ -537,7 +491,7 @@ function render(){
   $("navr").innerHTML=user?`<span class="mut">${esc(user.displayName||user.email)}</span> <button class="btn o s" data-a="out">Salir</button>`:"";
   const a=$("app");
   if(!user){
-    a.innerHTML=`<div class="card"><h2>${mode==="login"?"Inicia sesión para reservar":"Crea tu cuenta para reservar"}</h2>
+    a.innerHTML=`<div class="card"><h2>${mode==="login"?"Inicia sesión para reservar en Barbería Sensi King":"Crea tu cuenta en Barbería Sensi King"}</h2>
     <div class="grid">
     ${mode==="reg"?`<div><label>Nombre</label><input id="rn" autocomplete="name"></div><div><label>Celular</label><input id="rp" type="tel" autocomplete="tel"></div>`:""}
     <div><label>Correo</label><input id="re" type="email" autocomplete="email"></div>
@@ -548,8 +502,8 @@ function render(){
     return;
   }
   let h=`<div class="tabs"><button class="tab ${tab==="res"?"on":""}" data-t="res">Reservar</button><button class="tab ${tab==="mis"?"on":""}" data-t="mis">Mis citas</button>${isAdmin?`<button class="tab ${tab==="adm"?"on":""}" data-t="adm">Agenda</button><button class="tab ${tab==="ven"?"on":""}" data-t="ven">Ventas</button>`:""}</div>`;
-  if(user.email===ADMIN&&!user.emailVerified)h+=`<div class="card"><b>Verifica tu correo de administrador</b><p class="mut">Te enviamos un mensaje a ${esc(user.email)}. Ábrelo, toca el enlace y luego pulsa el botón.</p><button class="btn s" data-a="ver">Ya verifiqué</button> <button class="btn o s" data-a="resend">Reenviar correo</button></div>`;
-  if(S.wal)h+=`<div class="card"><b>Último paso: avisa a la barbería</b><p class="mut">Toca el botón y luego <b>Enviar</b> en WhatsApp para que el barbero reciba tu cita al instante.</p><a class="btn" href="${esc(S.wal)}" target="_blank" rel="noopener">Enviar aviso por WhatsApp</a> <button class="btn o s" data-a="xwa">Cerrar</button></div>`;
+  if(user.email===ADMIN&&!user.emailVerified)h+=`<div class="card"><b>Verifica tu correo de administrador · Barbería Sensi King</b><p class="mut">Te enviamos un mensaje a ${esc(user.email)}. Ábrelo, toca el enlace y luego pulsa el botón.</p><button class="btn s" data-a="ver">Ya verifiqué</button> <button class="btn o s" data-a="resend">Reenviar correo</button></div>`;
+  if(S.wal)h+=`<div class="card"><b>Último paso: avisa a Barbería Sensi King</b><p class="mut">Toca el botón y luego <b>Enviar</b> en WhatsApp para que el barbero reciba tu cita al instante.</p><a class="btn" href="${esc(S.wal)}" target="_blank" rel="noopener">Enviar aviso por WhatsApp</a> <button class="btn o s" data-a="xwa">Cerrar</button></div>`;
   h+=`<div class="msg ${S.err?"e":""}">${esc(S.msg)}</div>`;
   if(tab==="res")h+=viewRes();else if(tab==="mis")h+=viewMis();else if(tab==="adm"&&isAdmin)h+=viewAdm();else if(tab==="ven"&&isAdmin)h+=viewVen();
   a.innerHTML=h;
@@ -559,30 +513,30 @@ function viewRes(){
   const now=new Date(),isT=S.date===today();
   const hrs=[];for(let h=H0;h<=H1;h++){const off=S.taken[h]||(isT&&h<=now.getHours());hrs.push(`<button class="hr ${S.hour===h?"on":""}" data-h="${h}" ${off?"disabled":""}>${hlabel(h)}</button>`)}
   const max=new Date();max.setDate(max.getDate()+30);
-  return `<div class="card"><h2>Reservar cita</h2><div class="grid">
+  return `<div class="card"><h2>Reservar cita · Barbería Sensi King</h2><div class="grid">
   <div><label>Servicio</label><select id="sv">${SV.map((s,i)=>`<option value="${i}" ${S.svc==i?"selected":""}>${esc(s[0])} · S/ ${s[1]}</option>`).join("")}</select></div>
   <div><label>Fecha</label><input id="dt" type="date" value="${S.date}" min="${today()}" max="${ymd(max)}"></div></div>
   <label style="margin-top:12px">Horarios disponibles</label><div class="hrs">${hrs.join("")}</div>
   <button class="btn" data-a="book" ${S.hour==null?"disabled":""}>Confirmar cita</button></div>`;
 }
 function viewMis(){
-  return `<div class="card"><h2>Mis citas</h2>${S.mine.length?S.mine.map(b=>`<div class="row"><div>${esc(b.service)} · S/ ${b.price}<small>${esc(b.date)} · ${hlabel(b.hour)}</small></div><button class="btn o s" data-a="cancel" data-id="${esc(b.id)}">Cancelar</button></div>`).join(""):'<p class="mut">No tienes citas próximas.</p>'}</div>`;
+  return `<div class="card"><h2>Mis citas · Barbería Sensi King</h2>${S.mine.length?S.mine.map(b=>`<div class="row"><div>${esc(b.service)} · S/ ${b.price}<small>${esc(b.date)} · ${hlabel(b.hour)}</small></div><button class="btn o s" data-a="cancel" data-id="${esc(b.id)}">Cancelar</button></div>`).join(""):'<p class="mut">No tienes citas próximas en Barbería Sensi King.</p>'}</div>`;
 }
 function viewAdm(){
   const t=S.adm.reduce((a,b)=>a+b.price,0);
-  return `<div class="card"><h2>Agenda del día</h2><div class="grid"><div><label>Fecha</label><input id="ad" type="date" value="${S.adate}"></div></div>
+  return `<div class="card"><h2>Agenda del día · Barbería Sensi King</h2><div class="grid"><div><label>Fecha</label><input id="ad" type="date" value="${S.adate}"></div></div>
   <p class="mut">${S.adm.length} citas · S/ ${t}</p>
-  ${S.adm.length?S.adm.map(b=>`<div class="row"><div><b>${hlabel(b.hour)}</b> · ${esc(b.name)}<small>${esc(b.service)} · S/ ${b.price} · <a class="l" href="https://wa.me/51${esc(String(b.phone).replace(/\D/g,"").replace(/^51/,""))}" target="_blank" rel="noopener">${esc(b.phone)}</a></small></div><button class="btn o s" data-a="cancel" data-id="${esc(b.id)}">Cancelar</button></div>`).join(""):'<p class="mut">Sin citas este día.</p>'}
+  ${S.adm.length?S.adm.map(b=>`<div class="row"><div><b>${hlabel(b.hour)}</b> · ${esc(b.name)}<small>${esc(b.service)} · S/ ${b.price} · <a class="l" href="https://wa.me/51${esc(String(b.phone).replace(/\D/g,"").replace(/^51/,""))}" target="_blank" rel="noopener">${esc(b.phone)}</a></small></div><button class="btn o s" data-a="cancel" data-id="${esc(b.id)}">Cancelar</button></div>`).join(""):'<p class="mut">Sin citas este día en Barbería Sensi King.</p>'}
   <p><button class="btn o s" data-a="csvb">Exportar agenda (CSV)</button></p></div>`;
 }
 function viewVen(){
   const t=S.sales.reduce((a,s)=>a+s.qty*s.price,0);
-  return `<div class="card"><h2>Registrar venta</h2><div class="grid">
+  return `<div class="card"><h2>Registrar venta · Barbería Sensi King</h2><div class="grid">
   <div><label>Producto o servicio</label><input id="vp"></div><div><label>Cantidad</label><input id="vq" type="number" min="1" value="1"></div>
   <div><label>Precio (S/)</label><input id="vr" type="number" min="0" step="0.5"></div><div><label>Cliente</label><input id="vc"></div></div>
   <p><button class="btn" data-a="sale">Guardar venta</button></p></div>
-  <div class="card"><div class="row"><h2 style="margin:0">Últimas ventas</h2><div class="tot">S/ ${t.toFixed(2)}</div></div>
-  ${S.sales.map(s=>`<div class="row"><div>${esc(s.product)} × ${s.qty}<small>${esc(s.client||"Sin cliente")} · ${esc(s.date)}</small></div><div><b>${(s.qty*s.price).toFixed(2)}</b> <button class="btn o s" data-a="dsale" data-id="${esc(s.id)}">✕</button></div></div>`).join("")||'<p class="mut">Aún no hay ventas.</p>'}
+  <div class="card"><div class="row"><h2 style="margin:0">Últimas ventas · Barbería Sensi King</h2><div class="tot">S/ ${t.toFixed(2)}</div></div>
+  ${S.sales.map(s=>`<div class="row"><div>${esc(s.product)} × ${s.qty}<small>${esc(s.client||"Sin cliente")} · ${esc(s.date)}</small></div><div><b>${(s.qty*s.price).toFixed(2)}</b> <button class="btn o s" data-a="dsale" data-id="${esc(s.id)}">✕</button></div></div>`).join("")||'<p class="mut">Aún no hay ventas registradas en Barbería Sensi King.</p>'}
   <p><button class="btn o s" data-a="csvv">Exportar ventas (CSV)</button></p></div>`;
 }
 
@@ -605,12 +559,12 @@ async function loadSales(){
 }
 function csv(name,rows){
   const t=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\n");
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+t],{type:"text/csv"}));a.download=name;a.click();
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+t],{type:"text/csv"}));a.download=name;a.click();
 }
 async function cancelB(id){
-  if(!confirm("¿Cancelar esta cita?"))return;
+  if(!confirm("¿Cancelar esta cita en Barbería Sensi King?"))return;
   const bk=S.mine.find(x=>x.id===id)||S.adm.find(x=>x.id===id)||{};
-  try{const b=db.batch();b.delete(db.doc("bookings/"+id));b.delete(db.doc("slots/"+id));await b.commit();say("Cita cancelada.");
+  try{const b=db.batch();b.delete(db.doc("bookings/"+id));b.delete(db.doc("slots/"+id));await b.commit();say("Cita cancelada en Barbería Sensi King.");
   notify("Cita cancelada",(bk.name||"Un cliente")+" · "+(bk.service||"")+" · "+(bk.date||id.split("_")[0])+" a las "+hlabel(+id.split("_")[1])+".");
   await loadSlots();if(tab==="adm")await loadAdm();else await loadMine()}catch(e){say(errTxt(e),1);render()}
 }
@@ -630,12 +584,12 @@ document.addEventListener("click",async e=>{
     await c.user.updateProfile({displayName:n});
     await db.doc("users/"+c.user.uid).set({name:n,phone:p,email:em});
     c.user.sendEmailVerification().catch(()=>{});
-    say("¡Cuenta creada!");user=auth.currentUser;render();
+    say("¡Cuenta creada en Barbería Sensi King!");user=auth.currentUser;render();
   }
-  else if(a==="reset"){const em=$("re").value.trim();if(!em){say("Escribe tu correo arriba.",1);render();return}await auth.sendPasswordResetEmail(em);say("Te enviamos un correo para cambiar la contraseña.");render()}
+  else if(a==="reset"){const em=$("re").value.trim();if(!em){say("Escribe tu correo arriba.",1);render();return}await auth.sendPasswordResetEmail(em);say("Te enviamos un correo para restablecer tu contraseña en Barbería Sensi King.");render()}
   else if(a==="out"){await auth.signOut();tab="res"}
-  else if(a==="ver"){await user.reload();await user.getIdToken(true);user=auth.currentUser;isAdmin=!!user&&user.email===ADMIN&&user.emailVerified;say(isAdmin?"Administrador activado.":"Aún no está verificado.",!isAdmin);render()}
-  else if(a==="resend"){await user.sendEmailVerification();say("Correo reenviado.");render()}
+  else if(a==="ver"){await user.reload();await user.getIdToken(true);user=auth.currentUser;isAdmin=!!user&&user.email===ADMIN&&user.emailVerified;say(isAdmin?"Administrador de Barbería Sensi King activado.":"Tu correo aún no está verificado.",!isAdmin);render()}
+  else if(a==="resend"){await user.sendEmailVerification();say("Correo de verificación reenviado.");render()}
   else if(a==="book"){
     const s=SV[S.svc],h=S.hour,id=S.date+"_"+pad(h);
     let p="";try{const u=await db.doc("users/"+user.uid).get();p=u.exists?u.data().phone:""}catch(_){}
@@ -645,7 +599,7 @@ document.addEventListener("click",async e=>{
     await b.commit();S.hour=null;
     S.wal="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola Barbería Sensi King, soy "+(user.displayName||"un cliente")+". Reservé: "+s[0]+" (S/ "+s[1]+") el "+S.date+" a las "+hlabel(h)+".");
     notify("Nueva cita",(user.displayName||"Un cliente")+" reservó "+s[0]+" (S/ "+s[1]+") el "+S.date+" a las "+hlabel(h)+".");
-    say("¡Cita confirmada! "+S.date+" a las "+hlabel(h)+".");await loadSlots();await loadMine();tab="mis";render();
+    say("¡Cita confirmada en Barbería Sensi King! "+S.date+" a las "+hlabel(h)+".");await loadSlots();await loadMine();tab="mis";render();
   }
   else if(a==="xwa"){S.wal="";render()}
   else if(a==="cancel")await cancelB(t.dataset.id);
@@ -653,9 +607,9 @@ document.addEventListener("click",async e=>{
     const p=$("vp").value.trim(),q=+$("vq").value,r=+$("vr").value;
     if(!p||q<1||$("vr").value===""||r<0){say("Completa producto, cantidad y precio.",1);render();return}
     await db.collection("sales").add({product:p,qty:q,price:r,client:$("vc").value.trim(),date:today(),ts:firebase.firestore.FieldValue.serverTimestamp()});
-    say("Venta guardada.");await loadSales();
+    say("Venta guardada en Barbería Sensi King.");await loadSales();
   }
-  else if(a==="dsale"){if(confirm("¿Borrar esta venta?")){await db.doc("sales/"+t.dataset.id).delete();await loadSales()}}
+  else if(a==="dsale"){if(confirm("¿Eliminar este registro de venta de Barbería Sensi King?")){await db.doc("sales/"+t.dataset.id).delete();await loadSales()}}
   else if(a==="csvb")csv("agenda-"+S.adate+".csv",[["Hora","Cliente","Celular","Servicio","Precio"],...S.adm.map(b=>[hlabel(b.hour),b.name,b.phone,b.service,b.price])]);
   else if(a==="csvv")csv("ventas.csv",[["Fecha","Producto","Cantidad","Precio","Cliente"],...S.sales.map(s=>[s.date,s.product,s.qty,s.price,s.client])]);
   }catch(err){say(errTxt(err),1);render()}
@@ -674,12 +628,11 @@ $("goReserveBtn").addEventListener("click",()=>{
 
 render();
 
-/* ===== XECO IA (Persona IA Real + 3 Conjuntos: número 1, número 2, número 3 + Audio por Conjunto + Partículas en Movimiento) ===== */
+/* Sala XECO IA · Barbería Sensi King */
 (function(){
   const box=$("aiBox"),btn=$("aiToggle"),entryAiBtn=$("openAiFromEntry"),closeBtn=$("aiClose");
   const msgs=$("aiMsgs"),chips=$("aiChips"),form=$("aiForm"),inp=$("aiInput");
-  const outfitLayer=$("outfitLayer"),headWearLayer=$("headWearLayer"),conjuntoDesc=$("conjuntoDesc");
-  const legLeft=$("legLeft"),legRight=$("legRight"),footLeft=$("footLeft"),footRight=$("footRight");
+  const conjuntoDesc=$("conjuntoDesc"),conjuntoBadge=$("conjuntoEmojiBadge");
   const photoInput=$("facePhotoInput"),photoBtn=$("facePhotoBtn"),photoPreview=$("facePhotoPreview");
   const xCanvas=$("xecoCanvas"),xCtx=xCanvas.getContext("2d");
 
@@ -692,56 +645,48 @@ render();
   const quiz={active:false,step:0,face:"",skin:"",brow:"",style:""};
   let currentConjunto="deportivo";
   let xW=0,xH=0,xParticles=[],xRaf=0;
-  const CONJUNTO_AUDIOS = {
-    urbano: new Audio("conjunto-astetik-desde-4s.mp3"),
-    deportivo: new Audio("47 remix.mp3"),
-    elegante: new Audio("UB40 - Red Red Wine (Official Video HD Remastered).mp3")
-  };
-  const CONJUNTO_START_SECONDS = {
-    urbano: 4,
-    deportivo: 280,
-    elegante: 0
+
+  const CONJUNTO_EMOJIS={
+    urbano:"😎",
+    elegante:"👍",
+    deportivo:"🔥"
   };
 
-  Object.values(CONJUNTO_AUDIOS).forEach(aud => {
-    aud.preload = "auto";
-    aud.loop = false;
+  const CONJUNTO_AUDIOS={
+    urbano:new Audio("conjunto-astetik-desde-4s.mp3"),
+    deportivo:new Audio("47 remix.mp3"),
+    elegante:new Audio("UB40 - Red Red Wine (Official Video HD Remastered).mp3")
+  };
+  const CONJUNTO_START_SECONDS={urbano:4,deportivo:0,elegante:0};
+
+  Object.values(CONJUNTO_AUDIOS).forEach(aud=>{
+    aud.preload="auto";
+    aud.loop=false;
   });
 
   function stopConjuntoAudio(){
-    Object.values(CONJUNTO_AUDIOS).forEach(aud => {
-      try{
-        aud.pause();
-        aud.currentTime = 0;
-      }catch(e){}
+    Object.values(CONJUNTO_AUDIOS).forEach(aud=>{
+      try{aud.pause();aud.currentTime=0;}catch(e){}
     });
   }
 
   function playConjuntoAudio(tipo){
-    const key = (tipo === "urbano" || tipo === "elegante" || tipo === "deportivo") ? tipo : "deportivo";
+    const key=(tipo==="urbano"||tipo==="elegante"||tipo==="deportivo")?tipo:"deportivo";
     stopConjuntoAudio();
-    const target = CONJUNTO_AUDIOS[key];
-    if(!target) return;
-    const startAt = CONJUNTO_START_SECONDS[key] || 0;
-    const seekAndPlay = () => {
-      try {
-        if (typeof target.fastSeek === "function") {
-          target.fastSeek(startAt);
-        } else {
-          target.currentTime = startAt;
-        }
-      } catch(e) {
-        try { target.currentTime = startAt; } catch(_){}
-      }
-      const pr = target.play();
-      if(pr && typeof pr.catch === "function"){
-        pr.catch(() => {});
-      }
+    const target=CONJUNTO_AUDIOS[key];
+    if(!target)return;
+    const startAt=CONJUNTO_START_SECONDS[key]||0;
+    const seekAndPlay=()=>{
+      try{
+        if(typeof target.fastSeek==="function")target.fastSeek(startAt);
+        else target.currentTime=startAt;
+      }catch(e){try{target.currentTime=startAt;}catch(_){}}
+      const pr=target.play();
+      if(pr&&typeof pr.catch==="function")pr.catch(()=>{});
     };
-    if (target.readyState >= 1) {
-      seekAndPlay();
-    } else {
-      target.addEventListener("loadedmetadata", seekAndPlay, { once: true });
+    if(target.readyState>=1)seekAndPlay();
+    else{
+      target.addEventListener("loadedmetadata",seekAndPlay,{once:true});
       target.load();
     }
   }
@@ -759,22 +704,17 @@ render();
     xParticles=[];
     for(let i=0;i<count;i++){
       xParticles.push({
-        x:Math.random()*xW,
-        y:Math.random()*xH,
+        x:Math.random()*xW,y:Math.random()*xH,
         r:1.4+Math.random()*3,
-        vx:(Math.random()-.5)*.85,
-        vy:-.35-Math.random()*.85,
-        phase:Math.random()*Math.PI*2,
-        tone:i%3
+        vx:(Math.random()-.5)*.85,vy:-.35-Math.random()*.85,
+        phase:Math.random()*Math.PI*2,tone:i%3
       });
     }
   }
 
   function renderXecoParticles(){
     if(!box.classList.contains("open"))return;
-    if(xCanvas.width!==innerWidth||xCanvas.height!==innerHeight){
-      initXecoParticles();
-    }
+    if(xCanvas.width!==innerWidth||xCanvas.height!==innerHeight)initXecoParticles();
     xCtx.clearRect(0,0,xW,xH);
     const pal=PALETTES[currentConjunto]||PALETTES.deportivo;
     for(const p of xParticles){
@@ -784,93 +724,35 @@ render();
       if(p.y<-12){p.y=xH+12;p.x=Math.random()*xW}
       if(p.x<-12)p.x=xW+12;
       if(p.x>xW+12)p.x=-12;
-
       const col=p.tone===0?pal.c1:p.tone===1?pal.c2:pal.c3;
       xCtx.save();
       xCtx.globalAlpha=0.35+0.45*Math.abs(Math.sin(p.phase));
-      xCtx.fillStyle=col;
-      xCtx.shadowColor=col;
-      xCtx.shadowBlur=10;
-      xCtx.beginPath();
-      xCtx.arc(p.x,p.y,p.r,0,Math.PI*2);
-      xCtx.fill();
+      xCtx.fillStyle=col;xCtx.shadowColor=col;xCtx.shadowBlur=10;
+      xCtx.beginPath();xCtx.arc(p.x,p.y,p.r,0,Math.PI*2);xCtx.fill();
       xCtx.restore();
     }
     xRaf=requestAnimationFrame(renderXecoParticles);
   }
 
   function applyConjunto(tipo,withSound){
-    const k=tipo==="urbano"||tipo==="elegante"||tipo==="deportivo"?tipo:"deportivo";
+    const k=(tipo==="urbano"||tipo==="elegante"||tipo==="deportivo")?tipo:"deportivo";
     currentConjunto=k;
-
     box.classList.remove("theme-urbano","theme-elegante","theme-deportivo");
     box.classList.add("theme-"+k);
-
     document.querySelectorAll(".style-opt").forEach(b=>{
       b.classList.toggle("active",b.dataset.conjunto===k);
     });
-
     if(k==="urbano"){
-      if(conjuntoDesc)conjuntoDesc.textContent="Urbano: Pantalón baggy, polo a tu gusto y estilo callejero.";
-      if(legLeft){legLeft.setAttribute("stroke","#64748b");legLeft.setAttribute("stroke-width","17");}
-      if(legRight){legRight.setAttribute("stroke","#64748b");legRight.setAttribute("stroke-width","17");}
-      if(footLeft){footLeft.setAttribute("fill","#facc15");footLeft.setAttribute("stroke","#1e293b");}
-      if(footRight){footRight.setAttribute("fill","#facc15");footRight.setAttribute("stroke","#1e293b");}
-      if(outfitLayer){
-        outfitLayer.innerHTML=`
-          <path d="M29 70 L107 70 L102 128 L34 128 Z" fill="#334155" stroke="#facc15" stroke-width="2.2"/>
-          <path d="M53 96 L68 85 L83 96 L68 109 Z" fill="none" stroke="#facc15" stroke-width="2.2"/>
-          <circle cx="68" cy="97" r="3" fill="#facc15"/>
-        `;
-      }
-      if(headWearLayer){
-        headWearLayer.innerHTML=`
-          <path d="M48 26 Q48 11 68 11 Q88 11 88 26 Z" fill="#1e293b"/>
-          <path d="M49 25 L96 27 L89 30 L49 28 Z" fill="#facc15"/>
-        `;
-      }
+      if(conjuntoDesc)conjuntoDesc.textContent="Conjunto número 1 · Urbano: estilo callejero, actitud y corte al gusto en Barbería Sensi King.";
     }else if(k==="elegante"){
-      if(conjuntoDesc)conjuntoDesc.textContent="Elegante: Camisa de vestir, pantalón formal y zapatos.";
-      if(legLeft){legLeft.setAttribute("stroke","#3b2314");legLeft.setAttribute("stroke-width","13");}
-      if(legRight){legRight.setAttribute("stroke","#3b2314");legRight.setAttribute("stroke-width","13");}
-      if(footLeft){footLeft.setAttribute("fill","#2c180e");footLeft.setAttribute("stroke","#fffaf0");}
-      if(footRight){footRight.setAttribute("fill","#2c180e");footRight.setAttribute("stroke","#fffaf0");}
-      if(outfitLayer){
-        outfitLayer.innerHTML=`
-          <path d="M35 70 L101 70 L97 127 L39 127 Z" fill="#fffaf0" stroke="#d6b48c" stroke-width="2"/>
-          <path d="M59 70 L68 84 L77 70" fill="none" stroke="#5c3a21" stroke-width="2"/>
-          <polygon points="68,84 64,104 68,121 72,104" fill="#5c3a21"/>
-        `;
-      }
-      if(headWearLayer){
-        headWearLayer.innerHTML=`
-          <path d="M48 27 Q48 10 68 10 Q88 10 88 27 Q82 21 68 21 Q54 21 48 27 Z" fill="#3b2314"/>
-          <rect x="52" y="33" width="12" height="8" rx="2" fill="none" stroke="#fffaf0" stroke-width="1.6"/>
-          <rect x="72" y="33" width="12" height="8" rx="2" fill="none" stroke="#fffaf0" stroke-width="1.6"/>
-          <line x1="64" y1="37" x2="72" y2="37" stroke="#fffaf0" stroke-width="1.6"/>
-        `;
-      }
+      if(conjuntoDesc)conjuntoDesc.textContent="Conjunto número 2 · Elegante: presencia limpia, acabado fino y detalle de Barbería Sensi King.";
     }else{
-      if(conjuntoDesc)conjuntoDesc.textContent="Deportivo: Conjunto Nike / Adidas, corte limpio y zapatillas.";
-      if(legLeft){legLeft.setAttribute("stroke","#111111");legLeft.setAttribute("stroke-width","13");}
-      if(legRight){legRight.setAttribute("stroke","#111111");legRight.setAttribute("stroke-width","13");}
-      if(footLeft){footLeft.setAttribute("fill","#ffffff");footLeft.setAttribute("stroke","#111111");}
-      if(footRight){footRight.setAttribute("fill","#ffffff");footRight.setAttribute("stroke","#111111");}
-      if(outfitLayer){
-        outfitLayer.innerHTML=`
-          <path d="M34 70 L102 70 L98 127 L38 127 Z" fill="#141416" stroke="#ffffff" stroke-width="2"/>
-          <path d="M36 73 L40 126 M100 73 L96 126" stroke="#ffffff" stroke-width="2.2"/>
-          <path d="M51 99 Q64 105 86 90 Q68 99 54 95 Z" fill="#ffffff"/>
-        `;
-      }
-      if(headWearLayer){
-        headWearLayer.innerHTML=`
-          <path d="M48 27 Q48 10 68 10 Q88 10 88 27 Q82 21 68 21 Q54 21 48 27 Z" fill="#18181b"/>
-          <path d="M62 17 Q69 20 82 15 Q72 18 64 15 Z" fill="#ffffff"/>
-        `;
-      }
+      if(conjuntoDesc)conjuntoDesc.textContent="Conjunto número 3 · Deportivo: estilo activo, degradado limpio y acabado pro en Barbería Sensi King.";
     }
-
+    if(conjuntoBadge){
+      conjuntoBadge.textContent=CONJUNTO_EMOJIS[k]||"🔥";
+      conjuntoBadge.setAttribute("data-conjunto",k);
+    }
     if(withSound)playConjuntoAudio(k);
   }
 
@@ -882,8 +764,7 @@ render();
     initXecoParticles();
     cancelAnimationFrame(xRaf);
     xRaf=requestAnimationFrame(renderXecoParticles);
-    box.scrollTop=0;
-    window.scrollTo(0,0);
+    box.scrollTop=0;window.scrollTo(0,0);
     setTimeout(()=>inp.focus(),60);
   }
   function closeRoom(){
@@ -905,14 +786,12 @@ render();
     d.textContent=txt;
     if(typeof ctaSvcIdx==="number" && SV[ctaSvcIdx]){
       const b=document.createElement("button");
-      b.type="button";
-      b.className="ai-cta";
-      b.textContent="Reservar "+SV[ctaSvcIdx][0]+" (S/ "+SV[ctaSvcIdx][1]+")";
+      b.type="button";b.className="ai-cta";
+      b.textContent="Reservar "+SV[ctaSvcIdx][0]+" (S/ "+SV[ctaSvcIdx][1]+") · Sensi King";
       b.addEventListener("click",()=>{
         S.svc=ctaSvcIdx;
         if(user)tab="res";
-        render();
-        closeRoom();
+        render();closeRoom();
         $("app").scrollIntoView({behavior:"smooth"});
       });
       d.appendChild(document.createElement("br"));
@@ -928,7 +807,6 @@ render();
       const dataUrl=ev.target.result;
       photoPreview.src=dataUrl;
       photoPreview.classList.add("show");
-
       const img=new Image();
       img.onload=()=>{
         const canvas=document.createElement("canvas");
@@ -937,7 +815,6 @@ render();
         const ctx=canvas.getContext("2d");
         ctx.drawImage(img,0,0,w,h);
         const px=ctx.getImageData(0,0,w,h).data;
-
         let lumSum=0,count=0,edgeDiff=0;
         for(let y=20;y<h-20;y+=2){
           for(let x=20;x<w-20;x+=2){
@@ -956,13 +833,8 @@ render();
         const shapePool=["Cuadrado","Diamante","Ovalado","Redondo","Alargado"];
         const detected=shapePool[(file.size+Math.round(avgLum*10)+Math.round(avgEdge*10))%shapePool.length];
         const skinGuess=avgLum>155?"Clara":avgLum>95?"Trigueña / Media":"Morena / Oscura";
-
-        quiz.active=true;
-        quiz.face=detected.toLowerCase();
-        quiz.skin=skinGuess.toLowerCase();
-        quiz.step=3;
-
-        addMsg("📷 Foto analizada:\n• Forma de rostro estimada: "+detected+"\n• Tipo de piel estimado: "+skinGuess+"\n• Definición de bordes: "+(avgEdge>18?"marcada":"suave")+"\n\n¿Cómo son tus cejas?","bot");
+        quiz.active=true;quiz.face=detected.toLowerCase();quiz.skin=skinGuess.toLowerCase();quiz.step=3;
+        addMsg("📷 Foto analizada para Barbería Sensi King:\n• Forma de rostro estimada: "+detected+"\n• Tipo de piel estimado: "+skinGuess+"\n• Definición de bordes: "+(avgEdge>18?"marcada":"suave")+"\n\n¿Cómo son tus cejas?","bot");
         setChips(BROWS);
       };
       img.src=dataUrl;
@@ -972,14 +844,13 @@ render();
 
   function startQuiz(){
     quiz.active=true;quiz.step=1;quiz.face="";quiz.skin="";quiz.brow="";quiz.style="";
-    addMsg("Empecemos paso a paso. ¿Qué forma tiene tu rostro?","bot");
+    addMsg("Empecemos paso a paso en Barbería Sensi King. ¿Qué forma tiene tu rostro?","bot");
     setChips(FACES);
   }
 
   function buildFullRecommendation(){
     const f=quiz.face,sk=quiz.skin,br=quiz.brow,st=quiz.style;
     let corte="",motivo="",cejas="",tinte="",ondulacion="",svcIdx=1;
-
     if(f.includes("redondo")){
       corte="High Fade o Mid Fade con textura arriba (Quiff / Crop con volumen)";
       motivo="En rostro redondo, limpiar laterales con degradado estiliza y da altura.";
@@ -996,7 +867,6 @@ render();
       corte="Mid Fade, Taper Fade o corte clásico";
       motivo="El rostro ovalado es equilibrado y acepta distintos largos y acabados.";
     }
-
     if(br.includes("poblada")){
       cejas="Limpieza suave del contorno y definición natural conservando grosor.";
       svcIdx=6;
@@ -1007,7 +877,6 @@ render();
       cejas="Limpieza de entrecejo y perfilado limpio acorde al corte.";
       svcIdx=6;
     }
-
     if(st.includes("platinado")){
       tinte="Rubio platinado: requiere decoloración y matizador; resalta fuerte en tonos claros/medios y da contraste urbano en pieles oscuras.";
     }else if(st.includes("fantasía")||st.includes("fantasia")||st.includes("color")){
@@ -1018,18 +887,12 @@ render();
     }else{
       tinte="Sin tinte (mantener tu color natural, sin decoloración).";
     }
-
-    if(!ondulacion){
-      ondulacion="Sin ondulación (puedes elegir ondulación si buscas ondas/rizos con volumen).";
-    }
-
-    if(sk.includes("sensible")){
-      motivo+=" (Piel sensible: cuidado suave y menor fricción).";
-    }
+    if(!ondulacion)ondulacion="Sin ondulación (puedes elegir ondulación si buscas ondas/rizos con volumen).";
+    if(sk.includes("sensible"))motivo+=" (Piel sensible: cuidado suave y menor fricción).";
 
     quiz.active=false;quiz.step=0;
     addMsg(
-      "✨ Asesoría XECO IA lista:\n\n"+
+      "✨ Asesoría de XECO IA para Barbería Sensi King lista:\n\n"+
       "• Rostro: "+f.charAt(0).toUpperCase()+f.slice(1)+"\n"+
       "• Corte ideal: "+corte+"\n"+
       "• Motivo: "+motivo+"\n"+
@@ -1037,8 +900,7 @@ render();
       "• Tinte: "+tinte+"\n"+
       "• Ondulación: "+ondulacion+"\n"+
       "• Servicio sugerido: "+SV[svcIdx][0]+" (S/ "+SV[svcIdx][1]+")",
-      "bot",
-      svcIdx
+      "bot",svcIdx
     );
     setChips(["Asesoría completa","📷 Subir foto",...HOME_CHIPS.slice(0,4)]);
   }
@@ -1051,86 +913,50 @@ render();
 
     if(s.includes("salir")||s.includes("reiniciar")||s.includes("cancelar")){
       quiz.active=false;quiz.step=0;
-      addMsg("Listo, reiniciamos. Dime qué necesitas puntualmente (solo cejas, corte, barba, tinte, precios o asesoría completa).","bot");
-      setChips(HOME_CHIPS);
-      return;
+      addMsg("Listo, reiniciamos en Barbería Sensi King. Dime qué necesitas puntualmente (solo cejas, corte, barba, tinte, precios o asesoría completa).","bot");
+      setChips(HOME_CHIPS);return;
     }
+    if(quiz.active && quiz.step===1){quiz.face=s;quiz.step=2;addMsg("Anotado ("+raw+"). ¿Qué tipo de piel tienes?","bot");setChips(SKINS);return;}
+    if(quiz.active && quiz.step===2){quiz.skin=s;quiz.step=3;addMsg("Perfecto. ¿Cómo son tus cejas?","bot");setChips(BROWS);return;}
+    if(quiz.active && quiz.step===3){quiz.brow=s;quiz.step=4;addMsg("Genial. ¿Prefieres sin tinte, rubio platinado, tinte de color u ondulación?","bot");setChips(STYLES);return;}
+    if(quiz.active && quiz.step===4){quiz.style=s;buildFullRecommendation();return;}
+    if(s.includes("foto")){photoInput.click();return;}
 
-    if(quiz.active && quiz.step===1){
-      quiz.face=s;quiz.step=2;
-      addMsg("Anotado ("+raw+"). ¿Qué tipo de piel tienes?","bot");
-      setChips(SKINS);return;
-    }
-    if(quiz.active && quiz.step===2){
-      quiz.skin=s;quiz.step=3;
-      addMsg("Perfecto. ¿Cómo son tus cejas?","bot");
-      setChips(BROWS);return;
-    }
-    if(quiz.active && quiz.step===3){
-      quiz.brow=s;quiz.step=4;
-      addMsg("Genial. ¿Prefieres sin tinte, rubio platinado, tinte de color u ondulación?","bot");
-      setChips(STYLES);return;
-    }
-    if(quiz.active && quiz.step===4){
-      quiz.style=s;buildFullRecommendation();return;
-    }
-
-    if(s.includes("foto")){
-      photoInput.click();
-      return;
-    }
-
-    const asksBrow = s.includes("ceja");
-    const asksBeard = s.includes("barba");
-    const asksCut = s.includes("corte") || s.includes("fade") || s.includes("degradado") || s.includes("clásico") || s.includes("clasico") || s.includes("niño") || s.includes("nino");
-    const asksFull = s.includes("completo") || s.includes("todo");
+    const asksBrow=s.includes("ceja");
+    const asksBeard=s.includes("barba");
+    const asksCut=s.includes("corte")||s.includes("fade")||s.includes("degradado")||s.includes("clásico")||s.includes("clasico")||s.includes("niño")||s.includes("nino");
+    const asksFull=s.includes("completo")||s.includes("todo");
 
     if(asksBrow && !asksCut && !asksBeard && !asksFull){
-      addMsg("Solo perfilado de cejas cuesta S/ 5. Definimos contorno y limpieza sin recargarte otros servicios.","bot",5);
+      addMsg("En Barbería Sensi King, solo perfilado de cejas cuesta S/ 5. Definimos contorno y limpieza sin recargarte otros servicios.","bot",5);
       setChips(HOME_CHIPS);return;
     }
     if(asksBeard && !asksCut && !asksFull){
-      if(asksBrow){
-        addMsg("Si buscas barba y cejas, tenemos:\n• Solo barba: S/ 12\n• Perfilado de cejas: S/ 5\n• Servicio completo (corte + barba + cejas): S/ 35","bot",3);
-      }else{
-        addMsg("Solo barba cuesta S/ 12 (y corte + barba cuesta S/ 30).","bot",3);
-      }
+      if(asksBrow)addMsg("En Barbería Sensi King, para barba y cejas tenemos:\n• Solo barba: S/ 12\n• Perfilado de cejas: S/ 5\n• Servicio completo (corte + barba + cejas): S/ 35","bot",3);
+      else addMsg("En Barbería Sensi King, solo barba cuesta S/ 12 (y corte + barba cuesta S/ 30).","bot",3);
       setChips(HOME_CHIPS);return;
     }
     if(asksCut && !asksBeard && !asksBrow && !asksFull){
-      if(s.includes("clásico")||s.includes("clasico")){
-        addMsg("El corte clásico cuesta S/ 15 (citas de 1 hora).","bot",0);
-      }else if(s.includes("niño")||s.includes("nino")){
-        addMsg("El corte para niños cuesta S/ 12 (citas de 1 hora).","bot",4);
-      }else{
-        addMsg("El corte degradado (fade) cuesta S/ 20 (y el corte clásico cuesta S/ 15).","bot",1);
-      }
+      if(s.includes("clásico")||s.includes("clasico"))addMsg("En Barbería Sensi King, el corte clásico cuesta S/ 15 (citas de 1 hora).","bot",0);
+      else if(s.includes("niño")||s.includes("nino"))addMsg("En Barbería Sensi King, el corte para niños cuesta S/ 12 (citas de 1 hora).","bot",4);
+      else addMsg("En Barbería Sensi King, el corte degradado (fade) cuesta S/ 20 (y el corte clásico cuesta S/ 15).","bot",1);
       setChips(HOME_CHIPS);return;
     }
-    if(asksFull){
-      addMsg("El servicio completo (corte + barba + cejas) cuesta S/ 35.","bot",6);
-      setChips(HOME_CHIPS);return;
-    }
-
-    if(s.includes("asesor")||s.includes("rostro")||s.includes("estilo")||s.includes("tinte")||s.includes("platinado")||s.includes("ondul")||s.includes("piel")){
-      startQuiz();return;
-    }
+    if(asksFull){addMsg("En Barbería Sensi King, el servicio completo (corte + barba + cejas) cuesta S/ 35.","bot",6);setChips(HOME_CHIPS);return;}
+    if(s.includes("asesor")||s.includes("rostro")||s.includes("estilo")||s.includes("tinte")||s.includes("platinado")||s.includes("ondul")||s.includes("piel")){startQuiz();return;}
     if(s.includes("precio")||s.includes("costo")||s.includes("cuanto")||s.includes("cuánto")){
       addMsg("Lista de precios de Barbería Sensi King:\n"+SV.map(x=>"• "+x[0]+": S/ "+x[1]).join("\n")+"\n\nCitas de 1 hora.","bot");
       setChips(HOME_CHIPS);return;
     }
     if(s.includes("comprar")||s.includes("reservar")||s.includes("cita")){
       if(user){tab="res";render();}
-      closeRoom();
-      $("app").scrollIntoView({behavior:"smooth"});
-      return;
+      closeRoom();$("app").scrollIntoView({behavior:"smooth"});return;
     }
     if(s.includes("hora")||s.includes("abierto")){
-      addMsg("Atendemos todos los días de 6:00 a. m. a 11:00 p. m. (turnos desde "+hlabel(H0)+" hasta "+hlabel(H1)+").","bot");
+      addMsg("Barbería Sensi King atiende todos los días de 6:00 a. m. a 11:00 p. m. (turnos desde "+hlabel(H0)+" hasta "+hlabel(H1)+").","bot");
       setChips(HOME_CHIPS);return;
     }
-
-    addMsg("Soy XECO IA. Dime qué buscas —por ejemplo: «solo cejas», «fade», «barba», «precios»— o elige «Asesoría completa» para evaluar rostro, piel, cejas, tinte y ondulación.","bot");
+    addMsg("Soy XECO IA de Barbería Sensi King. Dime qué buscas —por ejemplo: «solo cejas», «fade», «barba», «precios»— o elige «Asesoría completa» para evaluar rostro, piel, cejas, tinte y ondulación.","bot");
     setChips(HOME_CHIPS);
   }
 
@@ -1138,9 +964,7 @@ render();
   setChips(HOME_CHIPS);
 
   document.querySelectorAll(".style-opt").forEach(btnOpt=>{
-    btnOpt.addEventListener("click",()=>{
-      applyConjunto(btnOpt.dataset.conjunto,true);
-    });
+    btnOpt.addEventListener("click",()=>applyConjunto(btnOpt.dataset.conjunto,true));
   });
 
   photoBtn.addEventListener("click",()=>photoInput.click());
@@ -1157,7 +981,7 @@ render();
   applyConjunto("deportivo",false);
 })();
 
-/* ===== Partículas página principal ===== */
+/* Partículas página principal */
 (function(){
   const c=$("fx"),x=c.getContext("2d"),still=matchMedia("(prefers-reduced-motion: reduce)").matches;
   let W,H,P=[];
@@ -1181,7 +1005,7 @@ render();
   draw();
 })();
 
-/* ===== Figuras flotantes ===== */
+/* Figuras flotantes */
 (function(){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const ICONS=[
