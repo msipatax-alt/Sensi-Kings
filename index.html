@@ -298,6 +298,7 @@ body.ai-active .glow{display:none!important}
   .style-opt{text-align:center;padding:9px 8px}
 }
 .style-switcher-grid{display:flex;flex-direction:column;gap:6px}
+@media(max-width:640px){.style-switcher-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 .ai-msgs{
   padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;
@@ -402,6 +403,8 @@ body[data-conjunto] .ai-btn{background:linear-gradient(135deg,var(--card),#09090
 /* Experiencia de entrada y panel de cliente */
 body:not(.login-open):not(.signed-in) #app{display:none}
 body.login-open #app,body.signed-in #app{display:block}
+body.signed-in #sobreNosotros{display:none!important}
+body.signed-in .ai-btn{display:block}
 .entry-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
 .entry-main-btn{width:100%;min-height:54px;border-radius:15px;font-size:16px}
 .btn-ai-entry.entry-main-btn{padding:12px 18px}
@@ -412,26 +415,65 @@ body.login-open #app,body.signed-in #app{display:block}
 .dashboard-action{width:100%;min-height:64px;padding:16px 20px;border-radius:16px;font-size:17px;justify-content:center}
 #bookingPanel{scroll-margin-top:18px}
 #app .card{margin-bottom:18px}
-#app .tabs{gap:10px;margin:18px 0; padding:3px 0 8px}
+#app .tabs{gap:10px;margin:18px 0;padding:3px 0 8px}
 #app .tab{padding:12px 20px}
-.ai-top{flex-wrap:wrap}
-.ai-top>div:last-child{display:flex;gap:10px;flex-wrap:wrap}
-.ai-back{min-height:42px}
-.ai-wrap{gap:14px;padding:16px 16px 34px}
-.ai-msgs{gap:12px;min-height:190px;padding:16px}
-.ai-in{gap:12px;padding:12px;margin-bottom:8px}
-.ai-in input[type="text"]{min-width:0}
-.ai-send{min-width:86px}
-@media(max-width:560px){
+
+/* XECO IA: cabecera compacta y sala equilibrada */
+.ai-top{flex:0 0 auto;min-height:54px;padding:7px 12px;gap:10px;flex-wrap:nowrap;align-items:center}
+.ai-brand{font-size:14px;line-height:1.2;max-width:none;white-space:nowrap}
+.ai-brand small{font-size:10px;line-height:1.2;margin-top:2px}
+.ai-top>div:last-child{display:flex;gap:7px;flex-wrap:nowrap;align-items:center}
+.ai-back{min-height:36px;padding:7px 11px;font-size:12px;line-height:1;white-space:nowrap}
+.ai-wrap{gap:11px;padding:12px 14px 24px}
+.ai-hero-card{gap:12px;padding:11px 12px;border-radius:18px}
+.human-stage{width:84px;height:88px}
+.conjunto-emoji-badge{width:76px;height:76px;border-radius:18px;font-size:42px}
+.ai-hero-txt h2{font-size:16px}
+.ai-hero-txt p{font-size:12px;line-height:1.35;margin-bottom:7px}
+.style-switcher{flex-basis:156px;padding:8px;gap:5px}
+.style-switcher-title{font-size:10px}
+.style-opt{padding:7px 9px;font-size:12px}
+.ai-msgs{gap:10px;min-height:150px;max-height:34vh;padding:13px}
+.ai-in{gap:8px;padding:9px;margin-bottom:6px}
+.ai-in input[type="text"]{min-width:0;padding:9px 10px;font-size:14px}
+.ai-send{min-width:76px}
+@media(max-width:640px){
   .about-entry{padding:22px 17px}
   .entry-actions{grid-template-columns:1fr;gap:12px}
   .entry-main-btn{min-height:56px}
-  .ai-top{align-items:flex-start}
-  .ai-brand{max-width:48%}
-  .ai-top>div:last-child{margin-left:auto}
-  .ai-back{padding:9px 12px;font-size:12px}
-  .ai-in{align-items:stretch}
+  .ai-stage{overflow-y:auto}
+  .ai-top{position:sticky;top:0;padding:6px 9px;min-height:48px}
+  .ai-brand{font-size:12px;max-width:42%;overflow:hidden;text-overflow:ellipsis}
+  .ai-brand small{font-size:9px}
+  .ai-top>div:last-child{margin-left:auto;gap:5px}
+  .ai-back{min-height:34px;padding:7px 9px;font-size:11px}
+  .ai-wrap{padding:9px 10px 20px;gap:9px}
+  .ai-hero-card{flex-direction:column;align-items:stretch;padding:10px;gap:8px}
+  .human-left-box{gap:9px}
+  .human-stage{width:64px;height:68px}
+  .conjunto-emoji-badge{width:60px;height:60px;border-radius:14px}
+  .ai-hero-txt h2{font-size:14px}
+  .ai-hero-txt p{font-size:11px;margin-bottom:5px}
+  .style-switcher{flex:none;width:100%;padding:7px}
+  .style-switcher-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .style-opt{text-align:center;padding:8px 5px;font-size:11px}
+  .ai-msgs{min-height:130px;max-height:32vh;padding:11px}
+  .ai-m{font-size:13px}
+  .ai-q{gap:5px}
+  .ai-chip{font-size:11px;padding:7px 10px}
+  .ai-in{align-items:stretch;padding:8px;gap:6px}
+  .ai-in input[type="text"]{font-size:14px}
 }
+@media(max-width:360px){.ai-brand small{display:none}.ai-back{padding:7px;font-size:10px}.ai-brand{max-width:38%}}
+
+
+/* Legibilidad y alineación global en los tres temas */
+body[data-conjunto] .about-lead,body[data-conjunto] .dashboard-room p,body[data-conjunto] label,body[data-conjunto] .mut{color:var(--mut)}
+body[data-conjunto] h1,body[data-conjunto] h2,body[data-conjunto] .dashboard-room h2{color:var(--tx)}
+body[data-conjunto] .btn.o{color:var(--tx)!important}
+.entry-actions{align-items:stretch}
+.entry-main-btn{min-width:0;white-space:normal}
+@media(max-width:560px){.dashboard-room{padding:18px 15px}.dashboard-action{min-height:58px;font-size:16px}}
 
 </style>
 </head>
@@ -472,7 +514,7 @@ body.login-open #app,body.signed-in #app{display:block}
 
   <header class="ai-top">
     <div class="ai-brand">SALA · <b>XECO IA</b><small>Barbería Sensi King · Conjuntos 1, 2 y 3</small></div>
-    <div style="display:flex;gap:8px"><button class="ai-back" id="aiMute" type="button">🔊 Música</button><button class="ai-back" id="aiClose" type="button">← Regresar</button></div>
+    <div style="display:flex;gap:8px"><button class="ai-back" id="aiMute" type="button">🔊 Música</button><button class="ai-back" id="aiClose" type="button">← Volver</button></div>
   </header>
 
   <div class="ai-wrap">
@@ -941,7 +983,9 @@ render();
     if(withSound)playConjuntoAudio(k);
   }
 
+  let salaVistaAnterior=null;
   function openRoom(){
+    salaVistaAnterior={loginOpen:document.body.classList.contains("login-open")};
     box.classList.add("open");
     box.setAttribute("aria-hidden","false");
     document.body.classList.add("ai-active");
@@ -959,6 +1003,10 @@ render();
     box.setAttribute("aria-hidden","true");
     document.body.classList.remove("ai-active");
     btn.setAttribute("aria-expanded","false");
+    /* Regresa a la vista anterior y conserva la música en reproducción. */
+    if(user){document.body.classList.remove("login-open");document.body.classList.add("signed-in");}
+    else if(salaVistaAnterior && salaVistaAnterior.loginOpen){document.body.classList.add("login-open");}
+    salaVistaAnterior=null;
   }
 
   function setChips(list){
