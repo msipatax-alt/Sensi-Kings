@@ -940,12 +940,7 @@ render();
         quiz.skin=skinGuess.toLowerCase();
         quiz.step=3;
 
-        addMsg("📷 Foto analizada:
-• Forma de rostro estimada: "+detected+"
-• Tipo de piel estimado: "+skinGuess+"
-• Definición de bordes: "+(avgEdge>18?"marcada":"suave")+"
-
-¿Cómo son tus cejas?","bot");
+        addMsg("📷 Foto analizada:\n• Forma de rostro estimada: "+detected+"\n• Tipo de piel estimado: "+skinGuess+"\n• Definición de bordes: "+(avgEdge>18?"marcada":"suave")+"\n\n¿Cómo son tus cejas?","bot");
         setChips(BROWS);
       };
       img.src=dataUrl;
@@ -1012,21 +1007,13 @@ render();
 
     quiz.active=false;quiz.step=0;
     addMsg(
-      "✨ Asesoría XECO IA lista:
-
-"+
-      "• Rostro: "+f.charAt(0).toUpperCase()+f.slice(1)+"
-"+
-      "• Corte ideal: "+corte+"
-"+
-      "• Motivo: "+motivo+"
-"+
-      "• Cejas: "+cejas+"
-"+
-      "• Tinte: "+tinte+"
-"+
-      "• Ondulación: "+ondulacion+"
-"+
+      "✨ Asesoría XECO IA lista:\n\n"+
+      "• Rostro: "+f.charAt(0).toUpperCase()+f.slice(1)+"\n"+
+      "• Corte ideal: "+corte+"\n"+
+      "• Motivo: "+motivo+"\n"+
+      "• Cejas: "+cejas+"\n"+
+      "• Tinte: "+tinte+"\n"+
+      "• Ondulación: "+ondulacion+"\n"+
       "• Servicio sugerido: "+SV[svcIdx][0]+" (S/ "+SV[svcIdx][1]+")",
       "bot",
       svcIdx
@@ -1107,11 +1094,7 @@ render();
       startQuiz();return;
     }
     if(s.includes("precio")||s.includes("costo")||s.includes("cuanto")||s.includes("cuánto")){
-      addMsg("Lista de precios de Barbería Sensi King:
-"+SV.map(x=>"• "+x[0]+": S/ "+x[1]).join("
-")+"
-
-Citas de 1 hora.","bot");
+      addMsg("Lista de precios de Barbería Sensi King:\n"+SV.map(x=>"• "+x[0]+": S/ "+x[1]).join("\n")+"\n\nCitas de 1 hora.","bot");
       setChips(HOME_CHIPS);return;
     }
     if(s.includes("comprar")||s.includes("reservar")||s.includes("cita")){
