@@ -546,7 +546,7 @@ const hlabel=h=>{const x=h%12||12;return x+":00 "+(h<12?"a. m.":"p. m.")};
 const today=()=>ymd(new Date());
 
 $("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola Barbería Sensi King, quiero consultar una cita");
-$("svl").innerHTML=SV.map(s=>`<div class="sv"><span>${esc(s[0])}</span><b>S/ ${s[1]}</b></div>`).join("");
+if($("svl"))$("svl").innerHTML=SV.map(s=>`<div class="sv"><span>${esc(s[0])}</span><b>S/ ${s[1]}</b></div>`).join("");
 
 const NTFY="sensikings-ba6jukpf16hsmp6l";
 const LIMA_TZ="America/Lima";
