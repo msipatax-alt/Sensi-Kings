@@ -478,7 +478,7 @@ body[data-conjunto] .btn.o{color:var(--tx)!important}
 @media(max-width:560px){.dashboard-room{padding:18px 15px}.dashboard-action{min-height:58px;font-size:16px}}
 
 
-/* Texto Sobre nosotros + Sala privada + fila de textos */
+/* Inicio: textos + Sala privada + aviso WhatsApp separado + sin parpadeo */
 .sobre-link{display:block;text-align:center;margin:16px 0 2px;color:var(--mut);font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .sobre-link:hover{color:var(--tx)}
 .sobre-row{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin:16px 0 2px}
@@ -493,6 +493,12 @@ body[data-conjunto] .btn.o{color:var(--tx)!important}
 .sala-privada-card .mut{color:var(--mut)}
 .sala-refran{margin:22px 0 0;padding:18px;border-radius:16px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.35);text-align:center;font-size:18px;font-weight:700;font-style:italic}
 .sala-close{float:right;background:transparent;border:1px solid var(--line);color:var(--tx);border-radius:99px;padding:8px 14px;cursor:pointer}
+/* Cuadro aviso WhatsApp en Mis citas: botones bien separados */
+.aviso-wa{display:flex;flex-wrap:wrap;gap:18px;margin-top:16px;align-items:center}
+.aviso-wa .btn{margin:0}
+/* Sin parpadeo: al cambiar de pestaña los cuadros aparecen directo, sin animación ni brillo */
+#app, #app *{animation:none!important;transition:none!important}
+#app .btn::after{display:none!important}
 </style>
 </head>
 <body>
@@ -724,7 +730,7 @@ function render(){
   </section>
   <div class="tabs"><button class="tab ${tab==="res"?"on":""}" data-t="res">Reservar</button><button class="tab ${tab==="mis"?"on":""}" data-t="mis">Mis citas</button>${isAdmin?`<button class="tab ${tab==="adm"?"on":""}" data-t="adm">Agenda</button><button class="tab ${tab==="ven"?"on":""}" data-t="ven">Ventas</button>`:""}</div>`;
   if(user.email===ADMIN&&!user.emailVerified)h+=`<div class="card"><b>Verifica tu correo de administrador · Barbería Sensi King</b><p class="mut">Te enviamos un mensaje a ${esc(user.email)}. Ábrelo, toca el enlace y luego pulsa el botón.</p><button class="btn s" data-a="ver">Ya verifiqué</button> <button class="btn o s" data-a="resend">Reenviar correo</button></div>`;
-  if(S.wal)h+=`<div class="card"><b>Último paso: avisa a Barbería Sensi King</b><p class="mut">Toca el botón y luego <b>Enviar</b> en WhatsApp para que el barbero reciba tu cita al instante.</p><a class="btn" href="${esc(S.wal)}" target="_blank" rel="noopener">Enviar aviso por WhatsApp</a> <button class="btn o s" data-a="xwa">Cerrar</button></div>`;
+  if(S.wal&&tab==="mis")h+=`<div class="card"><b>Último paso: avisa a Barbería Sensi King</b><p class="mut">Toca el botón y luego <b>Enviar</b> en WhatsApp para que el barbero reciba tu cita al instante.</p><div class="aviso-wa"><a class="btn" href="${esc(S.wal)}" target="_blank" rel="noopener">Enviar aviso por WhatsApp</a><button class="btn o s" data-a="xwa">Cerrar</button></div></div>`;
   h+=`<div class="msg ${S.err?"e":""}">${esc(S.msg)}</div>`;
   if(tab==="res")h+=viewRes();else if(tab==="mis")h+=viewMis();else if(tab==="adm"&&isAdmin)h+=viewAdm();else if(tab==="ven"&&isAdmin)h+=viewVen();
   a.innerHTML=h;
@@ -799,7 +805,7 @@ async function cancelB(id){
 
 document.addEventListener("click",async e=>{
   const t=e.target.closest("[data-t],[data-h],[data-a]");if(!t)return;
-  if(t.dataset.t){tab=t.dataset.t;say("");render();if(tab==="mis")loadMine();if(tab==="adm")loadAdm();if(tab==="ven")loadSales();return}
+  if(t.dataset.t){tab=t.dataset.t;say("");if(tab==="mis")loadMine();else if(tab==="adm")loadAdm();else if(tab==="ven")loadSales();else render();return}
   if(t.dataset.h){S.hour=+t.dataset.h;render();return}
   const a=t.dataset.a;
   try{
@@ -828,7 +834,7 @@ document.addEventListener("click",async e=>{
     b.set(db.doc("slots/"+id),{uid:user.uid,date:S.date,hour:h});
     await b.commit();S.hour=null;
     const reservaRegistradaEn=fechaHoraLima(new Date());
-    S.wal="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola Barbería Sensi King, soy "+(user.displayName||"un cliente")+". Reservé: "+s[0]+" (S/ "+s[1]+") el "+S.date+" a las "+hlabel(h)+".");
+    S.wal="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola quiero reservar mi cita con "+s[0]+" a S/ "+s[1]+" el "+fechaLima(S.date)+" a las "+hlabel(h)+".");
     const avisoEnviado=await notify("✂️ NUEVA RESERVA | SENSI KING",
       "✂️ BARBERÍA SENSI KING\n\n"+
       "ESTADO: RESERVA CONFIRMADA\n\n"+
