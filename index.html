@@ -131,7 +131,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 0 80px}
 .fl{position:absolute;bottom:-90px;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:0;animation:fup linear forwards}
 @keyframes fup{0%{opacity:0;transform:translateY(0) rotate(0)}15%{opacity:.5}80%{opacity:.35}100%{opacity:0;transform:translateY(-115vh) rotate(var(--rot))}}
 
-/* ===== Sala independiente del Asesor IA (sin bloquear clics) ===== */
+/* ===== Sala independiente del Asesor IA ===== */
 .ai-btn{
   position:fixed;right:16px;bottom:calc(72px + env(safe-area-inset-bottom,0));
   background:linear-gradient(135deg,#2a0944,#ff2e93);color:#fff;
@@ -178,33 +178,39 @@ body.ai-active .glow{display:none!important}
 .ai-back:hover,.ai-back:active{background:#00e5ff;color:#05131a}
 
 .ai-wrap{
-  width:min(820px,100%);margin:0 auto;padding:12px 16px;
+  width:min(840px,100%);margin:0 auto;padding:12px 16px;
   display:flex;flex-direction:column;gap:10px;flex:1;min-height:0;
   position:relative;z-index:1;
 }
 
 .ai-hero-card{
-  position:relative;display:flex;align-items:center;gap:14px;
-  padding:10px 14px;border-radius:20px;
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:12px 14px;border-radius:22px;
   background:rgba(27,13,48,.92);border:1px solid rgba(255,92,200,.42);
   box-shadow:0 8px 26px rgba(0,0,0,.45),inset 0 0 20px rgba(255,92,200,.12);
   overflow:visible;
 }
 
+.skull-left-box{
+  display:flex;align-items:center;gap:12px;flex:1;min-width:0;
+}
+
 .skull-stage{
-  position:relative;width:96px;height:132px;flex:0 0 auto;
+  position:relative;width:112px;height:166px;flex:0 0 auto;
   display:flex;align-items:center;justify-content:center;cursor:pointer;
   touch-action:manipulation;
 }
 .skull-body{
-  width:92px;height:128px;
+  width:108px;height:162px;
   filter:drop-shadow(0 0 12px rgba(255,92,200,.45));
   transition:transform .25s ease,filter .25s ease;
-  transform-origin:50% 60%;
+  transform-origin:50% 55%;
 }
-.skull-head{transform-box:fill-box;transform-origin:50% 80%}
+.skull-head{transform-box:fill-box;transform-origin:50% 82%}
 .arm-right{transform-box:fill-box;transform-origin:15% 18%}
 .arm-left{transform-box:fill-box;transform-origin:85% 18%}
+.leg-left{transform-box:fill-box;transform-origin:50% 5%}
+.leg-right{transform-box:fill-box;transform-origin:50% 5%}
 
 .skull-stage.touching-face .skull-head{animation:headInspect 1s ease-in-out 2}
 .skull-stage.touching-face .arm-right{animation:reachFace 1s ease-in-out 2}
@@ -225,7 +231,7 @@ body.ai-active .glow{display:none!important}
 @keyframes pocketReach{0%,100%{transform:rotate(0deg) translateY(0)}50%{transform:rotate(14deg) translateY(3px)}}
 
 .bullet-fx{
-  position:absolute;left:78px;top:64px;width:15px;height:6px;
+  position:absolute;left:90px;top:74px;width:15px;height:6px;
   border-radius:3px 99px 99px 3px;
   background:linear-gradient(90deg,#ff5cc8,#ffd84d 65%,#ffffff);
   box-shadow:0 0 10px #ffd84d,0 0 18px #ff49ab;
@@ -239,7 +245,7 @@ body.ai-active .glow{display:none!important}
 }
 
 .bill-fx{
-  position:absolute;left:var(--bx,44px);top:var(--by,88px);
+  position:absolute;left:var(--bx,48px);top:var(--by,96px);
   width:24px;height:13px;border-radius:3px;
   background:linear-gradient(135deg,#2ce682,#8affb8);
   border:1px solid #d9ffe8;color:#052b14;font-size:8px;font-weight:900;
@@ -271,6 +277,37 @@ body.ai-active .glow{display:none!important}
   border:1px solid #ff5cc8;display:none;
 }
 .ai-photo-preview.show{display:inline-block}
+
+/* Panel lateral: Cambiar stylo */
+.style-switcher{
+  flex:0 0 176px;
+  display:flex;flex-direction:column;gap:6px;
+  padding:10px;border-radius:16px;
+  background:rgba(13,7,24,.88);
+  border:1px solid rgba(139,233,253,.32);
+}
+.style-switcher-title{
+  font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;
+  color:#8be9fd;margin-bottom:2px;
+}
+.style-opt{
+  background:#1c0f32;color:#f5efff;border:1px solid rgba(255,121,198,.35);
+  border-radius:11px;padding:7px 10px;font-size:12px;font-weight:700;
+  text-align:left;cursor:pointer;touch-action:manipulation;transition:.15s;
+}
+.style-opt small{display:block;font-size:10.5px;font-weight:500;color:#b8add4}
+.style-opt.active{
+  background:linear-gradient(135deg,#ff49ab,#00e5ff);
+  color:#080814;border-color:transparent;box-shadow:0 0 14px rgba(255,73,171,.45);
+}
+.style-opt.active small{color:#080814;font-weight:600}
+
+@media (max-width:640px){
+  .ai-hero-card{flex-direction:column;align-items:stretch}
+  .style-switcher{flex:none;width:100%}
+  .style-switcher-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+}
+.style-switcher-grid{display:flex;flex-direction:column;gap:6px}
 
 .ai-msgs{
   padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;
@@ -346,72 +383,101 @@ body.ai-active .glow{display:none!important}
 
 <section class="ai-stage" id="aiBox" aria-label="Sala Asesor de estilo Sensi Kings" aria-hidden="true">
   <header class="ai-top">
-    <div class="ai-brand">SALA IA · <b>SENSI KINGS</b><small>Rostro, Piel, Cejas, Tinte Platinado y Ondulación</small></div>
+    <div class="ai-brand">SALA IA · <b>SENSI KINGS</b><small>Calavera Humana 3 Stylos · Cejas, Rostro, Piel, Tinte y Ondulación</small></div>
     <button class="ai-back" id="aiClose" type="button">← Regresar</button>
   </header>
 
   <div class="ai-wrap">
     <div class="ai-hero-card" id="aiHeroCard">
-      <div class="skull-stage" id="skullStage" title="Toca la calavera">
-        <svg class="skull-body" viewBox="0 0 120 165" role="img" aria-label="Calavera barbero de cuerpo completo con buzz cut y delantal">
-          <defs>
-            <linearGradient id="buzzGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#ff49ab"/>
-              <stop offset="100%" stop-color="#00e5ff"/>
-            </linearGradient>
-            <linearGradient id="apronGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#241340"/>
-              <stop offset="100%" stop-color="#110920"/>
-            </linearGradient>
-          </defs>
-          <rect x="38" y="128" width="16" height="32" rx="6" fill="#180d2c" stroke="#8be9fd" stroke-width="2"/>
-          <rect x="66" y="128" width="16" height="32" rx="6" fill="#180d2c" stroke="#8be9fd" stroke-width="2"/>
-          <g class="arm-left">
-            <path d="M30 82 Q16 98 22 118" fill="none" stroke="#f5f2fc" stroke-width="9" stroke-linecap="round"/>
-            <path d="M30 82 Q16 98 22 118" fill="none" stroke="#190e2c" stroke-width="2.2" stroke-linecap="round"/>
-            <circle cx="22" cy="119" r="6" fill="#00e5ff" stroke="#140924" stroke-width="2"/>
-          </g>
-          <g class="arm-right">
-            <path d="M90 82 Q105 96 98 116" fill="none" stroke="#f5f2fc" stroke-width="9" stroke-linecap="round"/>
-            <path d="M90 82 Q105 96 98 116" fill="none" stroke="#190e2c" stroke-width="2.2" stroke-linecap="round"/>
-            <circle cx="98" cy="117" r="6" fill="#ff49ab" stroke="#140924" stroke-width="2"/>
-          </g>
-          <path d="M28 76 L92 76 L88 132 L32 132 Z" fill="url(#apronGrad)" stroke="#ff5cc8" stroke-width="2.4"/>
-          <path d="M40 76 L45 58 M80 76 L75 58" stroke="#00e5ff" stroke-width="3" stroke-linecap="round"/>
-          <rect x="35" y="96" width="20" height="17" rx="4" fill="#150a26" stroke="#2ce682" stroke-width="1.8"/>
-          <rect x="38" y="91" width="14" height="7" rx="1.5" fill="#2ce682" stroke="#08381b" stroke-width="1.2"/>
-          <rect x="65" y="96" width="20" height="17" rx="4" fill="#150a26" stroke="#2ce682" stroke-width="1.8"/>
-          <rect x="68" y="91" width="14" height="7" rx="1.5" fill="#2ce682" stroke="#08381b" stroke-width="1.2"/>
-          <g class="skull-head">
-            <rect x="51" y="54" width="18" height="12" rx="4" fill="#e8e4f3" stroke="#1b102e" stroke-width="2"/>
-            <path d="M31 34 Q31 9 60 9 Q89 9 89 34 Q89 21 60 21 Q31 21 31 34 Z" fill="url(#buzzGrad)" stroke="#090612" stroke-width="2"/>
-            <path d="M37 16 L40 21 M47 12 L48 20 M56 10 L56 20 M64 10 L64 20 M73 12 L72 20 M83 16 L80 21" stroke="#090612" stroke-width="1.5" stroke-linecap="round" opacity=".75"/>
-            <path d="M31 32 Q31 19 60 19 Q89 19 89 32 Q91 47 81 54 L77 61 L43 61 L39 54 Q29 47 31 32 Z" fill="#f5f2fc" stroke="#190e2c" stroke-width="2.4"/>
-            <circle cx="47" cy="40" r="8" fill="#140924"/>
-            <circle cx="73" cy="40" r="8" fill="#140924"/>
-            <circle cx="46" cy="39" r="2.4" fill="#00e5ff"/>
-            <circle cx="72" cy="39" r="2.4" fill="#ff49ab"/>
-            <path d="M60 43 L56.5 50.5 L63.5 50.5 Z" fill="#140924"/>
-            <path d="M47 55 L47 61 M53.5 55 L53.5 61 M60 55 L60 61 M66.5 55 L66.5 61 M73 55 L73 61" stroke="#190e2c" stroke-width="2"/>
-          </g>
-        </svg>
-      </div>
+      <div class="skull-left-box">
+        <div class="skull-stage" id="skullStage" title="Toca la calavera">
+          <!-- Calavera humana de cuerpo completo con pies y 3 estilos intercambiables -->
+          <svg class="skull-body" id="skullSvg" viewBox="0 0 130 190" role="img" aria-label="Calavera humana de cuerpo completo con pies">
+            <!-- Piernas y pies humanos -->
+            <g class="leg-left">
+              <path id="legL" d="M47 124 L43 162" stroke="#1b1228" stroke-width="12" stroke-linecap="round"/>
+              <path id="shoeL" d="M31 163 Q43 158 51 166 Q49 175 30 174 Q25 169 31 163 Z" fill="#f5f2fc" stroke="#140924" stroke-width="2.2"/>
+            </g>
+            <g class="leg-right">
+              <path id="legR" d="M83 124 L87 162" stroke="#1b1228" stroke-width="12" stroke-linecap="round"/>
+              <path id="shoeR" d="M79 166 Q87 158 99 163 Q105 169 100 174 Q81 175 79 166 Z" fill="#f5f2fc" stroke="#140924" stroke-width="2.2"/>
+            </g>
 
-      <div class="ai-hero-txt">
-        <h2>Calavera <span>Barber IA</span></h2>
-        <p>Calcula tu rostro por foto o texto, cejas, tipo de piel, tinte platinado/colores u ondulación.</p>
-        <div class="ai-photo-bar">
-          <input type="file" id="facePhotoInput" accept="image/*" style="display:none">
-          <button type="button" class="ai-photo-btn" id="facePhotoBtn">📷 Subir foto de rostro</button>
-          <img id="facePhotoPreview" class="ai-photo-preview" alt="Vista previa del rostro">
+            <!-- Brazos humanos con manos -->
+            <g class="arm-left">
+              <path id="armL" d="M34 80 Q15 98 20 121" fill="none" stroke="#f5f2fc" stroke-width="8.5" stroke-linecap="round"/>
+              <path d="M34 80 Q15 98 20 121" fill="none" stroke="#190e2c" stroke-width="2" stroke-linecap="round"/>
+              <ellipse cx="20" cy="124" rx="5.5" ry="6.5" fill="#f5f2fc" stroke="#190e2c" stroke-width="2"/>
+            </g>
+            <g class="arm-right">
+              <path id="armR" d="M96 80 Q115 96 109 119" fill="none" stroke="#f5f2fc" stroke-width="8.5" stroke-linecap="round"/>
+              <path d="M96 80 Q115 96 109 119" fill="none" stroke="#190e2c" stroke-width="2" stroke-linecap="round"/>
+              <ellipse cx="109" cy="122" rx="5.5" ry="6.5" fill="#f5f2fc" stroke="#190e2c" stroke-width="2"/>
+            </g>
+
+            <!-- Torso / Ropa humana -->
+            <g id="outfitLayer">
+              <!-- Stylo 1: Conjunto Nike -->
+              <path d="M32 72 L98 72 L94 126 L36 126 Z" fill="#181b22" stroke="#b6ff3c" stroke-width="2.3"/>
+              <path d="M47 100 Q60 107 82 91 Q65 101 50 96 Z" fill="#b6ff3c"/>
+              <path d="M34 74 L38 125 M96 74 L92 125" stroke="#ffffff" stroke-width="2.2" stroke-dasharray="4 3"/>
+            </g>
+
+            <!-- Cabeza humana con cráneo y accesorios por stylo -->
+            <g class="skull-head">
+              <rect x="56" y="56" width="18" height="14" rx="4" fill="#ebe7f5" stroke="#1b102e" stroke-width="2"/>
+              <path d="M35 33 Q35 16 65 16 Q95 16 95 33 Q97 49 86 56 L81 64 L49 64 L44 56 Q33 49 35 33 Z" fill="#f5f2fc" stroke="#190e2c" stroke-width="2.4"/>
+              <circle cx="51" cy="40" r="8" fill="#140924"/>
+              <circle cx="79" cy="40" r="8" fill="#140924"/>
+              <circle cx="50" cy="39" r="2.3" fill="#00e5ff"/>
+              <circle cx="78" cy="39" r="2.3" fill="#ff49ab"/>
+              <path d="M65 43 L61.5 51 L68.5 51 Z" fill="#140924"/>
+              <path d="M51 57 L51 64 M58 57 L58 64 M65 57 L65 64 M72 57 L72 64 M79 57 L79 64" stroke="#190e2c" stroke-width="2"/>
+              <!-- Gorra / Lentes según stylo -->
+              <g id="headGearLayer">
+                <path d="M34 26 Q35 10 65 10 Q95 10 96 26 Z" fill="#141820" stroke="#b6ff3c" stroke-width="2"/>
+                <path d="M58 23 Q66 26 84 19 Q70 23 60 20 Z" fill="#b6ff3c"/>
+                <path d="M36 26 L104 28 L96 31 L35 29 Z" fill="#0e1117" stroke="#b6ff3c" stroke-width="1.6"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="ai-hero-txt">
+          <h2>Calavera <span>Barber IA</span></h2>
+          <p id="styleDesc">Stylo 1: Conjunto Nike, gorra Nike y Jordan.</p>
+          <div class="ai-photo-bar">
+            <input type="file" id="facePhotoInput" accept="image/*" style="display:none">
+            <button type="button" class="ai-photo-btn" id="facePhotoBtn">📷 Subir foto de rostro</button>
+            <img id="facePhotoPreview" class="ai-photo-preview" alt="Vista previa del rostro">
+          </div>
         </div>
       </div>
+
+      <!-- Opción al costado: Cambiar stylo -->
+      <aside class="style-switcher" aria-label="Cambiar stylo de la calavera">
+        <div class="style-switcher-title">Cambiar stylo</div>
+        <div class="style-switcher-grid">
+          <button type="button" class="style-opt active" data-style="1">
+            1. Nike + Jordan
+            <small>Conjunto, gorra y Jordan</small>
+          </button>
+          <button type="button" class="style-opt" data-style="2">
+            2. Elegante
+            <small>Camisero, zapatos y lentes</small>
+          </button>
+          <button type="button" class="style-opt" data-style="3">
+            3. Stetik
+            <small>Baggy, araña y gorra Belé</small>
+          </button>
+        </div>
+      </aside>
     </div>
 
     <div class="ai-msgs" id="aiMsgs"></div>
     <div class="ai-q" id="aiChips"></div>
     <form class="ai-in" id="aiForm">
-      <input id="aiInput" type="text" placeholder="Escribe o toca una opción..." autocomplete="off">
+      <input id="aiInput" type="text" placeholder="Escribe lo que buscas (ej. solo cejas, fade, tinte, precios)..." autocomplete="off">
       <button class="btn s ai-send" type="submit">Enviar</button>
     </form>
   </div>
@@ -433,7 +499,15 @@ firebase.initializeApp({
 });
 const auth=firebase.auth(),db=firebase.firestore();
 const ADMIN="msipatax@gmail.com",WA="51992864467";
-const SV=[["Corte clásico",15],["Corte degradado (fade)",20],["Corte + barba",30],["Solo barba",12],["Corte para niños",12],["Perfilado de cejas",5],["Servicio completo (corte + barba + cejas)",35]];
+const SV=[
+  ["Corte clásico",15],
+  ["Corte degradado (fade)",20],
+  ["Corte + barba",30],
+  ["Solo barba",12],
+  ["Corte para niños",12],
+  ["Perfilado de cejas",5],
+  ["Servicio completo (corte + barba + cejas)",35]
+];
 const H0=6,H1=22;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -614,20 +688,93 @@ $("goReserveBtn").addEventListener("click",()=>{
 
 render();
 
-/* ===== Sala independiente del Asesor IA ===== */
+/* ===== Sala independiente del Asesor IA (Calavera Humana + 3 Stylos + Respuestas Precisas) ===== */
 (function(){
   const box=$("aiBox"),btn=$("aiToggle"),entryAiBtn=$("openAiFromEntry"),closeBtn=$("aiClose");
   const msgs=$("aiMsgs"),chips=$("aiChips"),form=$("aiForm"),inp=$("aiInput");
   const skullStage=$("skullStage"),heroCard=$("aiHeroCard");
+  const outfitLayer=$("outfitLayer"),headGearLayer=$("headGearLayer"),styleDesc=$("styleDesc");
+  const legL=$("legL"),legR=$("legR"),shoeL=$("shoeL"),shoeR=$("shoeR");
   const photoInput=$("facePhotoInput"),photoBtn=$("facePhotoBtn"),photoPreview=$("facePhotoPreview");
 
-  const HOME_CHIPS=["¿Qué corte me va?","📷 Subir foto","Precios","Horarios","Comprar / Reservar"];
+  const HOME_CHIPS=["Solo cejas","Corte degradado","Corte + barba","Precios","📷 Subir foto","Asesoría completa"];
   const FACES=["Ovalado","Redondo","Cuadrado","Alargado","Diamante"];
   const SKINS=["Clara","Trigueña / Media","Morena / Oscura","Sensible"];
   const BROWS=["Pobladas","Medias","Delgadas / Poco vello"];
   const STYLES=["Sin tinte / Natural","Rubio platinado","Tinte fantasía / Color","Ondulación / Permanentes"];
 
-  const quiz={step:0,face:"",skin:"",brow:"",style:""};
+  const quiz={active:false,step:0,face:"",skin:"",brow:"",style:""};
+
+  function applyOutfitStyle(n){
+    const k=String(n||"1");
+    document.querySelectorAll(".style-opt").forEach(b=>b.classList.toggle("active",b.dataset.style===k));
+
+    if(k==="2"){
+      // 2. Elegante: camisero, zapatos elegantes, lentes
+      if(styleDesc)styleDesc.textContent="Stylo 2: Camisero elegante, zapatos de vestir y lentes.";
+      if(legL)legL.setAttribute("stroke","#1e293b");
+      if(legR)legR.setAttribute("stroke","#1e293b");
+      if(shoeL){shoeL.setAttribute("fill","#231712");shoeL.setAttribute("stroke","#d4af37");}
+      if(shoeR){shoeR.setAttribute("fill","#231712");shoeR.setAttribute("stroke","#d4af37");}
+      if(outfitLayer){
+        outfitLayer.innerHTML=`
+          <path d="M33 72 L97 72 L93 126 L37 126 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.2"/>
+          <path d="M56 72 L65 86 L74 72" fill="none" stroke="#334155" stroke-width="2"/>
+          <polygon points="65,86 61,106 65,122 69,106" fill="#be123c"/>
+          <circle cx="65" cy="96" r="1.4" fill="#e2e8f0"/><circle cx="65" cy="108" r="1.4" fill="#e2e8f0"/>
+        `;
+      }
+      if(headGearLayer){
+        headGearLayer.innerHTML=`
+          <rect x="41" y="34" width="19" height="11" rx="3" fill="rgba(0,229,255,.16)" stroke="#ffd166" stroke-width="2"/>
+          <rect x="70" y="34" width="19" height="11" rx="3" fill="rgba(0,229,255,.16)" stroke="#ffd166" stroke-width="2"/>
+          <path d="M60 39 L70 39 M36 37 L41 38 M89 38 L94 37" stroke="#ffd166" stroke-width="2" stroke-linecap="round"/>
+        `;
+      }
+    }else if(k==="3"){
+      // 3. Stetik: pantalón baggy, polo de araña, gorra como Belé
+      if(styleDesc)styleDesc.textContent="Stylo 3: Pantalón baggy, polo de araña y gorra urbana estilo Belé.";
+      if(legL){legL.setAttribute("stroke","#2c3e55");legL.setAttribute("stroke-width","16");}
+      if(legR){legR.setAttribute("stroke","#2c3e55");legR.setAttribute("stroke-width","16");}
+      if(shoeL){shoeL.setAttribute("fill","#e2e8f0");shoeL.setAttribute("stroke","#ff49ab");}
+      if(shoeR){shoeR.setAttribute("fill","#e2e8f0");shoeR.setAttribute("stroke","#ff49ab");}
+      if(outfitLayer){
+        outfitLayer.innerHTML=`
+          <path d="M29 72 L101 72 L97 127 L33 127 Z" fill="#130d24" stroke="#ff49ab" stroke-width="2.2"/>
+          <circle cx="65" cy="97" r="4" fill="#ff49ab"/>
+          <path d="M65 97 L53 86 M65 97 L77 86 M65 97 L50 97 M65 97 L80 97 M65 97 L54 109 M65 97 L76 109" stroke="#ff49ab" stroke-width="2" stroke-linecap="round"/>
+        `;
+      }
+      if(headGearLayer){
+        headGearLayer.innerHTML=`
+          <path d="M33 27 Q35 9 65 9 Q95 9 97 27 Z" fill="#18122b" stroke="#00e5ff" stroke-width="2"/>
+          <path d="M35 27 L98 25 L92 30 L35 30 Z" fill="#231942" stroke="#00e5ff" stroke-width="1.6"/>
+          <path d="M57 18 L65 13 L73 18 L65 23 Z" fill="none" stroke="#ff49ab" stroke-width="1.8"/>
+        `;
+      }
+    }else{
+      // 1. Conjunto Nike + gorra Nike + zapatos Jordan
+      if(styleDesc)styleDesc.textContent="Stylo 1: Conjunto Nike, gorra Nike y zapatos Jordan.";
+      if(legL){legL.setAttribute("stroke","#1b1228");legL.setAttribute("stroke-width","12");}
+      if(legR){legR.setAttribute("stroke","#1b1228");legR.setAttribute("stroke-width","12");}
+      if(shoeL){shoeL.setAttribute("fill","#f5f2fc");shoeL.setAttribute("stroke","#ff3b30");}
+      if(shoeR){shoeR.setAttribute("fill","#f5f2fc");shoeR.setAttribute("stroke","#ff3b30");}
+      if(outfitLayer){
+        outfitLayer.innerHTML=`
+          <path d="M32 72 L98 72 L94 126 L36 126 Z" fill="#181b22" stroke="#b6ff3c" stroke-width="2.3"/>
+          <path d="M47 100 Q60 107 82 91 Q65 101 50 96 Z" fill="#b6ff3c"/>
+          <path d="M34 74 L38 125 M96 74 L92 125" stroke="#ffffff" stroke-width="2.2" stroke-dasharray="4 3"/>
+        `;
+      }
+      if(headGearLayer){
+        headGearLayer.innerHTML=`
+          <path d="M34 26 Q35 10 65 10 Q95 10 96 26 Z" fill="#141820" stroke="#b6ff3c" stroke-width="2"/>
+          <path d="M58 23 Q66 26 84 19 Q70 23 60 20 Z" fill="#b6ff3c"/>
+          <path d="M36 26 L104 28 L96 31 L35 29 Z" fill="#0e1117" stroke="#b6ff3c" stroke-width="1.6"/>
+        `;
+      }
+    }
+  }
 
   function openRoom(){
     box.classList.add("open");
@@ -664,7 +811,7 @@ render();
     triggerBullets._t=setTimeout(()=>skullStage.classList.remove("shooting-bullets"),950);
 
     const cardRect=heroCard.getBoundingClientRect();
-    const maxDx=Math.max(140,cardRect.width-110);
+    const maxDx=Math.max(140,cardRect.width-130);
     for(let i=0;i<7;i++){
       setTimeout(()=>{
         const b=document.createElement("span");
@@ -688,10 +835,10 @@ render();
     triggerPocketCash._t=setTimeout(()=>skullStage.classList.remove("pulling-cash"),1750);
 
     const origins=[
-      {bx:36,by:92,bdx:-38,bdy:-58,brot:-26},
-      {bx:68,by:92,bdx:68,bdy:-64,brot:24},
-      {bx:42,by:96,bdx:-18,bdy:-72,brot:-14},
-      {bx:62,by:96,bdx:92,bdy:-48,brot:34}
+      {bx:38,by:96,bdx:-38,bdy:-58,brot:-26},
+      {bx:72,by:96,bdx:68,bdy:-64,brot:24},
+      {bx:44,by:102,bdx:-18,bdy:-72,brot:-14},
+      {bx:66,by:102,bdx:92,bdy:-48,brot:34}
     ];
     origins.forEach((o,idx)=>{
       setTimeout(()=>{
@@ -718,11 +865,11 @@ render();
     const d=document.createElement("div");
     d.className="ai-m "+(who||"bot");
     d.textContent=txt;
-    if(typeof ctaSvcIdx==="number"){
+    if(typeof ctaSvcIdx==="number" && SV[ctaSvcIdx]){
       const b=document.createElement("button");
       b.type="button";
       b.className="ai-cta";
-      b.textContent="Comprar / Elegir "+SV[ctaSvcIdx][0]+" (S/ "+SV[ctaSvcIdx][1]+")";
+      b.textContent="Reservar "+SV[ctaSvcIdx][0]+" (S/ "+SV[ctaSvcIdx][1]+")";
       b.addEventListener("click",()=>{
         triggerPocketCash();
         S.svc=ctaSvcIdx;
@@ -775,12 +922,18 @@ render();
         const detected=shapePool[(file.size+Math.round(avgLum*10)+Math.round(avgEdge*10))%shapePool.length];
         const skinGuess=avgLum>155?"Clara":avgLum>95?"Trigueña / Media":"Morena / Oscura";
 
+        quiz.active=true;
         quiz.face=detected.toLowerCase();
         quiz.skin=skinGuess.toLowerCase();
         quiz.step=3;
 
         triggerFaceTouch();
-        addMsg("📷 Foto analizada:\n• Forma de rostro estimada: "+detected+"\n• Tipo de piel estimado: "+skinGuess+"\n• Rasgos: "+(avgEdge>18?"marcados":"equilibrados")+"\n\n¿Cómo son tus cejas?","bot");
+        addMsg("📷 Foto analizada:
+• Forma de rostro estimada: "+detected+"
+• Tipo de piel estimado: "+skinGuess+"
+• Definición de bordes: "+(avgEdge>18?"marcada":"suave")+"
+
+¿Cómo son tus cejas?","bot");
         setChips(BROWS);
       };
       img.src=dataUrl;
@@ -789,9 +942,9 @@ render();
   }
 
   function startQuiz(){
-    quiz.step=1;quiz.face="";quiz.skin="";quiz.brow="";quiz.style="";
+    quiz.active=true;quiz.step=1;quiz.face="";quiz.skin="";quiz.brow="";quiz.style="";
     triggerFaceTouch();
-    addMsg("¡Vamos con tu asesoría completa! Primero dime o sube tu foto: ¿qué tipo de rostro tienes?\n\n• Ovalado\n• Redondo\n• Cuadrado\n• Alargado\n• Diamante","bot");
+    addMsg("Empecemos paso a paso. ¿Qué forma tiene tu rostro?","bot");
     setChips(FACES);
   }
 
@@ -801,26 +954,26 @@ render();
 
     if(f.includes("redondo")){
       corte="High Fade o Mid Fade con textura arriba (Quiff / Crop con volumen)";
-      motivo="En rostro redondo, bajar los costados con degradado estiliza y alarga visualmente.";
+      motivo="En rostro redondo, limpiar laterales con degradado estiliza y da altura.";
     }else if(f.includes("cuadrado")){
-      corte="Low Fade o Mid Fade texturizado / Buzz Cut";
-      motivo="En rostro cuadrado, un degradado limpio acompaña tu mandíbula sin endurecer de más.";
+      corte="Low Fade o Mid Fade texturizado / Buzz Cut limpio";
+      motivo="En rostro cuadrado, el degradado acompaña la mandíbula sin endurecerla.";
     }else if(f.includes("alargado")){
       corte="Taper Fade o corte clásico a tijera";
       motivo="En rostro alargado conviene mantener laterales equilibrados para dar armonía.";
     }else if(f.includes("diamante")){
       corte="Mid Fade con flequillo texturizado o Fringe";
-      motivo="En rostro diamante suaviza los pómulos anchos y equilibra frente y mentón.";
+      motivo="En rostro diamante equilibra pómulos, frente y mentón.";
     }else{
       corte="Mid Fade, Taper Fade o corte clásico";
-      motivo="El rostro ovalado es equilibrado y se adapta a cortes modernos o clásicos.";
+      motivo="El rostro ovalado es equilibrado y acepta distintos largos y acabados.";
     }
 
     if(br.includes("poblada")){
       cejas="Limpieza suave del contorno y definición natural conservando grosor.";
       svcIdx=6;
     }else if(br.includes("delgada")||br.includes("poco")){
-      cejas="Perfilado sutil y acomodo natural para enmarcar la mirada.";
+      cejas="Perfilado sutil y acomodo natural para enmarcar sin quitar densidad.";
       svcIdx=5;
     }else{
       cejas="Limpieza de entrecejo y perfilado limpio acorde al corte.";
@@ -846,20 +999,28 @@ render();
       motivo+=" (Piel sensible: cuidado suave y menor fricción).";
     }
 
-    quiz.step=0;
+    quiz.active=false;quiz.step=0;
     addMsg(
-      "✨ Recomendación completa:\n\n"+
-      "• Rostro: "+f.charAt(0).toUpperCase()+f.slice(1)+"\n"+
-      "• Corte ideal: "+corte+"\n"+
-      "• Por qué te va: "+motivo+"\n"+
-      "• Cejas: "+cejas+"\n"+
-      "• Tinte: "+tinte+"\n"+
-      "• Ondulación: "+ondulacion+"\n"+
+      "✨ Asesoría lista:
+
+"+
+      "• Rostro: "+f.charAt(0).toUpperCase()+f.slice(1)+"
+"+
+      "• Corte ideal: "+corte+"
+"+
+      "• Motivo: "+motivo+"
+"+
+      "• Cejas: "+cejas+"
+"+
+      "• Tinte: "+tinte+"
+"+
+      "• Ondulación: "+ondulacion+"
+"+
       "• Servicio sugerido: "+SV[svcIdx][0]+" (S/ "+SV[svcIdx][1]+")",
       "bot",
       svcIdx
     );
-    setChips(["Probar otro estilo","📷 Subir foto",...HOME_CHIPS.slice(2)]);
+    setChips(["Asesoría completa","📷 Subir foto",...HOME_CHIPS.slice(0,4)]);
   }
 
   function handleInput(q){
@@ -868,29 +1029,29 @@ render();
     addMsg(raw,"usr");
     const s=raw.toLowerCase();
 
-    if(s.includes("salir")||s.includes("reiniciar")){
-      quiz.step=0;
-      addMsg("Listo, reiniciamos. ¿Qué deseas consultar?","bot");
+    if(s.includes("salir")||s.includes("reiniciar")||s.includes("cancelar")){
+      quiz.active=false;quiz.step=0;
+      addMsg("Listo, reiniciamos. Dime qué necesitas puntualmente (solo cejas, corte, barba, tinte, precios o asesoría completa).","bot");
       setChips(HOME_CHIPS);
       return;
     }
 
-    if(quiz.step===1){
+    if(quiz.active && quiz.step===1){
       quiz.face=s;quiz.step=2;triggerFaceTouch();
       addMsg("Anotado ("+raw+"). ¿Qué tipo de piel tienes?","bot");
       setChips(SKINS);return;
     }
-    if(quiz.step===2){
+    if(quiz.active && quiz.step===2){
       quiz.skin=s;quiz.step=3;triggerFaceTouch();
       addMsg("Perfecto. ¿Cómo son tus cejas?","bot");
       setChips(BROWS);return;
     }
-    if(quiz.step===3){
+    if(quiz.active && quiz.step===3){
       quiz.brow=s;quiz.step=4;
       addMsg("Genial. ¿Prefieres sin tinte, rubio platinado, tinte de color u ondulación?","bot");
       setChips(STYLES);return;
     }
-    if(quiz.step===4){
+    if(quiz.active && quiz.step===4){
       quiz.style=s;buildFullRecommendation();return;
     }
 
@@ -899,12 +1060,53 @@ render();
       photoInput.click();
       return;
     }
-    if(s.includes("corte")||s.includes("rostro")||s.includes("estilo")||s.includes("tinte")||s.includes("platinado")||s.includes("ondul")||s.includes("ceja")||s.includes("piel")){
+
+    // Respuestas directas y puntuales según lo que pide el usuario
+    const asksBrow = s.includes("ceja");
+    const asksBeard = s.includes("barba");
+    const asksCut = s.includes("corte") || s.includes("fade") || s.includes("degradado") || s.includes("clásico") || s.includes("clasico") || s.includes("niño") || s.includes("nino");
+    const asksFull = s.includes("completo") || s.includes("todo");
+
+    if(asksBrow && !asksCut && !asksBeard && !asksFull){
+      addMsg("Solo perfilado de cejas cuesta S/ 5. Definimos contorno y limpieza sin recargarte otros servicios.","bot",5);
+      setChips(HOME_CHIPS);return;
+    }
+    if(asksBeard && !asksCut && !asksFull){
+      if(asksBrow){
+        addMsg("Si buscas barba y cejas, tenemos:
+• Solo barba: S/ 12
+• Perfilado de cejas: S/ 5
+• Servicio completo (corte + barba + cejas): S/ 35","bot",3);
+      }else{
+        addMsg("Solo barba cuesta S/ 12 (y corte + barba cuesta S/ 30).","bot",3);
+      }
+      setChips(HOME_CHIPS);return;
+    }
+    if(asksCut && !asksBeard && !asksBrow && !asksFull){
+      if(s.includes("clásico")||s.includes("clasico")){
+        addMsg("El corte clásico cuesta S/ 15 (citas de 1 hora).","bot",0);
+      }else if(s.includes("niño")||s.includes("nino")){
+        addMsg("El corte para niños cuesta S/ 12 (citas de 1 hora).","bot",4);
+      }else{
+        addMsg("El corte degradado (fade) cuesta S/ 20 (y el corte clásico cuesta S/ 15).","bot",1);
+      }
+      setChips(HOME_CHIPS);return;
+    }
+    if(asksFull){
+      addMsg("El servicio completo (corte + barba + cejas) cuesta S/ 35.","bot",6);
+      setChips(HOME_CHIPS);return;
+    }
+
+    if(s.includes("asesor")||s.includes("rostro")||s.includes("estilo")||s.includes("tinte")||s.includes("platinado")||s.includes("ondul")||s.includes("piel")){
       startQuiz();return;
     }
     if(s.includes("precio")||s.includes("costo")||s.includes("cuanto")||s.includes("cuánto")){
       triggerBullets();
-      addMsg("Precios de Barbería Sensi King:\n"+SV.map(x=>"• "+x[0]+": S/ "+x[1]).join("\n")+"\n\nCitas de 1 hora.","bot");
+      addMsg("Lista de precios de Barbería Sensi King:
+"+SV.map(x=>"• "+x[0]+": S/ "+x[1]).join("
+")+"
+
+Citas de 1 hora.","bot");
       setChips(HOME_CHIPS);return;
     }
     if(s.includes("comprar")||s.includes("reservar")||s.includes("cita")){
@@ -921,12 +1123,19 @@ render();
       setChips(HOME_CHIPS);return;
     }
 
-    addMsg("Puedo calcular tu rostro (por foto o texto) y recomendarte corte, cejas, tipo de piel, tinte platinado/colores u ondulación, o mostrarte precios y reservas.","bot");
+    addMsg("Dime exactamente qué buscas —por ejemplo: «solo cejas», «fade», «barba», «precios»— o elige «Asesoría completa» para evaluar rostro, piel, cejas, tinte y ondulación.","bot");
     setChips(HOME_CHIPS);
   }
 
-  addMsg("¡Qué tal! Soy la Calavera Barber IA de Barbería Sensi King. Sube una foto de tu rostro o elige una opción para empezar.","bot");
+  addMsg("¡Qué tal! Soy la Calavera Barber IA de Barbería Sensi King. Cambia el stylo al costado, sube una foto o dime directo qué necesitas.","bot");
   setChips(HOME_CHIPS);
+
+  document.querySelectorAll(".style-opt").forEach(btnOpt=>{
+    btnOpt.addEventListener("click",()=>{
+      applyOutfitStyle(btnOpt.dataset.style);
+      triggerFaceTouch();
+    });
+  });
 
   skullStage.addEventListener("click",triggerFaceTouch);
   photoBtn.addEventListener("click",()=>photoInput.click());
@@ -940,6 +1149,7 @@ render();
   btn.addEventListener("click",openRoom);
   entryAiBtn.addEventListener("click",openRoom);
   closeBtn.addEventListener("click",closeRoom);
+  applyOutfitStyle("1");
 })();
 
 /* ===== Partículas ===== */
