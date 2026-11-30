@@ -34,10 +34,12 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0
   padding:11px 20px;font-weight:700;cursor:pointer;font-size:15px;
   text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;
   box-shadow:0 0 16px #38bdf888,0 0 36px #38bdf833;
-  touch-action:manipulation;
+  touch-action:manipulation;transition:transform .12s ease,box-shadow .18s ease,filter .18s ease;
 }
 .btn:hover{filter:brightness(1.05)}
+.btn:active{transform:translateY(1px) scale(.97);filter:brightness(1.12);box-shadow:0 0 8px #7dd3fc,0 0 28px #7dd3fc99,0 0 52px #38bdf866}
 .btn.o{background:transparent;color:var(--tx);border:1px solid var(--line);box-shadow:none}
+.btn.o:active{box-shadow:0 0 18px #ffffff33,0 0 34px #38bdf833}
 .btn.s{padding:7px 14px;font-size:13px}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 
@@ -76,6 +78,8 @@ h1 span{
   touch-action:manipulation;
 }
 .btn-ai-entry:hover{filter:brightness(1.08)}
+.btn-ai-entry{transition:transform .12s ease,box-shadow .18s ease,filter .18s ease}
+.btn-ai-entry:active{transform:translateY(1px) scale(.97);filter:brightness(1.12);box-shadow:0 0 8px #e4e4e7,0 0 28px #e4e4e799,0 0 52px #a1a1aa66}
 
 h2{margin:0 0 12px;font-size:20px}
 .card{
@@ -99,12 +103,16 @@ input:focus,select:focus{outline:2px solid var(--g);border-color:transparent;box
   white-space:nowrap;font-size:14px;touch-action:manipulation;
 }
 .tab.on{background:var(--g);color:#0a1200;border-color:var(--g);box-shadow:0 0 14px #38bdf866}
+.tab{transition:transform .12s ease,box-shadow .18s ease}
+.tab:active{transform:scale(.96);box-shadow:0 0 8px #7dd3fc,0 0 26px #7dd3fc88}
 .hrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:8px;margin:12px 0}
 .hr{
   padding:10px 4px;border-radius:12px;border:1px solid var(--line);
   background:#0b0f11;color:var(--tx);cursor:pointer;font-size:14px;touch-action:manipulation;
 }
 .hr.on{background:var(--g);color:#0a1200;border-color:var(--g);font-weight:700;box-shadow:0 0 14px #38bdf866}
+.hr{transition:transform .12s ease,box-shadow .18s ease}
+.hr:active{transform:scale(.96);box-shadow:0 0 8px #7dd3fc,0 0 26px #7dd3fc88}
 .hr[disabled]{opacity:.3;text-decoration:line-through;cursor:not-allowed}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
 .row:last-child{border:0}.row small{color:var(--mut);display:block}
@@ -116,8 +124,9 @@ a.l{color:var(--g);cursor:pointer;text-decoration:underline;font-size:14px}
   position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0));
   background:#25d366;color:#04200d;border-radius:99px;padding:12px 18px;
   font-weight:700;text-decoration:none;box-shadow:0 6px 20px #0008;z-index:9;
-  touch-action:manipulation;
+  touch-action:manipulation;transition:transform .12s ease,box-shadow .18s ease,filter .18s ease;
 }
+.wa:active{transform:scale(.95);filter:brightness(1.08);box-shadow:0 0 8px #86efac,0 0 28px #86efac99,0 0 52px #25d36666}
 footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 0 80px}
 
 /* Fondo animado página principal */
@@ -609,15 +618,32 @@ body[data-conjunto] .btn.o{color:var(--tx)!important}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-firebase.initializeApp({
-  apiKey:"AIzaSyAlU6hNaT0OlFd1IlG3EVV9pN6qIQ0VyMk",
-  authDomain:"sensiking-a10d2.firebaseapp.com",
-  projectId:"sensiking-a10d2",
-  storageBucket:"sensiking-a10d2.firebasestorage.app",
-  messagingSenderId:"74095987518",
-  appId:"1:74095987518:web:d3360e3f58e2b0b5cefa6f"
-});
-const auth=firebase.auth(),db=firebase.firestore();
+/* Firebase se carga con reintento: en algunas vistas previas (como dentro de un chat)
+   los scripts de gstatic se bloquean y "firebase" no existe. Sin esto, todo el
+   script se detenía y el botón Iniciar sesión quedaba muerto. */
+let auth=null,db=null,firebaseListo=false,firebaseCargando=null;
+const FIREBASE_CFG={apiKey:"AIzaSyAlU6hNaT0OlFd1IlG3EVV9pN6qIQ0VyMk",authDomain:"sensiking-a10d2.firebaseapp.com",projectId:"sensiking-a10d2",storageBucket:"sensiking-a10d2.firebasestorage.app",messagingSenderId:"74095987518",appId:"1:74095987518:web:d3360e3f58e2b0b5cefa6f"};
+function cargarScript(url){return new Promise((res,rej)=>{const t=document.createElement("script");t.src=url;t.onload=res;t.onerror=()=>rej(new Error("No cargó "+url));document.head.appendChild(t)})}
+async function ensureFirebase(){
+  if(firebaseListo&&auth)return true;
+  if(firebaseCargando)return firebaseCargando;
+  firebaseCargando=(async()=>{
+    try{
+      if(typeof firebase==="undefined"){
+        await cargarScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js");
+        await cargarScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js");
+        await cargarScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js");
+      }
+      if(!firebase.apps||!firebase.apps.length)firebase.initializeApp(FIREBASE_CFG);
+      auth=firebase.auth();db=firebase.firestore();firebaseListo=true;
+      await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
+      startAuthStateListener();
+      return true;
+    }catch(e){console.warn("Firebase aún no disponible:",e);firebaseListo=false;return false}
+    finally{firebaseCargando=null}
+  })();
+  return firebaseCargando;
+}
 const ADMIN="msipatax@gmail.com",WA="51992864467";
 const SV=[
   ["Corte clásico",15],
@@ -684,6 +710,7 @@ function errTxt(e){
 }
 
 function startAuthStateListener(){
+  if(!auth)return;
   auth.onAuthStateChanged(async u=>{
     user=u;
     document.body.classList.toggle("signed-in",!!u);
@@ -702,12 +729,7 @@ function startAuthStateListener(){
 
 /* Mantener la sesión en este navegador incluso al cerrar Chrome o recargar.
    Solo auth.signOut() (botón Salir) debe cerrar la sesión. */
-auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
-  .then(startAuthStateListener)
-  .catch(error=>{
-    console.warn("No se pudo fijar persistencia LOCAL; se mantiene el inicio de sesión predeterminado de Firebase.",error);
-    startAuthStateListener();
-  });
+ensureFirebase();
 
 function render(){
   document.body.classList.toggle("signed-in",!!user);
@@ -729,6 +751,7 @@ function render(){
     <div><label>Contraseña</label><input id="rw" type="password" autocomplete="${mode==="login"?"current-password":"new-password"}"></div></div>
     ${mode==="reg"?`<div class="preg-box"><h3>🔒 Preguntas de seguridad</h3><p class="mut preg-title">Responde estas 4 preguntas. Si olvidas tu contraseña, te las pediremos para recuperarla. Escríbelas tal como las recuerdes.</p><div class="grid"><div><label>¿Cómo se llama tu mascota?</label><input id="rq1" autocomplete="off"></div><div><label>¿Qué plato de comida te gusta?</label><input id="rq2" autocomplete="off"></div><div><label>¿Quién es tu cantante favorito?</label><input id="rq3" autocomplete="off"></div><div><label>¿Cuál es tu deporte favorito?</label><input id="rq4" autocomplete="off"></div></div></div>`: ""}
     <p><button class="btn" data-a="${mode==="login"?"login":"reg"}">${mode==="login"?"Entrar":"Registrarme"}</button></p>
+    ${!auth?`<p><button class="btn o s" type="button" data-a="retryFirebase">↻ Reintentar conexión</button> <small class="mut">Si ves esto, ábrelo en Chrome, no dentro del chat.</small></p>`:""}
     <div class="msg ${S.err?"e":""}">${esc(S.msg)}</div>
     <p class="mut">${mode==="login"?`¿No tienes cuenta? <a class="l" data-a="tog">Regístrate</a> · <a class="l" data-a="reset">Olvidé mi contraseña</a> · <a class="l" data-a="preg">Responder preguntas</a>`:`¿Ya tienes cuenta? <a class="l" data-a="tog">Inicia sesión</a>`}</p></div>`;
     return;
@@ -825,7 +848,7 @@ document.addEventListener("click",async e=>{
   if(a==="tog"){mode=mode==="login"?"reg":"login";say("");render()}
   else if(a==="goBook"){tab="res";render();setTimeout(()=>$("bookingPanel")?.scrollIntoView({behavior:"smooth",block:"start"}),80)}
   else if(a==="openXeco"){openXecoRoom()}
-  else if(a==="login"){await auth.signInWithEmailAndPassword($("re").value.trim(),$("rw").value)}
+  else if(a==="login"){const em=$("re").value.trim(),pw=$("rw").value;if(!em||!pw){say("Escribe tu correo y tu contraseña.",1);render();return}if(!(await ensureFirebase())){say("Aún no se pudo conectar con el servidor. Toca «Reintentar conexión» o ábrelo en Chrome.",1);render();return}const b=t;b.disabled=true;const txt=b.textContent;b.textContent="Entrando…";try{await auth.signInWithEmailAndPassword(em,pw)}finally{b.disabled=false;b.textContent=txt}}
   else if(a==="reg"){
     const n=$("rn").value.trim(),p=$("rp").value.trim(),em=$("re").value.trim(),w=$("rw").value;
     if(n.length<2||p.replace(/\D/g,"").length<7){say("Escribe tu nombre y un celular válido.",1);render();return}
@@ -896,7 +919,7 @@ if(regBtn) regBtn.addEventListener("click",()=>{document.body.classList.add("log
 const sobreLink=$("openSalaPrivada"), sala=$("salaPrivada"), closeSala=$("closeSalaPrivada");
 if(sobreLink&&sala){ sobreLink.addEventListener("click",()=>{ sala.classList.add("open"); sala.setAttribute("aria-hidden","false"); document.body.style.overflow="hidden"; }); }
 if(closeSala&&sala){ closeSala.addEventListener("click",()=>{ sala.classList.remove("open"); sala.setAttribute("aria-hidden","true"); document.body.style.overflow=""; }); sala.addEventListener("click",(e)=>{ if(e.target===sala){ sala.classList.remove("open"); sala.setAttribute("aria-hidden","true"); document.body.style.overflow=""; } }); }
-$("loginFromEntry").addEventListener("click",()=>{
+$("loginFromEntry")?.addEventListener("click",()=>{
   document.body.classList.add("login-open");
   mode="login";say("");render();
   setTimeout(()=>$("app").scrollIntoView({behavior:"smooth",block:"start"}),60);
@@ -1458,6 +1481,16 @@ render();
   }
   for(let i=0;i<5;i++)setTimeout(spawn,i*500);
   setInterval(spawn,1500);
+})();
+</script>
+
+<script>
+/* Respaldo: aunque el script principal falle, Iniciar sesión siempre abre el formulario. */
+(function(){
+  var b=document.getElementById("loginFromEntry"),r=document.getElementById("registerFromEntry");
+  function abrir(m){document.body.classList.add("login-open");if(typeof mode!=="undefined")mode=m;if(typeof say==="function")say("");if(typeof render==="function")render();setTimeout(function(){var a=document.getElementById("app");if(a)a.scrollIntoView({behavior:"smooth",block:"start"})},60)}
+  if(b&&!b.dataset.respaldo){b.dataset.respaldo="1";b.addEventListener("click",function(){abrir("login")})}
+  if(r&&!r.dataset.respaldo){r.dataset.respaldo="1";r.addEventListener("click",function(){abrir("reg")})}
 })();
 </script>
 </body>
