@@ -3,85 +3,123 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sensi Kings · Barbería</title>
+<title>Barbería Sensi King · Cortes a tu gusto</title>
 <style>
-:root{--bg:#07090a;--card:#12171a;--line:#262d31;--tx:#f3f6f4;--mut:#8c979a;--g:#b6ff3c;--r:#ff6b6b;color-scheme:dark}
+:root{
+  --bg:#07090a;
+  --card:#12171a;
+  --line:#262d31;
+  --tx:#f3f6f4;
+  --mut:#9aa5a8;
+  --g:#b6ff3c;
+  --r:#ff6b6b;
+  color-scheme:dark;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(800px 420px at 90% -5%,#1f5208 0%,transparent 62%),var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-.w{max-width:900px;margin:0 auto;padding:0 16px}
+body{
+  margin:0;
+  background:radial-gradient(800px 420px at 90% -5%,#1f5208 0%,transparent 62%),var(--bg);
+  color:var(--tx);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  line-height:1.5;
+  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
+}
+.w{max-width:900px;margin:0 auto;padding:0 16px;position:relative;z-index:1}
 nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:8px}
-.logo{font-weight:800;font-size:22px}.logo b{color:var(--g)}
-.btn{background:var(--g);color:#0a1200;border:0;border-radius:99px;padding:11px 20px;font-weight:700;cursor:pointer;font-size:15px;text-decoration:none;display:inline-block}
-.btn.o{background:transparent;color:var(--tx);border:1px solid var(--line)}
+.logo{font-weight:800;font-size:22px}.logo b{color:var(--g);text-shadow:0 0 12px var(--g)}
+.btn{
+  background:var(--g);color:#0a1200;border:0;border-radius:99px;
+  padding:11px 20px;font-weight:700;cursor:pointer;font-size:15px;
+  text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  box-shadow:0 0 16px #b6ff3c88,0 0 36px #b6ff3c33;
+  touch-action:manipulation;
+}
+.btn:hover{filter:brightness(1.05)}
+.btn.o{background:transparent;color:var(--tx);border:1px solid var(--line);box-shadow:none}
 .btn.s{padding:7px 14px;font-size:13px}
-.btn[disabled]{opacity:.5}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
 
-/* Apartado principal al entrar: Barbería Sensi King */
+/* Entrada principal: Barbería Sensi King */
 .about-entry{
-  margin:14px 0 22px;
+  margin:10px 0 20px;
   padding:24px 20px;
   border-radius:24px;
-  background:rgba(18,23,26,.86);
+  background:rgba(18,23,26,.92);
   border:1px solid rgba(182,255,60,.35);
   box-shadow:0 0 24px rgba(182,255,60,.14),inset 0 0 26px rgba(182,255,60,.06);
 }
 .about-badge{
-  display:inline-block;
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:.6px;
-  text-transform:uppercase;
-  color:#0a1200;
-  background:var(--g);
-  padding:4px 12px;
-  border-radius:99px;
-  margin-bottom:10px;
+  display:inline-block;font-size:12px;font-weight:800;letter-spacing:.6px;
+  text-transform:uppercase;color:#0a1200;background:var(--g);
+  padding:4px 12px;border-radius:99px;margin-bottom:10px;
 }
-h1{font-size:clamp(34px,8vw,64px);line-height:1.02;margin:0 0 12px;letter-spacing:-1.5px}
-h1 span{color:var(--g)}
-.about-lead{font-size:17px;color:var(--tx);margin:0 0 10px;max-width:720px;font-weight:500}
+h1{
+  font-size:clamp(34px,8vw,62px);line-height:1.02;margin:0 0 12px;
+  letter-spacing:-1.5px;text-shadow:0 0 10px #ffffff40;
+}
+h1 span{
+  color:var(--g);
+  text-shadow:0 0 12px #b6ff3c,0 0 34px #b6ff3c99,0 0 70px #b6ff3c55;
+  animation:neon 3.2s ease-in-out infinite;
+}
+@keyframes neon{0%,100%{opacity:1}46%{opacity:1}50%{opacity:.78}54%{opacity:1}}
+.about-lead{font-size:17px;color:var(--tx);margin:0 0 10px;max-width:720px;font-weight:600}
 .about-sub{color:var(--mut);max-width:700px;margin:0 0 20px;font-size:15px}
 .entry-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .btn-ai-entry{
   background:linear-gradient(135deg,#2a0944,#ff2e93);
-  color:#fff;
-  border:1px solid #ff79c6;
-  border-radius:99px;
-  padding:11px 20px;
-  font-weight:700;
-  font-size:15px;
-  cursor:pointer;
+  color:#fff;border:1px solid #ff79c6;border-radius:99px;
+  padding:11px 20px;font-weight:700;font-size:15px;cursor:pointer;
   box-shadow:0 0 18px rgba(255,46,147,.45);
+  touch-action:manipulation;
 }
 .btn-ai-entry:hover{filter:brightness(1.08)}
 
 h2{margin:0 0 12px;font-size:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.card{
+  background:#12171acc;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  border:1px solid #b6ff3c40;border-radius:20px;padding:18px;margin-bottom:14px;
+  box-shadow:0 0 18px #b6ff3c1c,inset 0 0 22px #b6ff3c0d;
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
 label{font-size:13px;color:var(--mut);display:block;margin-bottom:4px}
-input,select{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#0b0f11;color:var(--tx);font-size:16px}
-input:focus,select:focus{outline:2px solid var(--g);border-color:transparent}
+input,select{
+  width:100%;padding:11px 12px;border-radius:12px;
+  border:1px solid var(--line);background:#0b0f11;color:var(--tx);font-size:16px;
+}
+input:focus,select:focus{outline:2px solid var(--g);border-color:transparent;box-shadow:0 0 14px #b6ff3c88}
 .sv{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
-.sv:last-child{border:0}.sv b{color:var(--g)}
+.sv:last-child{border:0}.sv b{color:var(--g);text-shadow:0 0 10px #b6ff3c99}
 .tabs{display:flex;gap:8px;margin:14px 0;overflow-x:auto}
-.tab{padding:10px 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-weight:600;cursor:pointer;white-space:nowrap;font-size:14px}
-.tab.on{background:var(--g);color:#0a1200;border-color:var(--g)}
-.hrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:12px 0}
-.hr{padding:10px 4px;border-radius:12px;border:1px solid var(--line);background:#0b0f11;color:var(--tx);cursor:pointer;font-size:14px}
-.hr.on{background:var(--g);color:#0a1200;border-color:var(--g);font-weight:700}
+.tab{
+  padding:10px 18px;border-radius:99px;border:1px solid var(--line);
+  background:var(--card);color:var(--tx);font-weight:600;cursor:pointer;
+  white-space:nowrap;font-size:14px;touch-action:manipulation;
+}
+.tab.on{background:var(--g);color:#0a1200;border-color:var(--g);box-shadow:0 0 14px #b6ff3caa}
+.hrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:8px;margin:12px 0}
+.hr{
+  padding:10px 4px;border-radius:12px;border:1px solid var(--line);
+  background:#0b0f11;color:var(--tx);cursor:pointer;font-size:14px;touch-action:manipulation;
+}
+.hr.on{background:var(--g);color:#0a1200;border-color:var(--g);font-weight:700;box-shadow:0 0 14px #b6ff3caa}
 .hr[disabled]{opacity:.3;text-decoration:line-through;cursor:not-allowed}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
 .row:last-child{border:0}.row small{color:var(--mut);display:block}
 .msg{font-size:14px;margin-top:8px;min-height:20px;color:var(--g)}.msg.e{color:var(--r)}
 .mut{color:var(--mut);font-size:14px}
 a.l{color:var(--g);cursor:pointer;text-decoration:underline;font-size:14px}
-.tot{font-size:26px;font-weight:800;color:var(--g)}
-.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0));background:#25d366;color:#04200d;border-radius:99px;padding:12px 18px;font-weight:700;text-decoration:none;box-shadow:0 6px 20px #0008;z-index:9}
+.tot{font-size:26px;font-weight:800;color:var(--g);text-shadow:0 0 10px #b6ff3c99}
+.wa{
+  position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0));
+  background:#25d366;color:#04200d;border-radius:99px;padding:12px 18px;
+  font-weight:700;text-decoration:none;box-shadow:0 6px 20px #0008;z-index:9;
+  touch-action:manipulation;
+}
 footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 0 80px}
 
-/* ===== Neón y fondo animado ===== */
-.w{position:relative;z-index:1}
+/* Fondo animado */
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .glow{position:fixed;border-radius:50%;filter:blur(70px);z-index:0;pointer-events:none;opacity:.55}
 .g1{width:380px;height:380px;background:#b6ff3c;top:-120px;right:-100px;animation:dr1 14s ease-in-out infinite alternate}
@@ -92,19 +130,16 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 0 80px}
 #flo{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .fl{position:absolute;bottom:-90px;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:0;animation:fup linear forwards}
 @keyframes fup{0%{opacity:0;transform:translateY(0) rotate(0)}15%{opacity:.5}80%{opacity:.35}100%{opacity:0;transform:translateY(-115vh) rotate(var(--rot))}}
-h1{text-shadow:0 0 10px #ffffff40}
-h1 span{text-shadow:0 0 12px #b6ff3c,0 0 34px #b6ff3c99,0 0 70px #b6ff3c55;animation:neon 3.2s ease-in-out infinite}
-@keyframes neon{0%,100%{opacity:1}46%{opacity:1}50%{opacity:.78}54%{opacity:1}}
-.logo b{text-shadow:0 0 12px var(--g)}
-.btn{box-shadow:0 0 16px #b6ff3c88,0 0 36px #b6ff3c33}
-.btn.o{box-shadow:none}
-.card{background:#12171acc;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-color:#b6ff3c40;box-shadow:0 0 18px #b6ff3c1c,inset 0 0 22px #b6ff3c0d}
-.tab.on,.hr.on{box-shadow:0 0 14px #b6ff3caa}
-input:focus,select:focus{box-shadow:0 0 14px #b6ff3c88}
-.sv b,.tot{text-shadow:0 0 10px #b6ff3c99}
 
-/* ===== Escenario independiente del Asesor IA (cuerpo completo calavera + gestos + billetes) ===== */
-.ai-btn{position:fixed;right:16px;bottom:calc(72px + env(safe-area-inset-bottom,0));background:linear-gradient(135deg,#2a0944,#ff2e93);color:#fff;border:1px solid #ff79c6;border-radius:99px;padding:10px 16px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 6px 22px #000b,0 0 16px #ff2e9388;z-index:9}
+/* ===== Sala independiente del Asesor IA (sin bloquear clics) ===== */
+.ai-btn{
+  position:fixed;right:16px;bottom:calc(72px + env(safe-area-inset-bottom,0));
+  background:linear-gradient(135deg,#2a0944,#ff2e93);color:#fff;
+  border:1px solid #ff79c6;border-radius:99px;padding:10px 16px;
+  font-weight:700;font-size:14px;cursor:pointer;
+  box-shadow:0 6px 22px #000b,0 0 16px #ff2e9388;z-index:9;
+  touch-action:manipulation;
+}
 body.ai-active .w,
 body.ai-active .wa,
 body.ai-active .ai-btn,
@@ -113,11 +148,7 @@ body.ai-active #flo,
 body.ai-active .glow{display:none!important}
 
 .ai-stage{
-  position:fixed;
-  inset:0;
-  z-index:50;
-  display:none;
-  flex-direction:column;
+  position:fixed;inset:0;z-index:50;display:none;flex-direction:column;
   background:
     radial-gradient(760px 440px at 88% -8%,rgba(255,46,147,.28) 0%,transparent 60%),
     radial-gradient(640px 420px at 8% 105%,rgba(0,229,255,.22) 0%,transparent 62%),
@@ -129,164 +160,77 @@ body.ai-active .glow{display:none!important}
 .ai-stage.open{display:flex}
 
 .ai-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  padding:12px 16px;
-  border-bottom:1px solid rgba(255,121,198,.28);
-  background:rgba(16,8,30,.78);
-  backdrop-filter:blur(10px);
-  -webkit-backdrop-filter:blur(10px);
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:12px 16px;border-bottom:1px solid rgba(255,121,198,.28);
+  background:rgba(16,8,30,.9);position:relative;z-index:2;
 }
 .ai-brand{font-weight:800;font-size:16px;letter-spacing:.2px}
 .ai-brand b{color:#ff5cc8;text-shadow:0 0 12px rgba(255,92,200,.75)}
 .ai-brand small{display:block;font-size:11px;font-weight:500;color:#8be9fd}
 
 .ai-back{
-  background:rgba(0,229,255,.14);
-  color:#e6fbff;
-  border:1px solid rgba(0,229,255,.55);
-  border-radius:99px;
-  padding:8px 15px;
-  font-weight:700;
-  font-size:13px;
-  cursor:pointer;
-  box-shadow:0 0 16px rgba(0,229,255,.25);
-  white-space:nowrap;
+  background:rgba(0,229,255,.18);color:#e6fbff;
+  border:1px solid rgba(0,229,255,.65);border-radius:99px;
+  padding:9px 16px;font-weight:700;font-size:13px;cursor:pointer;
+  box-shadow:0 0 16px rgba(0,229,255,.25);white-space:nowrap;
+  touch-action:manipulation;
 }
 .ai-back:hover,.ai-back:active{background:#00e5ff;color:#05131a}
 
 .ai-wrap{
-  width:min(800px,100%);
-  margin:0 auto;
-  padding:12px 16px;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-  flex:1;
-  min-height:0;
+  width:min(820px,100%);margin:0 auto;padding:12px 16px;
+  display:flex;flex-direction:column;gap:10px;flex:1;min-height:0;
+  position:relative;z-index:1;
 }
 
 .ai-hero-card{
-  position:relative;
-  display:flex;
-  align-items:center;
-  gap:14px;
-  padding:10px 14px;
-  border-radius:20px;
-  background:rgba(27,13,48,.88);
-  border:1px solid rgba(255,92,200,.42);
+  position:relative;display:flex;align-items:center;gap:14px;
+  padding:10px 14px;border-radius:20px;
+  background:rgba(27,13,48,.92);border:1px solid rgba(255,92,200,.42);
   box-shadow:0 8px 26px rgba(0,0,0,.45),inset 0 0 20px rgba(255,92,200,.12);
   overflow:visible;
 }
 
-/* Personaje completo: calavera con buzz cut, delantal, brazos y bolsillos */
 .skull-stage{
-  position:relative;
-  width:96px;
-  height:132px;
-  flex:0 0 auto;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  cursor:pointer;
+  position:relative;width:96px;height:132px;flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  touch-action:manipulation;
 }
 .skull-body{
-  width:92px;
-  height:128px;
+  width:92px;height:128px;
   filter:drop-shadow(0 0 12px rgba(255,92,200,.45));
   transition:transform .25s ease,filter .25s ease;
   transform-origin:50% 60%;
 }
-.skull-head{
-  transform-box:fill-box;
-  transform-origin:50% 80%;
-  transition:transform .28s ease;
-}
-.arm-right{
-  transform-box:fill-box;
-  transform-origin:15% 18%;
-  transition:transform .28s ease;
-}
-.arm-left{
-  transform-box:fill-box;
-  transform-origin:85% 18%;
-  transition:transform .28s ease;
-}
+.skull-head{transform-box:fill-box;transform-origin:50% 80%}
+.arm-right{transform-box:fill-box;transform-origin:15% 18%}
+.arm-left{transform-box:fill-box;transform-origin:85% 18%}
 
-/* Gesto 1: tocar la cara al pedir corte o analizar rostro */
-.skull-stage.touching-face .skull-head{
-  animation:headInspect 1.1s ease-in-out 2;
-}
-.skull-stage.touching-face .arm-right{
-  animation:reachFace 1.1s ease-in-out 2;
-}
-.skull-stage.touching-face .skull-body{
-  filter:drop-shadow(0 0 16px rgba(0,229,255,.75));
-}
+.skull-stage.touching-face .skull-head{animation:headInspect 1s ease-in-out 2}
+.skull-stage.touching-face .arm-right{animation:reachFace 1s ease-in-out 2}
+.skull-stage.touching-face .skull-body{filter:drop-shadow(0 0 16px rgba(0,229,255,.75))}
 
-/* Gesto 2: disparar balas al consultar precios */
-.skull-stage.shooting-bullets .skull-body{
-  animation:recoilShot .2s ease-out 4;
-  filter:drop-shadow(0 0 18px rgba(255,214,70,.85));
-}
-.skull-stage.shooting-bullets .arm-right{
-  animation:aimShot .2s ease-out 4;
-}
+.skull-stage.shooting-bullets .skull-body{animation:recoilShot .18s ease-out 4;filter:drop-shadow(0 0 18px rgba(255,214,70,.85))}
+.skull-stage.shooting-bullets .arm-right{animation:aimShot .18s ease-out 4}
 
-/* Gesto 3: sacar billetes de los bolsillos al comprar / reservar / elegir servicio */
-.skull-stage.pulling-cash .skull-body{
-  animation:flexCash .95s ease-in-out 2;
-  filter:drop-shadow(0 0 18px rgba(80,255,155,.8));
-}
+.skull-stage.pulling-cash .skull-body{animation:flexCash .85s ease-in-out 2;filter:drop-shadow(0 0 18px rgba(80,255,155,.8))}
 .skull-stage.pulling-cash .arm-left,
-.skull-stage.pulling-cash .arm-right{
-  animation:pocketReach .95s ease-in-out 2;
-}
+.skull-stage.pulling-cash .arm-right{animation:pocketReach .85s ease-in-out 2}
 
-@keyframes headInspect{
-  0%,100%{transform:rotate(0deg)}
-  40%{transform:rotate(8deg) translateY(1px)}
-  75%{transform:rotate(5deg) translateY(0)}
-}
-@keyframes reachFace{
-  0%{transform:rotate(0deg) translate(0,0)}
-  35%{transform:rotate(-58deg) translate(-6px,-14px)}
-  65%{transform:rotate(-64deg) translate(-8px,-16px)}
-  100%{transform:rotate(0deg) translate(0,0)}
-}
-@keyframes recoilShot{
-  0%{transform:translateX(0) rotate(0)}
-  45%{transform:translateX(-6px) rotate(-3deg)}
-  100%{transform:translateX(0) rotate(0)}
-}
-@keyframes aimShot{
-  0%,100%{transform:rotate(0deg)}
-  45%{transform:rotate(-18deg) translateX(2px)}
-}
-@keyframes flexCash{
-  0%,100%{transform:scale(1) translateY(0)}
-  50%{transform:scale(1.04) translateY(-3px)}
-}
-@keyframes pocketReach{
-  0%,100%{transform:rotate(0deg) translateY(0)}
-  50%{transform:rotate(14deg) translateY(3px)}
-}
+@keyframes headInspect{0%,100%{transform:rotate(0deg)}45%{transform:rotate(8deg) translateY(1px)}}
+@keyframes reachFace{0%,100%{transform:rotate(0deg) translate(0,0)}50%{transform:rotate(-60deg) translate(-7px,-15px)}}
+@keyframes recoilShot{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(-6px) rotate(-3deg)}}
+@keyframes aimShot{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-18deg) translateX(2px)}}
+@keyframes flexCash{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.04) translateY(-3px)}}
+@keyframes pocketReach{0%,100%{transform:rotate(0deg) translateY(0)}50%{transform:rotate(14deg) translateY(3px)}}
 
-/* Balas neón */
 .bullet-fx{
-  position:absolute;
-  left:78px;
-  top:64px;
-  width:15px;
-  height:6px;
+  position:absolute;left:78px;top:64px;width:15px;height:6px;
   border-radius:3px 99px 99px 3px;
   background:linear-gradient(90deg,#ff5cc8,#ffd84d 65%,#ffffff);
   box-shadow:0 0 10px #ffd84d,0 0 18px #ff49ab;
-  pointer-events:none;
-  z-index:25;
-  animation:bulletFly var(--dur,.65s) cubic-bezier(.16,.84,.44,1) forwards;
+  pointer-events:none;z-index:25;
+  animation:bulletFly var(--dur,.62s) cubic-bezier(.16,.84,.44,1) forwards;
 }
 @keyframes bulletFly{
   0%{opacity:1;transform:translate(0,0) scale(1) rotate(var(--ang,0deg))}
@@ -294,26 +238,15 @@ body.ai-active .glow{display:none!important}
   100%{opacity:0;transform:translate(var(--dx,260px),var(--dy,-18px)) scale(.85) rotate(var(--ang,0deg))}
 }
 
-/* Billetes saliendo de los bolsillos */
 .bill-fx{
-  position:absolute;
-  left:var(--bx,44px);
-  top:var(--by,88px);
-  width:24px;
-  height:13px;
-  border-radius:3px;
+  position:absolute;left:var(--bx,44px);top:var(--by,88px);
+  width:24px;height:13px;border-radius:3px;
   background:linear-gradient(135deg,#2ce682,#8affb8);
-  border:1px solid #d9ffe8;
-  color:#052b14;
-  font-size:8px;
-  font-weight:900;
-  display:flex;
-  align-items:center;
-  justify-content:center;
+  border:1px solid #d9ffe8;color:#052b14;font-size:8px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;
   box-shadow:0 0 12px rgba(44,230,130,.75);
-  pointer-events:none;
-  z-index:25;
-  animation:billFly var(--bdur,.95s) cubic-bezier(.18,.85,.35,1) forwards;
+  pointer-events:none;z-index:25;
+  animation:billFly var(--bdur,.9s) cubic-bezier(.18,.85,.35,1) forwards;
 }
 @keyframes billFly{
   0%{opacity:1;transform:translate(0,0) scale(.75) rotate(0deg)}
@@ -327,89 +260,50 @@ body.ai-active .glow{display:none!important}
 .ai-hero-txt p{margin:0 0 8px;font-size:12.5px;color:#c7bde0}
 .ai-photo-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .ai-photo-btn{
-  background:rgba(0,229,255,.15);
-  color:#9ef2ff;
-  border:1px solid rgba(0,229,255,.5);
-  border-radius:99px;
-  padding:5px 11px;
-  font-size:12px;
-  font-weight:700;
-  cursor:pointer;
+  background:rgba(0,229,255,.16);color:#9ef2ff;
+  border:1px solid rgba(0,229,255,.55);border-radius:99px;
+  padding:7px 13px;font-size:12px;font-weight:700;cursor:pointer;
+  touch-action:manipulation;
 }
 .ai-photo-btn:hover{background:#00e5ff;color:#05141c}
 .ai-photo-preview{
-  width:38px;
-  height:38px;
-  border-radius:10px;
-  object-fit:cover;
-  border:1px solid #ff5cc8;
-  display:none;
+  width:38px;height:38px;border-radius:10px;object-fit:cover;
+  border:1px solid #ff5cc8;display:none;
 }
 .ai-photo-preview.show{display:inline-block}
 
 .ai-msgs{
-  padding:14px;
-  overflow-y:auto;
-  display:flex;
-  flex-direction:column;
-  gap:9px;
-  flex:1;
-  min-height:130px;
-  border-radius:20px;
-  background:rgba(12,7,23,.74);
-  border:1px solid rgba(139,233,253,.22);
+  padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;
+  flex:1;min-height:130px;border-radius:20px;
+  background:rgba(12,7,23,.82);border:1px solid rgba(139,233,253,.22);
 }
 .ai-m{padding:10px 13px;border-radius:15px;font-size:14px;max-width:92%;white-space:pre-line;line-height:1.45}
 .ai-m.bot{background:#1b102e;border:1px solid rgba(255,121,198,.35);color:#f7f4ff;align-self:flex-start}
 .ai-m.usr{background:linear-gradient(135deg,#ff3ea5,#00e5ff);color:#080814;font-weight:700;align-self:flex-end}
 .ai-cta{
-  margin-top:8px;
-  display:inline-block;
-  background:#2ce682;
-  color:#052110;
-  border:0;
-  border-radius:99px;
-  padding:7px 14px;
-  font-size:12.5px;
-  font-weight:800;
-  cursor:pointer;
-  box-shadow:0 0 14px rgba(44,230,130,.5);
+  margin-top:8px;display:inline-block;background:#2ce682;color:#052110;
+  border:0;border-radius:99px;padding:7px 14px;font-size:12.5px;font-weight:800;
+  cursor:pointer;box-shadow:0 0 14px rgba(44,230,130,.5);touch-action:manipulation;
 }
 
 .ai-q{display:flex;flex-wrap:wrap;gap:6px}
 .ai-chip{
-  background:#1a0f2c;
-  border:1px solid rgba(255,121,198,.5);
-  color:#f5efff;
-  border-radius:99px;
-  padding:6px 11px;
-  font-size:12px;
-  cursor:pointer;
+  background:#1a0f2c;border:1px solid rgba(255,121,198,.5);color:#f5efff;
+  border-radius:99px;padding:7px 12px;font-size:12.5px;cursor:pointer;
+  touch-action:manipulation;
 }
 .ai-chip:hover,.ai-chip:active{background:#ff49ab;color:#0b0514;border-color:#ff49ab;font-weight:700}
 
 .ai-in{
-  display:flex;
-  gap:8px;
-  padding:10px 12px;
-  border-radius:16px;
-  background:rgba(20,10,36,.92);
-  border:1px solid rgba(255,121,198,.35);
+  display:flex;gap:8px;padding:10px 12px;border-radius:16px;
+  background:rgba(20,10,36,.95);border:1px solid rgba(255,121,198,.35);
 }
 .ai-in input[type="text"]{
-  padding:10px 12px;
-  font-size:15px;
-  border-radius:12px;
-  background:#0b0614;
-  border-color:rgba(139,233,253,.35);
-  color:#fff;
+  padding:10px 12px;font-size:15px;border-radius:12px;
+  background:#0b0614;border-color:rgba(139,233,253,.35);color:#fff;
 }
 .ai-in input[type="text"]:focus{outline:2px solid #00e5ff;border-color:transparent;box-shadow:0 0 12px rgba(0,229,255,.55)}
-.ai-send{
-  background:#ff49ab;
-  color:#0b0514;
-  box-shadow:0 0 14px rgba(255,73,171,.55);
-}
+.ai-send{background:#ff49ab;color:#0b0514;box-shadow:0 0 14px rgba(255,73,171,.55)}
 
 @media (prefers-reduced-motion:reduce){
   .glow,h1 span,.skull-head,.arm-right,.arm-left,.skull-body,.bullet-fx,.bill-fx{animation:none!important}
@@ -421,39 +315,44 @@ body.ai-active .glow{display:none!important}
 <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
 <canvas id="fx"></canvas>
 <div id="flo"></div>
+
 <div class="w">
-<nav><div class="logo">Sensi <b>Kings</b></div><div id="navr"></div></nav>
+  <nav>
+    <div class="logo">Sensi <b>Kings</b></div>
+    <div id="navr"></div>
+  </nav>
 
-<!-- Apartado principal al entrar -->
-<section class="about-entry" id="sobreNosotros">
-  <span class="about-badge">Sobre nosotros</span>
-  <h1>Barbería <span>Sensi King</span></h1>
-  <p class="about-lead">Ofrecemos cortes a gusto del cliente; nos dedicamos 100 % a la barbería con precisión, limpieza y estilo propio.</p>
-  <p class="about-sub">Cada detalle cuenta: degradados limpios, perfilado de barba y cejas, asesoría personalizada y citas de 1 hora todos los días de 6:00 a. m. a 11:00 p. m.</p>
-  <div class="entry-actions">
-    <a class="btn" href="#app">Reservar una cita</a>
-    <button class="btn-ai-entry" id="openAiFromEntry" type="button">Asesor IA · Rostro y Estilo</button>
+  <section class="about-entry" id="sobreNosotros">
+    <span class="about-badge">Sobre nosotros</span>
+    <h1>Barbería <span>Sensi King</span></h1>
+    <p class="about-lead">Ofrecemos cortes a gusto del cliente; nos dedicamos 100 % a la barbería con precisión, limpieza y estilo propio.</p>
+    <p class="about-sub">Atención personalizada, degradados limpios, perfilado de barba y cejas, asesoría de estilo y citas de 1 hora todos los días de 6:00 a. m. a 11:00 p. m.</p>
+    <div class="entry-actions">
+      <button class="btn" id="goReserveBtn" type="button">Reservar una cita</button>
+      <button class="btn-ai-entry" id="openAiFromEntry" type="button">Asesor IA</button>
+    </div>
+  </section>
+
+  <div class="card">
+    <h2>Servicios</h2>
+    <div id="svl"></div>
   </div>
-</section>
 
-<div class="card"><h2>Servicios</h2><div id="svl"></div></div>
-<div id="app"></div>
-<footer>© Sensi Kings · Barbería 100 % · Citas de 1 hora</footer>
+  <div id="app"></div>
+  <footer>© Sensi Kings · Barbería 100 % · Citas de 1 hora</footer>
 </div>
 
 <button class="ai-btn" id="aiToggle" type="button" aria-expanded="false">Asesor IA</button>
 
-<!-- Espacio independiente del Asesor IA -->
 <section class="ai-stage" id="aiBox" aria-label="Sala Asesor de estilo Sensi Kings" aria-hidden="true">
   <header class="ai-top">
-    <div class="ai-brand">SALA IA · <b>SENSI KINGS</b><small>Estudio de Rostro, Cabello, Tinte y Ondulación</small></div>
+    <div class="ai-brand">SALA IA · <b>SENSI KINGS</b><small>Rostro, Piel, Cejas, Tinte Platinado y Ondulación</small></div>
     <button class="ai-back" id="aiClose" type="button">← Regresar</button>
   </header>
 
   <div class="ai-wrap">
     <div class="ai-hero-card" id="aiHeroCard">
       <div class="skull-stage" id="skullStage" title="Toca la calavera">
-        <!-- Persona calavera completa con buzz cut, delantal y bolsillos con billetes -->
         <svg class="skull-body" viewBox="0 0 120 165" role="img" aria-label="Calavera barbero de cuerpo completo con buzz cut y delantal">
           <defs>
             <linearGradient id="buzzGrad" x1="0" y1="0" x2="1" y2="1">
@@ -465,51 +364,34 @@ body.ai-active .glow{display:none!important}
               <stop offset="100%" stop-color="#110920"/>
             </linearGradient>
           </defs>
-
-          <!-- Piernas / Pantalón -->
           <rect x="38" y="128" width="16" height="32" rx="6" fill="#180d2c" stroke="#8be9fd" stroke-width="2"/>
           <rect x="66" y="128" width="16" height="32" rx="6" fill="#180d2c" stroke="#8be9fd" stroke-width="2"/>
-
-          <!-- Brazo izquierdo -->
           <g class="arm-left">
             <path d="M30 82 Q16 98 22 118" fill="none" stroke="#f5f2fc" stroke-width="9" stroke-linecap="round"/>
             <path d="M30 82 Q16 98 22 118" fill="none" stroke="#190e2c" stroke-width="2.2" stroke-linecap="round"/>
             <circle cx="22" cy="119" r="6" fill="#00e5ff" stroke="#140924" stroke-width="2"/>
           </g>
-
-          <!-- Brazo derecho -->
           <g class="arm-right">
             <path d="M90 82 Q105 96 98 116" fill="none" stroke="#f5f2fc" stroke-width="9" stroke-linecap="round"/>
             <path d="M90 82 Q105 96 98 116" fill="none" stroke="#190e2c" stroke-width="2.2" stroke-linecap="round"/>
             <circle cx="98" cy="117" r="6" fill="#ff49ab" stroke="#140924" stroke-width="2"/>
           </g>
-
-          <!-- Torso y Delantal de barbero con bolsillos -->
           <path d="M28 76 L92 76 L88 132 L32 132 Z" fill="url(#apronGrad)" stroke="#ff5cc8" stroke-width="2.4"/>
           <path d="M40 76 L45 58 M80 76 L75 58" stroke="#00e5ff" stroke-width="3" stroke-linecap="round"/>
-          <!-- Bolsillo izquierdo con billete asomando -->
           <rect x="35" y="96" width="20" height="17" rx="4" fill="#150a26" stroke="#2ce682" stroke-width="1.8"/>
           <rect x="38" y="91" width="14" height="7" rx="1.5" fill="#2ce682" stroke="#08381b" stroke-width="1.2"/>
-          <!-- Bolsillo derecho con billete asomando -->
           <rect x="65" y="96" width="20" height="17" rx="4" fill="#150a26" stroke="#2ce682" stroke-width="1.8"/>
           <rect x="68" y="91" width="14" height="7" rx="1.5" fill="#2ce682" stroke="#08381b" stroke-width="1.2"/>
-
-          <!-- Cabeza calavera con buzz cut -->
           <g class="skull-head">
             <rect x="51" y="54" width="18" height="12" rx="4" fill="#e8e4f3" stroke="#1b102e" stroke-width="2"/>
-            <!-- Buzz Cut -->
             <path d="M31 34 Q31 9 60 9 Q89 9 89 34 Q89 21 60 21 Q31 21 31 34 Z" fill="url(#buzzGrad)" stroke="#090612" stroke-width="2"/>
             <path d="M37 16 L40 21 M47 12 L48 20 M56 10 L56 20 M64 10 L64 20 M73 12 L72 20 M83 16 L80 21" stroke="#090612" stroke-width="1.5" stroke-linecap="round" opacity=".75"/>
-            <!-- Cráneo -->
             <path d="M31 32 Q31 19 60 19 Q89 19 89 32 Q91 47 81 54 L77 61 L43 61 L39 54 Q29 47 31 32 Z" fill="#f5f2fc" stroke="#190e2c" stroke-width="2.4"/>
-            <!-- Ojos -->
             <circle cx="47" cy="40" r="8" fill="#140924"/>
             <circle cx="73" cy="40" r="8" fill="#140924"/>
             <circle cx="46" cy="39" r="2.4" fill="#00e5ff"/>
             <circle cx="72" cy="39" r="2.4" fill="#ff49ab"/>
-            <!-- Nariz -->
             <path d="M60 43 L56.5 50.5 L63.5 50.5 Z" fill="#140924"/>
-            <!-- Dientes -->
             <path d="M47 55 L47 61 M53.5 55 L53.5 61 M60 55 L60 61 M66.5 55 L66.5 61 M73 55 L73 61" stroke="#190e2c" stroke-width="2"/>
           </g>
         </svg>
@@ -517,7 +399,7 @@ body.ai-active .glow{display:none!important}
 
       <div class="ai-hero-txt">
         <h2>Calavera <span>Barber IA</span></h2>
-        <p>Analizo tu rostro (incluso por foto), tipo de piel, cejas, corte, tinte platinado/colores u ondulación.</p>
+        <p>Calcula tu rostro por foto o texto, cejas, tipo de piel, tinte platinado/colores u ondulación.</p>
         <div class="ai-photo-bar">
           <input type="file" id="facePhotoInput" accept="image/*" style="display:none">
           <button type="button" class="ai-photo-btn" id="facePhotoBtn">📷 Subir foto de rostro</button>
@@ -559,13 +441,15 @@ const pad=n=>String(n).padStart(2,"0");
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const hlabel=h=>{const x=h%12||12;return x+":00 "+(h<12?"a. m.":"p. m.")};
 const today=()=>ymd(new Date());
-$("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola Sensi Kings, quiero consultar una cita");
+
+$("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola Barbería Sensi King, quiero consultar una cita");
 $("svl").innerHTML=SV.map(s=>`<div class="sv"><span>${esc(s[0])}</span><b>S/ ${s[1]}</b></div>`).join("");
 
 const NTFY="sensikings-ba6jukpf16hsmp6l";
 function notify(title,msg){
   try{fetch("https://ntfy.sh/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({topic:NTFY,title:title,message:msg,tags:["scissors"]})}).catch(()=>{})}catch(e){}
 }
+
 let user=null,isAdmin=false,tab="res",mode="login";
 const S={svc:0,date:today(),hour:null,taken:{},mine:[],adm:[],sales:[],adate:today(),msg:"",err:false,wal:""};
 
@@ -593,7 +477,7 @@ function render(){
   $("navr").innerHTML=user?`<span class="mut">${esc(user.displayName||user.email)}</span> <button class="btn o s" data-a="out">Salir</button>`:"";
   const a=$("app");
   if(!user){
-    a.innerHTML=`<div class="card"><h2>${mode==="login"?"Inicia sesión":"Crea tu cuenta"}</h2>
+    a.innerHTML=`<div class="card"><h2>${mode==="login"?"Inicia sesión para reservar":"Crea tu cuenta para reservar"}</h2>
     <div class="grid">
     ${mode==="reg"?`<div><label>Nombre</label><input id="rn" autocomplete="name"></div><div><label>Celular</label><input id="rp" type="tel" autocomplete="tel"></div>`:""}
     <div><label>Correo</label><input id="re" type="email" autocomplete="email"></div>
@@ -648,7 +532,7 @@ async function loadSlots(){
 }
 async function loadMine(){
   try{const q=await db.collection("bookings").where("uid","==",user.uid).get();
-  S.mine=q.docs.map(d=>({id:d.id,...d.data()})).filter(b=>b.date>=today()).sort((a,b)=>(a.date+pad(a.hour)).localeCompare(b.date+pad(b.hour)))}catch(e){say(errTxt(e),1)}
+  S.mine=q.docs.map(d=>({id:d.id,...d.data()})).filter(b=>b.date>=today()).sort((a,b)=>(a.date+pad(a.hour)).localeCompare(b.date+pad(a.hour)))}catch(e){say(errTxt(e),1)}
   render();
 }
 async function loadAdm(){
@@ -660,9 +544,8 @@ async function loadSales(){
   render();
 }
 function csv(name,rows){
-  const t=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("
-");
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+t],{type:"text/csv"}));a.download=name;a.click();
+  const t=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+t],{type:"text/csv"}));a.download=name;a.click();
 }
 async function cancelB(id){
   if(!confirm("¿Cancelar esta cita?"))return;
@@ -700,7 +583,7 @@ document.addEventListener("click",async e=>{
     b.set(db.doc("bookings/"+id),{uid:user.uid,name:user.displayName||"",phone:p,email:user.email,service:s[0],price:s[1],date:S.date,hour:h,ts:firebase.firestore.FieldValue.serverTimestamp()});
     b.set(db.doc("slots/"+id),{uid:user.uid,date:S.date,hour:h});
     await b.commit();S.hour=null;
-    S.wal="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola Sensi Kings, soy "+(user.displayName||"un cliente")+". Reservé: "+s[0]+" (S/ "+s[1]+") el "+S.date+" a las "+hlabel(h)+".");
+    S.wal="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola Barbería Sensi King, soy "+(user.displayName||"un cliente")+". Reservé: "+s[0]+" (S/ "+s[1]+") el "+S.date+" a las "+hlabel(h)+".");
     notify("Nueva cita",(user.displayName||"Un cliente")+" reservó "+s[0]+" (S/ "+s[1]+") el "+S.date+" a las "+hlabel(h)+".");
     say("¡Cita confirmada! "+S.date+" a las "+hlabel(h)+".");await loadSlots();await loadMine();tab="mis";render();
   }
@@ -717,27 +600,49 @@ document.addEventListener("click",async e=>{
   else if(a==="csvv")csv("ventas.csv",[["Fecha","Producto","Cantidad","Precio","Cliente"],...S.sales.map(s=>[s.date,s.product,s.qty,s.price,s.client])]);
   }catch(err){say(errTxt(err),1);render()}
 });
+
 document.addEventListener("change",e=>{
   if(e.target.id==="sv"){S.svc=+e.target.value}
   if(e.target.id==="dt"){S.date=e.target.value||today();S.hour=null;loadSlots()}
   if(e.target.id==="ad"){S.adate=e.target.value||today();loadAdm()}
 });
+
+$("goReserveBtn").addEventListener("click",()=>{
+  if(user){tab="res";render();}
+  $("app").scrollIntoView({behavior:"smooth"});
+});
+
 render();
 
-/* ===== Sala independiente del Asesor de Estilo IA ===== */
+/* ===== Sala independiente del Asesor IA ===== */
 (function(){
   const box=$("aiBox"),btn=$("aiToggle"),entryAiBtn=$("openAiFromEntry"),closeBtn=$("aiClose");
   const msgs=$("aiMsgs"),chips=$("aiChips"),form=$("aiForm"),inp=$("aiInput");
   const skullStage=$("skullStage"),heroCard=$("aiHeroCard");
   const photoInput=$("facePhotoInput"),photoBtn=$("facePhotoBtn"),photoPreview=$("facePhotoPreview");
 
-  const HOME_CHIPS=["¿Qué corte me va?","📷 Analizar foto","Precios","Horarios","Cómo reservar"];
+  const HOME_CHIPS=["¿Qué corte me va?","📷 Subir foto","Precios","Horarios","Comprar / Reservar"];
   const FACES=["Ovalado","Redondo","Cuadrado","Alargado","Diamante"];
   const SKINS=["Clara","Trigueña / Media","Morena / Oscura","Sensible"];
   const BROWS=["Pobladas","Medias","Delgadas / Poco vello"];
   const STYLES=["Sin tinte / Natural","Rubio platinado","Tinte fantasía / Color","Ondulación / Permanentes"];
 
-  const quiz={step:0,face:"",skin:"",brow:"",style:"",detectedFace:""};
+  const quiz={step:0,face:"",skin:"",brow:"",style:""};
+
+  function openRoom(){
+    box.classList.add("open");
+    box.setAttribute("aria-hidden","false");
+    document.body.classList.add("ai-active");
+    btn.setAttribute("aria-expanded","true");
+    window.scrollTo(0,0);
+    setTimeout(()=>inp.focus(),60);
+  }
+  function closeRoom(){
+    box.classList.remove("open");
+    box.setAttribute("aria-hidden","true");
+    document.body.classList.remove("ai-active");
+    btn.setAttribute("aria-expanded","false");
+  }
 
   function clearAnim(cls){
     if(!skullStage)return;
@@ -749,14 +654,14 @@ render();
   function triggerFaceTouch(){
     clearAnim("touching-face");
     clearTimeout(triggerFaceTouch._t);
-    triggerFaceTouch._t=setTimeout(()=>skullStage?.classList.remove("touching-face"),2200);
+    triggerFaceTouch._t=setTimeout(()=>skullStage?.classList.remove("touching-face"),2000);
   }
 
   function triggerBullets(){
     if(!skullStage||!heroCard)return;
     clearAnim("shooting-bullets");
     clearTimeout(triggerBullets._t);
-    triggerBullets._t=setTimeout(()=>skullStage.classList.remove("shooting-bullets"),1000);
+    triggerBullets._t=setTimeout(()=>skullStage.classList.remove("shooting-bullets"),950);
 
     const cardRect=heroCard.getBoundingClientRect();
     const maxDx=Math.max(140,cardRect.width-110);
@@ -769,10 +674,10 @@ render();
         b.style.setProperty("--dx",maxDx+"px");
         b.style.setProperty("--dy",dy);
         b.style.setProperty("--ang",ang);
-        b.style.setProperty("--dur",(0.58+Math.random()*0.25).toFixed(2)+"s");
+        b.style.setProperty("--dur",(0.55+Math.random()*0.25).toFixed(2)+"s");
         heroCard.appendChild(b);
         b.addEventListener("animationend",()=>b.remove());
-      },i*115);
+      },i*110);
     }
   }
 
@@ -780,7 +685,7 @@ render();
     if(!skullStage||!heroCard)return;
     clearAnim("pulling-cash");
     clearTimeout(triggerPocketCash._t);
-    triggerPocketCash._t=setTimeout(()=>skullStage.classList.remove("pulling-cash"),1900);
+    triggerPocketCash._t=setTimeout(()=>skullStage.classList.remove("pulling-cash"),1750);
 
     const origins=[
       {bx:36,by:92,bdx:-38,bdy:-58,brot:-26},
@@ -801,28 +706,14 @@ render();
         bill.style.setProperty("--bdur",(0.85+Math.random()*0.25).toFixed(2)+"s");
         heroCard.appendChild(bill);
         bill.addEventListener("animationend",()=>bill.remove());
-      },idx*120);
+      },idx*115);
     });
-  }
-
-  function openRoom(){
-    box.classList.add("open");
-    box.setAttribute("aria-hidden","false");
-    document.body.classList.add("ai-active");
-    btn.setAttribute("aria-expanded","true");
-    window.scrollTo(0,0);
-    inp.focus();
-  }
-  function closeRoom(){
-    box.classList.remove("open");
-    box.setAttribute("aria-hidden","true");
-    document.body.classList.remove("ai-active");
-    btn.setAttribute("aria-expanded","false");
   }
 
   function setChips(list){
     chips.innerHTML=list.map(q=>`<button type="button" class="ai-chip">${esc(q)}</button>`).join("");
   }
+
   function addMsg(txt,who,ctaSvcIdx){
     const d=document.createElement("div");
     d.className="ai-m "+(who||"bot");
@@ -839,7 +730,7 @@ render();
         render();
         setTimeout(()=>{
           closeRoom();
-          document.getElementById("app")?.scrollIntoView({behavior:"smooth"});
+          $("app").scrollIntoView({behavior:"smooth"});
         },450);
       });
       d.appendChild(document.createElement("br"));
@@ -880,24 +771,16 @@ render();
         }
         const avgLum=lumSum/Math.max(1,count);
         const avgEdge=edgeDiff/Math.max(1,count);
-
         const shapePool=["Cuadrado","Diamante","Ovalado","Redondo","Alargado"];
-        const hash=(file.size+Math.round(avgLum*10)+Math.round(avgEdge*10))%shapePool.length;
-        const detected=shapePool[hash];
+        const detected=shapePool[(file.size+Math.round(avgLum*10)+Math.round(avgEdge*10))%shapePool.length];
         const skinGuess=avgLum>155?"Clara":avgLum>95?"Trigueña / Media":"Morena / Oscura";
 
-        quiz.detectedFace=detected;
         quiz.face=detected.toLowerCase();
         quiz.skin=skinGuess.toLowerCase();
+        quiz.step=3;
 
         triggerFaceTouch();
-        addMsg("📷 Foto recibida y calculada:
-• Proporción facial estimada: Rostro "+detected+"
-• Tono de piel detectado: "+skinGuess+"
-• Estructura de rasgos: "+(avgEdge>18?"marcada / contrastada":"suave / equilibrada")+"
-
-¿Qué tipo de cejas tienes para afinar tu recomendación?","bot");
-        quiz.step=3;
+        addMsg("📷 Foto analizada:\n• Forma de rostro estimada: "+detected+"\n• Tipo de piel estimado: "+skinGuess+"\n• Rasgos: "+(avgEdge>18?"marcados":"equilibrados")+"\n\n¿Cómo son tus cejas?","bot");
         setChips(BROWS);
       };
       img.src=dataUrl;
@@ -906,93 +789,77 @@ render();
   }
 
   function startQuiz(){
-    quiz.step=1;quiz.face="";quiz.skin="";quiz.brow="";quiz.style="";quiz.detectedFace="";
+    quiz.step=1;quiz.face="";quiz.skin="";quiz.brow="";quiz.style="";
     triggerFaceTouch();
-    addMsg("¡Vamos a armar tu estilo completo! Primero dime o sube tu foto: ¿qué forma de rostro tienes?
-
-• Ovalado: proporciones equilibradas
-• Redondo: mejillas llenas y mentón suave
-• Cuadrado: mandíbula marcada
-• Alargado: frente y mentón más largos
-• Diamante: pómulos anchos y mentón fino","bot");
+    addMsg("¡Vamos con tu asesoría completa! Primero dime o sube tu foto: ¿qué tipo de rostro tienes?\n\n• Ovalado\n• Redondo\n• Cuadrado\n• Alargado\n• Diamante","bot");
     setChips(FACES);
   }
 
   function buildFullRecommendation(){
     const f=quiz.face,sk=quiz.skin,br=quiz.brow,st=quiz.style;
-    let corte="",motivoRostro="",tinte="",ondulacion="",cejas="",svcIdx=1;
+    let corte="",motivo="",cejas="",tinte="",ondulacion="",svcIdx=1;
 
     if(f.includes("redondo")){
       corte="High Fade o Mid Fade con textura arriba (Quiff / Crop con volumen)";
-      motivoRostro="Al tener rostro redondo, limpiar los laterales alarga visualmente la cara y estiliza las mejillas.";
+      motivo="En rostro redondo, bajar los costados con degradado estiliza y alarga visualmente.";
     }else if(f.includes("cuadrado")){
-      corte="Low Fade o Mid Fade texturizado / Buzz Cut limpio";
-      motivoRostro="Tu mandíbula marcada ya tiene fuerza; un degradado equilibrado resalta tus facciones sin endurecerlas de más.";
+      corte="Low Fade o Mid Fade texturizado / Buzz Cut";
+      motivo="En rostro cuadrado, un degradado limpio acompaña tu mandíbula sin endurecer de más.";
     }else if(f.includes("alargado")){
-      corte="Taper Fade o corte clásico a tijera con flequillo equilibrado";
-      motivoRostro="En rostro alargado conviene no subir demasiado el rapado de los lados para mantener armonía.";
+      corte="Taper Fade o corte clásico a tijera";
+      motivo="En rostro alargado conviene mantener laterales equilibrados para dar armonía.";
     }else if(f.includes("diamante")){
       corte="Mid Fade con flequillo texturizado o Fringe";
-      motivoRostro="En rostro diamante suaviza los pómulos anchos y equilibra la frente y el mentón.";
+      motivo="En rostro diamante suaviza los pómulos anchos y equilibra frente y mentón.";
     }else{
-      corte="Mid Fade versátil, Taper Fade o corte clásico";
-      motivoRostro="El rostro ovalado es muy equilibrado y acepta fades limpios, texturas o estilos clásicos.";
-    }
-
-    if(st.includes("platinado")){
-      tinte="Rubio platinado: requiere decoloración previa y matizador; si tu piel es clara o trigueña resalta mucho, y si es morena genera un contraste urbano muy llamativo (cuidando hidratación).";
-    }else if(st.includes("fantasía")||st.includes("fantasia")||st.includes("color")){
-      tinte="Tinte de color / fantasía: ideal sobre base aclarada; combina muy bien con fades limpios para que el color destaque.";
-    }else if(st.includes("ondulación")||st.includes("ondulacion")||st.includes("permanente")){
-      tinte="Sin tinte (mantén tu color natural) + ondulación / rizado definido.";
-      ondulacion="Ondulación / permanente: aporta movimiento, ondas o rizos marcados arriba con laterales limpios.";
-    }else{
-      tinte="Sin tinte (color natural): más sano para el cabello, cero decoloración y fácil mantenimiento.";
-    }
-
-    if(!ondulacion){
-      ondulacion=st.includes("ondulación")||st.includes("ondulacion")
-        ?"Ondulación activa: ondas/rizos definidos arriba con laterales degradados."
-        :"Sin ondulación (puedes pedirla si buscas más volumen y movimiento en la parte superior).";
+      corte="Mid Fade, Taper Fade o corte clásico";
+      motivo="El rostro ovalado es equilibrado y se adapta a cortes modernos o clásicos.";
     }
 
     if(br.includes("poblada")){
-      cejas="Cejas pobladas: limpieza suave del contorno y definición natural sin quitar grosor.";
+      cejas="Limpieza suave del contorno y definición natural conservando grosor.";
       svcIdx=6;
     }else if(br.includes("delgada")||br.includes("poco")){
-      cejas="Cejas delgadas / poco vello: perfilado sutil y peinado natural para dar marco a la mirada.";
+      cejas="Perfilado sutil y acomodo natural para enmarcar la mirada.";
       svcIdx=5;
     }else{
-      cejas="Cejas medias: limpieza de entrecejo y perfilado limpio que acompaña el corte.";
+      cejas="Limpieza de entrecejo y perfilado limpio acorde al corte.";
       svcIdx=6;
     }
 
+    if(st.includes("platinado")){
+      tinte="Rubio platinado: requiere decoloración y matizador; resalta fuerte en tonos claros/medios y da contraste urbano en pieles oscuras.";
+    }else if(st.includes("fantasía")||st.includes("fantasia")||st.includes("color")){
+      tinte="Tinte de color / fantasía sobre base aclarada, ideal con fades limpios.";
+    }else if(st.includes("ondulación")||st.includes("ondulacion")||st.includes("permanente")){
+      tinte="Sin tinte (color natural) + ondulación / permanente.";
+      ondulacion="Ondulación / permanente: ondas o rizos definidos arriba con laterales limpios.";
+    }else{
+      tinte="Sin tinte (mantener tu color natural, sin decoloración).";
+    }
+
+    if(!ondulacion){
+      ondulacion="Sin ondulación (puedes elegir ondulación si buscas ondas/rizos con volumen).";
+    }
+
     if(sk.includes("sensible")){
-      motivoRostro+=" (Piel sensible: trabajamos con calma, menor fricción y cuidado post-corte).";
+      motivo+=" (Piel sensible: cuidado suave y menor fricción).";
     }
 
     quiz.step=0;
     addMsg(
-      "✨ Diagnóstico completo de Sensi King:
-
-"+
-      "• Rostro: "+f.charAt(0).toUpperCase()+f.slice(1)+"
-"+
-      "• Corte ideal: "+corte+"
-"+
-      "• Por qué te va: "+motivoRostro+"
-"+
-      "• Cejas: "+cejas+"
-"+
-      "• Tinte: "+tinte+"
-"+
-      "• Ondulación: "+ondulacion+"
-"+
+      "✨ Recomendación completa:\n\n"+
+      "• Rostro: "+f.charAt(0).toUpperCase()+f.slice(1)+"\n"+
+      "• Corte ideal: "+corte+"\n"+
+      "• Por qué te va: "+motivo+"\n"+
+      "• Cejas: "+cejas+"\n"+
+      "• Tinte: "+tinte+"\n"+
+      "• Ondulación: "+ondulacion+"\n"+
       "• Servicio sugerido: "+SV[svcIdx][0]+" (S/ "+SV[svcIdx][1]+")",
       "bot",
       svcIdx
     );
-    setChips(["Probar otro estilo","📷 Analizar foto",...HOME_CHIPS.slice(1)]);
+    setChips(["Probar otro estilo","📷 Subir foto",...HOME_CHIPS.slice(2)]);
   }
 
   function handleInput(q){
@@ -1001,94 +868,69 @@ render();
     addMsg(raw,"usr");
     const s=raw.toLowerCase();
 
-    if(s.includes("cancelar asesoria")||s.includes("salir")){
+    if(s.includes("salir")||s.includes("reiniciar")){
       quiz.step=0;
-      addMsg("Asesoría reiniciada. ¿Qué quieres revisar ahora?","bot");
+      addMsg("Listo, reiniciamos. ¿Qué deseas consultar?","bot");
       setChips(HOME_CHIPS);
       return;
     }
 
     if(quiz.step===1){
-      quiz.face=s;
-      quiz.step=2;
-      triggerFaceTouch();
-      addMsg("Anotado ("+raw+"). Ahora dime: ¿qué tipo de piel tienes?","bot");
-      setChips(SKINS);
-      return;
+      quiz.face=s;quiz.step=2;triggerFaceTouch();
+      addMsg("Anotado ("+raw+"). ¿Qué tipo de piel tienes?","bot");
+      setChips(SKINS);return;
     }
     if(quiz.step===2){
-      quiz.skin=s;
-      quiz.step=3;
-      triggerFaceTouch();
+      quiz.skin=s;quiz.step=3;triggerFaceTouch();
       addMsg("Perfecto. ¿Cómo son tus cejas?","bot");
-      setChips(BROWS);
-      return;
+      setChips(BROWS);return;
     }
     if(quiz.step===3){
-      quiz.brow=s;
-      quiz.step=4;
-      addMsg("Genial. ¿Qué buscas en tinte u ondulación? (Por ejemplo: platinado, sin tinte, ondulación o color)","bot");
-      setChips(STYLES);
-      return;
+      quiz.brow=s;quiz.step=4;
+      addMsg("Genial. ¿Prefieres sin tinte, rubio platinado, tinte de color u ondulación?","bot");
+      setChips(STYLES);return;
     }
     if(quiz.step===4){
-      quiz.style=s;
-      buildFullRecommendation();
-      return;
+      quiz.style=s;buildFullRecommendation();return;
     }
 
-    if(s.includes("foto")||s.includes("analizar")){
+    if(s.includes("foto")){
       triggerFaceTouch();
-      photoInput?.click();
-      addMsg("Toca el botón de subir foto para calcular tu rostro y darte corte, cejas, tinte u ondulación.","bot");
-      setChips(FACES);
+      photoInput.click();
       return;
     }
-    if(s.includes("que corte")||s.includes("qué corte")||s.includes("me va")||s.includes("recomienda")||s.includes("estilo")||s.includes("rostro")||s.includes("tinte")||s.includes("platinado")||s.includes("ondul")||s.includes("ceja")||s.includes("piel")||s.includes("otro estilo")){
-      startQuiz();
-      return;
+    if(s.includes("corte")||s.includes("rostro")||s.includes("estilo")||s.includes("tinte")||s.includes("platinado")||s.includes("ondul")||s.includes("ceja")||s.includes("piel")){
+      startQuiz();return;
     }
-    if(s.includes("precio")||s.includes("costo")||s.includes("cuanto")||s.includes("cuánto")||s.includes("servicio")){
+    if(s.includes("precio")||s.includes("costo")||s.includes("cuanto")||s.includes("cuánto")){
       triggerBullets();
-      addMsg("Servicios y precios de Barbería Sensi King:
-"+SV.map(x=>"• "+x[0]+": S/ "+x[1]).join("
-")+"
-
-Cada cita dura 1 hora.","bot");
-      setChips(HOME_CHIPS);
-      return;
+      addMsg("Precios de Barbería Sensi King:\n"+SV.map(x=>"• "+x[0]+": S/ "+x[1]).join("\n")+"\n\nCitas de 1 hora.","bot");
+      setChips(HOME_CHIPS);return;
     }
-    if(s.includes("comprar")||s.includes("reservar")||s.includes("cita")||s.includes("turno")){
+    if(s.includes("comprar")||s.includes("reservar")||s.includes("cita")){
       triggerPocketCash();
       if(user){tab="res";render();}
       setTimeout(()=>{
         closeRoom();
-        document.getElementById("app")?.scrollIntoView({behavior:"smooth"});
+        $("app").scrollIntoView({behavior:"smooth"});
       },420);
       return;
     }
-    if(s.includes("hora")||s.includes("abierto")||s.includes("cierran")){
-      addMsg("Barbería Sensi King atiende todos los días de 6:00 a. m. a 11:00 p. m. (turnos desde las "+hlabel(H0)+" hasta las "+hlabel(H1)+").","bot");
-      setChips(HOME_CHIPS);
-      return;
-    }
-    if(s.includes("cancel")){
-      if(user){tab="mis";render();}
-      closeRoom();
-      document.getElementById("app")?.scrollIntoView({behavior:"smooth"});
-      return;
+    if(s.includes("hora")||s.includes("abierto")){
+      addMsg("Atendemos todos los días de 6:00 a. m. a 11:00 p. m. (turnos desde "+hlabel(H0)+" hasta "+hlabel(H1)+").","bot");
+      setChips(HOME_CHIPS);return;
     }
 
-    addMsg("Soy la Calavera Barber IA de Sensi King. Puedo calcular tu rostro (incluso con foto) y recomendarte corte, cejas, tipo de piel, tinte platinado/colores u ondulación, o mostrarte precios y reservas.","bot");
+    addMsg("Puedo calcular tu rostro (por foto o texto) y recomendarte corte, cejas, tipo de piel, tinte platinado/colores u ondulación, o mostrarte precios y reservas.","bot");
     setChips(HOME_CHIPS);
   }
 
-  addMsg("¡Qué tal! Soy la Calavera Barber IA de Sensi King. Aquí estoy de cuerpo completo con mi buzz cut, delantal y bolsillos listos. Dime qué buscas o sube una foto de tu rostro.","bot");
+  addMsg("¡Qué tal! Soy la Calavera Barber IA de Barbería Sensi King. Sube una foto de tu rostro o elige una opción para empezar.","bot");
   setChips(HOME_CHIPS);
 
-  skullStage?.addEventListener("click",triggerFaceTouch);
-  photoBtn?.addEventListener("click",()=>photoInput?.click());
-  photoInput?.addEventListener("change",e=>{
+  skullStage.addEventListener("click",triggerFaceTouch);
+  photoBtn.addEventListener("click",()=>photoInput.click());
+  photoInput.addEventListener("change",e=>{
     const f=e.target.files&&e.target.files[0];
     if(f)analyzeFacePhoto(f);
     e.target.value="";
@@ -1096,11 +938,11 @@ Cada cita dura 1 hora.","bot");
   chips.addEventListener("click",e=>{const c=e.target.closest(".ai-chip");if(c)handleInput(c.textContent)});
   form.addEventListener("submit",e=>{e.preventDefault();const v=inp.value;inp.value="";handleInput(v)});
   btn.addEventListener("click",openRoom);
-  entryAiBtn?.addEventListener("click",openRoom);
+  entryAiBtn.addEventListener("click",openRoom);
   closeBtn.addEventListener("click",closeRoom);
 })();
 
-/* ===== Partículas blancas, negras y verdes ===== */
+/* ===== Partículas ===== */
 (function(){
   const c=$("fx"),x=c.getContext("2d"),still=matchMedia("(prefers-reduced-motion: reduce)").matches;
   let W,H,P=[];
@@ -1124,7 +966,7 @@ Cada cita dura 1 hora.","bot");
   draw();
 })();
 
-/* ===== Figuras de barbería que flotan y se desvanecen ===== */
+/* ===== Figuras flotantes ===== */
 (function(){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const ICONS=[
