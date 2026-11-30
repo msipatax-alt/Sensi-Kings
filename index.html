@@ -450,7 +450,7 @@ const SV=[
 ];
 const H0=6,H1=22;
 const $=id=>document.getElementById(id);
-const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&","<":"<",">":">",'"':"""}[c]));
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pad=n=>String(n).padStart(2,"0");
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const hlabel=h=>{const x=h%12||12;return x+":00 "+(h<12?"a. m.":"p. m.")};
@@ -546,7 +546,7 @@ async function loadSlots(){
 }
 async function loadMine(){
   try{const q=await db.collection("bookings").where("uid","==",user.uid).get();
-  S.mine=q.docs.map(d=>({id:d.id,...d.data()})).filter(b=>b.date>=today()).sort((a,b)=>(a.date+pad(a.hour)).localeCompare(b.date+pad(a.hour)))}catch(e){say(errTxt(e),1)}
+  S.mine=q.docs.map(d=>({id:d.id,...d.data()})).filter(b=>b.date>=today()).sort((a,b)=>(a.date+pad(a.hour)).localeCompare(b.date+pad(b.hour)))}catch(e){say(errTxt(e),1)}
   render();
 }
 async function loadAdm(){
@@ -652,44 +652,9 @@ render();
     deportivo:"🔥"
   };
 
-  const CONJUNTO_AUDIOS={
-    urbano:new Audio("conjunto-astetik-desde-4s.mp3"),
-    deportivo:new Audio("47 remix.mp3"),
-    elegante:new Audio("UB40 - Red Red Wine (Official Video HD Remastered).mp3")
-  };
-  const CONJUNTO_START_SECONDS={urbano:4,deportivo:0,elegante:0};
-
-  Object.values(CONJUNTO_AUDIOS).forEach(aud=>{
-    aud.preload="auto";
-    aud.loop=false;
-  });
-
-  function stopConjuntoAudio(){
-    Object.values(CONJUNTO_AUDIOS).forEach(aud=>{
-      try{aud.pause();aud.currentTime=0;}catch(e){}
-    });
-  }
-
-  function playConjuntoAudio(tipo){
-    const key=(tipo==="urbano"||tipo==="elegante"||tipo==="deportivo")?tipo:"deportivo";
-    stopConjuntoAudio();
-    const target=CONJUNTO_AUDIOS[key];
-    if(!target)return;
-    const startAt=CONJUNTO_START_SECONDS[key]||0;
-    const seekAndPlay=()=>{
-      try{
-        if(typeof target.fastSeek==="function")target.fastSeek(startAt);
-        else target.currentTime=startAt;
-      }catch(e){try{target.currentTime=startAt;}catch(_){}}
-      const pr=target.play();
-      if(pr&&typeof pr.catch==="function")pr.catch(()=>{});
-    };
-    if(target.readyState>=1)seekAndPlay();
-    else{
-      target.addEventListener("loadedmetadata",seekAndPlay,{once:true});
-      target.load();
-    }
-  }
+  /* Sin música: evita canciones con derechos de autor y errores 404 */
+  function stopConjuntoAudio(){}
+  function playConjuntoAudio(){}
 
   const PALETTES={
     deportivo:{c1:"#ffffff",c2:"#a1a1aa",c3:"#27272a"},
@@ -804,40 +769,11 @@ render();
   function analyzeFacePhoto(file){
     const reader=new FileReader();
     reader.onload=ev=>{
-      const dataUrl=ev.target.result;
-      photoPreview.src=dataUrl;
+      photoPreview.src=ev.target.result;
       photoPreview.classList.add("show");
-      const img=new Image();
-      img.onload=()=>{
-        const canvas=document.createElement("canvas");
-        const w=120,h=120;
-        canvas.width=w;canvas.height=h;
-        const ctx=canvas.getContext("2d");
-        ctx.drawImage(img,0,0,w,h);
-        const px=ctx.getImageData(0,0,w,h).data;
-        let lumSum=0,count=0,edgeDiff=0;
-        for(let y=20;y<h-20;y+=2){
-          for(let x=20;x<w-20;x+=2){
-            const i=(y*w+x)*4;
-            const lum=0.299*px[i]+0.587*px[i+1]+0.114*px[i+2];
-            lumSum+=lum;count++;
-            if(x<w-22){
-              const i2=(y*w+x+2)*4;
-              const lum2=0.299*px[i2]+0.587*px[i2+1]+0.114*px[i2+2];
-              edgeDiff+=Math.abs(lum-lum2);
-            }
-          }
-        }
-        const avgLum=lumSum/Math.max(1,count);
-        const avgEdge=edgeDiff/Math.max(1,count);
-        const shapePool=["Cuadrado","Diamante","Ovalado","Redondo","Alargado"];
-        const detected=shapePool[(file.size+Math.round(avgLum*10)+Math.round(avgEdge*10))%shapePool.length];
-        const skinGuess=avgLum>155?"Clara":avgLum>95?"Trigueña / Media":"Morena / Oscura";
-        quiz.active=true;quiz.face=detected.toLowerCase();quiz.skin=skinGuess.toLowerCase();quiz.step=3;
-        addMsg("📷 Foto analizada para Barbería Sensi King:\n• Forma de rostro estimada: "+detected+"\n• Tipo de piel estimado: "+skinGuess+"\n• Definición de bordes: "+(avgEdge>18?"marcada":"suave")+"\n\n¿Cómo son tus cejas?","bot");
-        setChips(BROWS);
-      };
-      img.src=dataUrl;
+      quiz.active=true;quiz.step=1;quiz.face="";quiz.skin="";quiz.brow="";quiz.style="";
+      addMsg("📷 Foto cargada. Se queda solo en tu celular y no se envía a ningún sitio. Para la asesoría dime tú qué forma tiene tu rostro:","bot");
+      setChips(FACES);
     };
     reader.readAsDataURL(file);
   }
