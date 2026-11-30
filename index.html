@@ -478,7 +478,6 @@ body[data-conjunto] .btn.o{color:var(--tx)!important}
 @media(max-width:560px){.dashboard-room{padding:18px 15px}.dashboard-action{min-height:58px;font-size:16px}}
 
 
-/* Inicio: textos + Sala privada + aviso WhatsApp separado + sin parpadeo */
 .sobre-link{display:block;text-align:center;margin:16px 0 2px;color:var(--mut);font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .sobre-link:hover{color:var(--tx)}
 .sobre-row{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin:16px 0 2px}
@@ -493,12 +492,13 @@ body[data-conjunto] .btn.o{color:var(--tx)!important}
 .sala-privada-card .mut{color:var(--mut)}
 .sala-refran{margin:22px 0 0;padding:18px;border-radius:16px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.35);text-align:center;font-size:18px;font-weight:700;font-style:italic}
 .sala-close{float:right;background:transparent;border:1px solid var(--line);color:var(--tx);border-radius:99px;padding:8px 14px;cursor:pointer}
-/* Cuadro aviso WhatsApp en Mis citas: botones bien separados */
 .aviso-wa{display:flex;flex-wrap:wrap;gap:18px;margin-top:16px;align-items:center}
 .aviso-wa .btn{margin:0}
-/* Sin parpadeo: al cambiar de pestaña los cuadros aparecen directo, sin animación ni brillo */
 #app, #app *{animation:none!important;transition:none!important}
 #app .btn::after{display:none!important}
+.preg-box{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#0b0f11}
+.preg-box h3{margin:0 0 4px;font-size:16px}
+.preg-title{margin:0 0 12px}
 </style>
 </head>
 <body>
@@ -527,7 +527,6 @@ body[data-conjunto] .btn.o{color:var(--tx)!important}
     </div>
   </section>
 
-  <!-- Sala privada · Sobre nosotros -->
   <section class="sala-privada" id="salaPrivada" aria-hidden="true">
     <div class="sala-privada-card">
       <button class="sala-close" id="closeSalaPrivada" type="button">✕ Cerrar</button>
@@ -601,7 +600,7 @@ body[data-conjunto] .btn.o{color:var(--tx)!important}
   </div>
 </section>
 
-<!-- Botón flotante de WhatsApp eliminado: ahora es texto "Comunícate con nosotros" junto a Sobre nosotros -->
+<!-- Botón flotante de WhatsApp eliminado -->
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -629,6 +628,7 @@ const SV=[
 const H0=6,H1=22;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function normResp(v){return String(v||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ");}
 const pad=n=>String(n).padStart(2,"0");
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const hlabel=h=>{const x=h%12||12;return x+":00 "+(h<12?"a. m.":"p. m.")};
@@ -663,6 +663,7 @@ async function notify(title,msg){
   }
 }
 
+let recEmail="",recUid="",recStep=1,recDoc=null;
 let user=null,isAdmin=false,tab="res",mode="login";
 const S={svc:0,date:today(),hour:null,taken:{},mine:[],adm:[],sales:[],adate:today(),msg:"",err:false,wal:""};
 
@@ -709,15 +710,24 @@ function render(){
   document.body.classList.toggle("signed-in",!!user);
   $("navr").innerHTML=user?`<span class="mut">${esc(user.displayName||user.email)}</span> <button class="btn o s" data-a="out">Salir</button>`:"";
   const a=$("app");
+  if(!user&&mode==="preg"){
+    a.innerHTML=`<div class="card"><h2>Recuperar contraseña · Barbería Sensi King</h2>
+    ${recStep===1?`<p class="mut">Escribe tu correo para buscar tus preguntas de seguridad.</p><div class="grid"><div><label>Correo</label><input id="pe" type="email" autocomplete="email"></div></div><p><button class="btn" data-a="pregBuscar">Buscar mis preguntas</button></p>`
+    :`<p class="mut">Responde igual que cuando te registraste, con el correo <b>${esc(recEmail)}</b>. Si las 4 respuestas son correctas, te enviamos un correo para poner tu contraseña nueva.</p><div class="grid"><div><label>¿Cómo se llama tu mascota?</label><input id="aq1" autocomplete="off"></div><div><label>¿Qué plato de comida te gusta?</label><input id="aq2" autocomplete="off"></div><div><label>¿Quién es tu cantante favorito?</label><input id="aq3" autocomplete="off"></div><div><label>¿Cuál es tu deporte favorito?</label><input id="aq4" autocomplete="off"></div><div><label>Contraseña nueva</label><input id="npw" type="password" autocomplete="new-password"></div><div><label>Repite la contraseña nueva</label><input id="cpw" type="password" autocomplete="new-password"></div></div><p><button class="btn" data-a="pregCambiar">Verificar y cambiar contraseña</button></p>`}
+    <div class="msg ${S.err?"e":""}">${esc(S.msg)}</div>
+    <p class="mut"><a class="l" data-a="pregBack">← Volver a iniciar sesión</a></p></div>`;
+    return;
+  }
   if(!user){
     a.innerHTML=`<div class="card"><h2>${mode==="login"?"Inicia sesión para reservar en Barbería Sensi King":"Crea tu cuenta en Barbería Sensi King"}</h2>
     <div class="grid">
     ${mode==="reg"?`<div><label>Nombre</label><input id="rn" autocomplete="name"></div><div><label>Celular</label><input id="rp" type="tel" autocomplete="tel"></div>`:""}
     <div><label>Correo</label><input id="re" type="email" autocomplete="email"></div>
     <div><label>Contraseña</label><input id="rw" type="password" autocomplete="${mode==="login"?"current-password":"new-password"}"></div></div>
+    ${mode==="reg"?`<div class="preg-box"><h3>🔒 Preguntas de seguridad</h3><p class="mut preg-title">Responde estas 4 preguntas. Si olvidas tu contraseña, te las pediremos para recuperarla. Escríbelas tal como las recuerdes.</p><div class="grid"><div><label>¿Cómo se llama tu mascota?</label><input id="rq1" autocomplete="off"></div><div><label>¿Qué plato de comida te gusta?</label><input id="rq2" autocomplete="off"></div><div><label>¿Quién es tu cantante favorito?</label><input id="rq3" autocomplete="off"></div><div><label>¿Cuál es tu deporte favorito?</label><input id="rq4" autocomplete="off"></div></div></div>`: ""}
     <p><button class="btn" data-a="${mode==="login"?"login":"reg"}">${mode==="login"?"Entrar":"Registrarme"}</button></p>
     <div class="msg ${S.err?"e":""}">${esc(S.msg)}</div>
-    <p class="mut">${mode==="login"?`¿No tienes cuenta? <a class="l" data-a="tog">Regístrate</a> · <a class="l" data-a="reset">Olvidé mi contraseña</a>`:`¿Ya tienes cuenta? <a class="l" data-a="tog">Inicia sesión</a>`}</p></div>`;
+    <p class="mut">${mode==="login"?`¿No tienes cuenta? <a class="l" data-a="tog">Regístrate</a> · <a class="l" data-a="reset">Olvidé mi contraseña</a> · <a class="l" data-a="preg">Responder preguntas</a>`:`¿Ya tienes cuenta? <a class="l" data-a="tog">Inicia sesión</a>`}</p></div>`;
     return;
   }
   let h=`<section class="dashboard-room" aria-label="Sala principal de Barbería Sensi King">
@@ -818,10 +828,16 @@ document.addEventListener("click",async e=>{
     if(n.length<2||p.replace(/\D/g,"").length<7){say("Escribe tu nombre y un celular válido.",1);render();return}
     const c=await auth.createUserWithEmailAndPassword(em,w);
     await c.user.updateProfile({displayName:n});
-    await db.doc("users/"+c.user.uid).set({name:n,phone:p,email:em});
+    const rq1=$("rq1")?$("rq1").value:"",rq2=$("rq2")?$("rq2").value:"",rq3=$("rq3")?$("rq3").value:"",rq4=$("rq4")?$("rq4").value:"";
+    if(!rq1.trim()||!rq2.trim()||!rq3.trim()||!rq4.trim()){say("Responde las 4 preguntas de seguridad para crear tu cuenta.",1);render();return}
+    await db.doc("users/"+c.user.uid).set({name:n,phone:p,email:em,security:{pet:normResp(rq1),food:normResp(rq2),singer:normResp(rq3),sport:normResp(rq4)}});
     c.user.sendEmailVerification().catch(()=>{});
     say("¡Cuenta creada en Barbería Sensi King!");user=auth.currentUser;render();
   }
+  else if(a==="preg"){mode="preg";recStep=1;recEmail="";recUid="";recDoc=null;say("");render()}
+  else if(a==="pregBack"){mode="login";say("");render()}
+  else if(a==="pregBuscar"){const em=$("pe")?$("pe").value.trim():"";if(!em){say("Escribe tu correo.",1);render();return}const q=await db.collection("users").where("email","==",em).get();if(q.empty){say("No encontramos una cuenta con ese correo. Regístrate primero.",1);render();return}const d=q.docs[0];recDoc=d.data();if(!recDoc.security){say("Esta cuenta se creó sin preguntas de seguridad. Usa 'Olvidé mi contraseña'.",1);render();return}recEmail=em;recUid=d.id;recStep=2;say("Ahora responde tus 4 preguntas.");render()}
+  else if(a==="pregCambiar"){const npw=$("npw")?$("npw").value:"",cpw=$("cpw")?$("cpw").value:"";if(!recDoc||!recDoc.security){say("Primero busca tu correo.",1);render();return}const ok=normResp($("aq1")?$("aq1").value:"")===recDoc.security.pet&&normResp($("aq2")?$("aq2").value:"")===recDoc.security.food&&normResp($("aq3")?$("aq3").value:"")===recDoc.security.singer&&normResp($("aq4")?$("aq4").value:"")===recDoc.security.sport;if(!ok){say("Alguna respuesta no coincide con la que pusiste al registrarte. Inténtalo de nuevo.",1);render();return}if(npw.length<6){say("La contraseña nueva debe tener al menos 6 caracteres.",1);render();return}if(npw!==cpw){say("Las contraseñas nuevas no coinciden.",1);render();return}await auth.sendPasswordResetEmail(recEmail);mode="login";recStep=1;say("¡Respuestas correctas! Te enviamos un correo a "+recEmail+" para poner tu contraseña nueva. Ábrelo y luego inicia sesión.");render()}
   else if(a==="reset"){const em=$("re").value.trim();if(!em){say("Escribe tu correo arriba.",1);render();return}await auth.sendPasswordResetEmail(em);say("Te enviamos un correo para restablecer tu contraseña en Barbería Sensi King.");render()}
   else if(a==="out"){await auth.signOut();tab="res"}
   else if(a==="ver"){await user.reload();await user.getIdToken(true);user=auth.currentUser;isAdmin=!!user&&user.email===ADMIN&&user.emailVerified;say(isAdmin?"Administrador de Barbería Sensi King activado.":"Tu correo aún no está verificado.",!isAdmin);render()}
@@ -872,11 +888,7 @@ document.addEventListener("change",e=>{
 });
 
 const regBtn=$("registerFromEntry");
-if(regBtn) regBtn.addEventListener("click",()=>{
-  document.body.classList.add("login-open");
-  mode="reg";say("");render();
-  setTimeout(()=>$("app").scrollIntoView({behavior:"smooth",block:"start"}),60);
-});
+if(regBtn) regBtn.addEventListener("click",()=>{document.body.classList.add("login-open");mode="reg";say("");render();setTimeout(()=>$("app").scrollIntoView({behavior:"smooth",block:"start"}),60);});
 const sobreLink=$("openSalaPrivada"), sala=$("salaPrivada"), closeSala=$("closeSalaPrivada");
 if(sobreLink&&sala){ sobreLink.addEventListener("click",()=>{ sala.classList.add("open"); sala.setAttribute("aria-hidden","false"); document.body.style.overflow="hidden"; }); }
 if(closeSala&&sala){ closeSala.addEventListener("click",()=>{ sala.classList.remove("open"); sala.setAttribute("aria-hidden","true"); document.body.style.overflow=""; }); sala.addEventListener("click",(e)=>{ if(e.target===sala){ sala.classList.remove("open"); sala.setAttribute("aria-hidden","true"); document.body.style.overflow=""; } }); }
