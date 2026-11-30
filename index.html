@@ -477,6 +477,20 @@ body[data-conjunto] .btn.o{color:var(--tx)!important}
 .entry-main-btn{min-width:0;white-space:normal}
 @media(max-width:560px){.dashboard-room{padding:18px 15px}.dashboard-action{min-height:58px;font-size:16px}}
 
+
+/* Texto Sobre nosotros + Sala privada */
+.sobre-link{display:block;text-align:center;margin:16px 0 2px;color:var(--mut);font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.sobre-link:hover{color:var(--tx)}
+.sala-privada{position:fixed;inset:0;z-index:50;background:rgba(3,5,6,.88);backdrop-filter:blur(6px);overflow-y:auto;padding:20px 16px;display:none}
+.sala-privada.open{display:block}
+.sala-privada-card{max-width:720px;margin:30px auto;background:linear-gradient(160deg,#12171a,#0b0f11);border:1px solid rgba(56,189,248,.45);border-radius:24px;padding:26px 22px;box-shadow:0 20px 50px #000a}
+.sala-privada-card h2{font-size:28px;margin:0 0 6px}
+.sala-privada-card h2 span{color:var(--g)}
+.sala-privada-card h3{margin:22px 0 8px;font-size:18px;color:var(--g)}
+.sala-privada-card p{color:var(--tx);margin:0 0 12px}
+.sala-privada-card .mut{color:var(--mut)}
+.sala-refran{margin:22px 0 0;padding:18px;border-radius:16px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.35);text-align:center;font-size:18px;font-weight:700;font-style:italic}
+.sala-close{float:right;background:transparent;border:1px solid var(--line);color:var(--tx);border-radius:99px;padding:8px 14px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -497,7 +511,27 @@ body[data-conjunto] .btn.o{color:var(--tx)!important}
     <p class="about-sub">Atención personalizada, degradados limpios, perfilado de barba y cejas, asesoría de estilo de XECO IA y citas de 1 hora todos los días de 6:00 a. m. a 11:00 p. m.</p>
     <div class="entry-actions">
       <button class="btn entry-main-btn" id="loginFromEntry" type="button">Iniciar sesión</button>
-      <button class="btn-ai-entry entry-main-btn" id="openAiFromEntry" type="button">Entrar a XECO IA</button>
+      <button class="btn o entry-main-btn" id="registerFromEntry" type="button">Registrarte</button>
+    </div>
+    <p class="sobre-link" id="openSalaPrivada">Sobre nosotros</p>
+  </section>
+
+  <!-- Sala privada · Sobre nosotros -->
+  <section class="sala-privada" id="salaPrivada" aria-hidden="true">
+    <div class="sala-privada-card">
+      <button class="sala-close" id="closeSalaPrivada" type="button">✕ Cerrar</button>
+      <span class="about-badge">Barbería Sensi King</span>
+      <h2>Sobre <span>nosotros</span></h2>
+      <p class="mut">Bienvenido a nuestra sala privada. Aquí no solo cortamos cabello, creamos estilo.</p>
+      <h3>Nuestra descripción</h3>
+      <p>Somos Barbería Sensi King, una barbería dedicada al 100 % al arte del corte. Trabajamos a gusto del cliente: escuchamos lo que quieres, te asesoramos y lo dejamos exacto.</p>
+      <p>Atención personalizada, citas de 1 hora, todos los días de 6:00 a. m. a 11:00 p. m. Aquí cada cliente sale con su mejor versión.</p>
+      <h3>El arte de la barbería</h3>
+      <p>Para nosotros, la barbería no es solo cortar: es precisión, paciencia y detalle. Un degradado limpio, una línea bien marcada, una barba perfilada y unas cejas definidas cambian por completo tu presencia.</p>
+      <p>Cada corte es una obra: la máquina, la tijera y la navaja son nuestras herramientas, y tu cabeza es nuestro lienzo. Limpieza, estilo propio y acabado pro en cada servicio.</p>
+      <p>Servicios: cortes a tu gusto, degradados, perfilado de barba y cejas, y asesoría de estilo con XECO IA.</p>
+      <div class="sala-refran">“Un buen corte no cambia quién eres, revela quién siempre fuiste.”</div>
+      <p style="text-align:center" class="mut">— Barbería Sensi King 👑✂️</p>
     </div>
   </section>
 
@@ -613,7 +647,7 @@ async function notify(title,msg){
     });
     return response.ok;
   }catch(e){
-    console.error("No se pudo enviar la notificación ntfy:",e);
+    console.error("No se pudo enviar la notificación:",e);
     return false;
   }
 }
@@ -754,7 +788,7 @@ async function cancelB(id){
     "Servicio: "+(bk.service||"No especificado")+"\n"+
     "Cita que se canceló: "+fechaLima(bk.date||id.split("_")[0])+" · "+hlabel(Number.isFinite(+bk.hour)?+bk.hour:+id.split("_")[1])+"\n"+
     "Cancelación registrada: "+cancelAt+" (hora de Perú)");
-  say(sent?"Cita cancelada en Barbería Sensi King.":"Cita cancelada. No se pudo enviar el aviso ntfy; revisa tu conexión.",!sent);
+  say(sent?"Cita cancelada en Barbería Sensi King.":"Cita cancelada.",!sent);
   await loadSlots();if(tab==="adm")await loadAdm();else await loadMine()}catch(e){say(errTxt(e),1);render()}
 }
 
@@ -802,8 +836,8 @@ document.addEventListener("click",async e=>{
       reservaRegistradaEn+" (hora de Perú)\n\n"+
       "La reserva se guardó correctamente en Firebase.");
     say(avisoEnviado?
-      "¡Cita confirmada en Barbería Sensi King! "+fechaLima(S.date)+" a las "+hlabel(h)+". Notificación ntfy enviada.":
-      "¡Cita confirmada en Barbería Sensi King! "+fechaLima(S.date)+" a las "+hlabel(h)+". No se pudo enviar el aviso ntfy; revisa tu conexión.",!avisoEnviado);
+      "¡Cita confirmada en Barbería Sensi King! "+fechaLima(S.date)+" a las "+hlabel(h)+".":
+      "¡Cita confirmada en Barbería Sensi King! "+fechaLima(S.date)+" a las "+hlabel(h)+".",!avisoEnviado);
     await loadSlots();await loadMine();tab="mis";render();
   }
   else if(a==="xwa"){S.wal="";render()}
@@ -826,6 +860,15 @@ document.addEventListener("change",e=>{
   if(e.target.id==="ad"){S.adate=e.target.value||today();loadAdm()}
 });
 
+const regBtn=$("registerFromEntry");
+if(regBtn) regBtn.addEventListener("click",()=>{
+  document.body.classList.add("login-open");
+  mode="reg";say("");render();
+  setTimeout(()=>$("app").scrollIntoView({behavior:"smooth",block:"start"}),60);
+});
+const sobreLink=$("openSalaPrivada"), sala=$("salaPrivada"), closeSala=$("closeSalaPrivada");
+if(sobreLink&&sala){ sobreLink.addEventListener("click",()=>{ sala.classList.add("open"); sala.setAttribute("aria-hidden","false"); document.body.style.overflow="hidden"; }); }
+if(closeSala&&sala){ closeSala.addEventListener("click",()=>{ sala.classList.remove("open"); sala.setAttribute("aria-hidden","true"); document.body.style.overflow=""; }); sala.addEventListener("click",(e)=>{ if(e.target===sala){ sala.classList.remove("open"); sala.setAttribute("aria-hidden","true"); document.body.style.overflow=""; } }); }
 $("loginFromEntry").addEventListener("click",()=>{
   document.body.classList.add("login-open");
   mode="login";say("");render();
@@ -1309,7 +1352,7 @@ render();
   form.addEventListener("submit",e=>{e.preventDefault();const v=inp.value;inp.value="";handleInput(v)});
   window.openXecoRoom=openRoom;
   btn.addEventListener("click",openRoom);
-  entryAiBtn.addEventListener("click",openRoom);
+  if(entryAiBtn) entryAiBtn.addEventListener("click",openRoom);
   closeBtn.addEventListener("click",closeRoom);
   $("aiMute").addEventListener("click",()=>{
     musicaSilenciada=!musicaSilenciada;
