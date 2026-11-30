@@ -694,8 +694,13 @@ render();
   let xW=0,xH=0,xParticles=[],xRaf=0;
   const CONJUNTO_AUDIOS = {
     urbano: new Audio("conjunto-astetik-desde-4s.mp3"),
-    deportivo: new Audio("conjunto-desde-4m40s.mp3"),
+    deportivo: new Audio("47 remix.mp3"),
     elegante: new Audio("UB40 - Red Red Wine (Official Video HD Remastered).mp3")
+  };
+  const CONJUNTO_START_SECONDS = {
+    urbano: 4,
+    deportivo: 280,
+    elegante: 0
   };
 
   Object.values(CONJUNTO_AUDIOS).forEach(aud => {
@@ -717,10 +722,27 @@ render();
     stopConjuntoAudio();
     const target = CONJUNTO_AUDIOS[key];
     if(!target) return;
-    target.currentTime = 0;
-    const pr = target.play();
-    if(pr && typeof pr.catch === "function"){
-      pr.catch(() => {});
+    const startAt = CONJUNTO_START_SECONDS[key] || 0;
+    const seekAndPlay = () => {
+      try {
+        if (typeof target.fastSeek === "function") {
+          target.fastSeek(startAt);
+        } else {
+          target.currentTime = startAt;
+        }
+      } catch(e) {
+        try { target.currentTime = startAt; } catch(_){}
+      }
+      const pr = target.play();
+      if(pr && typeof pr.catch === "function"){
+        pr.catch(() => {});
+      }
+    };
+    if (target.readyState >= 1) {
+      seekAndPlay();
+    } else {
+      target.addEventListener("loadedmetadata", seekAndPlay, { once: true });
+      target.load();
     }
   }
 
