@@ -264,6 +264,20 @@ body.ai-active .glow{display:none!important}
 .ai-hero-txt h2{margin:0 0 4px;font-size:18px;color:var(--xeco-tx,#fff)}
 .ai-hero-txt h2 span{color:var(--xeco-accent,#facc15)}
 .ai-hero-txt p{margin:0 0 10px;font-size:13px;color:var(--xeco-mut,#cbd5e1)}
+.mini-player{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:9px 12px;border-radius:16px;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px)}
+.mini-play{flex:0 0 auto;width:38px;height:38px;border:0;border-radius:50%;background:var(--xeco-accent,#facc15);color:#111;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 0 16px color-mix(in srgb,var(--xeco-accent,#facc15) 55%,transparent);transition:transform .15s ease}
+.mini-play:active{transform:scale(.92)}
+.mini-meta{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.mini-meta b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-meta span{font-size:11px;color:var(--xeco-mut,#cbd5e1)}
+.mini-waves{flex:1;display:flex;align-items:center;gap:3px;height:28px;min-width:70px}
+.mini-waves i{display:block;flex:1;border-radius:99px;background:var(--xeco-accent,#facc15);height:22%;opacity:.85;transform-origin:center;transition:height .2s ease}
+.mini-waves.playing i{animation:miniWave 1s ease-in-out infinite alternate}
+.mini-waves.playing i:nth-child(3n){animation-delay:.15s}.mini-waves.playing i:nth-child(3n+1){animation-delay:.3s}.mini-waves.playing i:nth-child(4n){animation-delay:.45s}.mini-waves.playing i:nth-child(5n){animation-delay:.6s}
+@keyframes miniWave{from{height:18%}to{height:100%}}
+.mini-progress{flex:0 0 52px;height:4px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.mini-progress i{display:block;height:100%;width:0%;background:var(--xeco-accent,#facc15);border-radius:99px;transition:width .3s linear}
+@media(max-width:520px){.mini-waves{min-width:52px}.mini-progress{display:none}}
 .ai-photo-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .ai-photo-btn{
   background:rgba(255,255,255,.12);color:var(--xeco-tx,#fff);
@@ -584,7 +598,12 @@ body[data-conjunto] .btn.o{color:var(--tx)!important}
 
         <div class="ai-hero-txt">
           <h2><span>XECO IA</span> · Barbería Sensi King</h2>
-          <p id="conjuntoDesc">Conjunto número 3 · Deportivo: estilo activo, degradado limpio y acabado pro en Barbería Sensi King.</p>
+          <div class="mini-player" id="miniPlayer" aria-label="Mini reproductor de música">
+            <button class="mini-play" id="miniPlay" type="button" aria-label="Pausar música">⏸</button>
+            <div class="mini-meta"><b id="miniTrack">Conjunto 3 · Deportivo</b><span id="miniState">Sonando…</span></div>
+            <div class="mini-waves" id="miniWaves" aria-hidden="true"></div>
+            <div class="mini-progress"><i id="miniProgressFill"></i></div>
+          </div>
           <div class="ai-photo-bar">
             <input type="file" id="facePhotoInput" accept="image/*" style="display:none">
             <button type="button" class="ai-photo-btn" id="facePhotoBtn">📷 Subir foto de rostro</button>
@@ -618,29 +637,15 @@ body[data-conjunto] .btn.o{color:var(--tx)!important}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-let auth=null,db=null,firebaseListo=false,firebaseCargando=null;
-const FIREBASE_CFG={apiKey:"AIzaSyAlU6hNaT0OlFd1IlG3EVV9pN6qIQ0VyMk",authDomain:"sensiking-a10d2.firebaseapp.com",projectId:"sensiking-a10d2",storageBucket:"sensiking-a10d2.firebasestorage.app",messagingSenderId:"74095987518",appId:"1:74095987518:web:d3360e3f58e2b0b5cefa6f"};
-function cargarScript(url){return new Promise((res,rej)=>{const t=document.createElement("script");t.src=url;t.onload=res;t.onerror=()=>rej(new Error("No cargó "+url));document.head.appendChild(t)})}
-async function ensureFirebase(){
-  if(firebaseListo&&auth)return true;
-  if(firebaseCargando)return firebaseCargando;
-  firebaseCargando=(async()=>{
-    try{
-      if(typeof firebase==="undefined"){
-        await cargarScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js");
-        await cargarScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js");
-        await cargarScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js");
-      }
-      if(!firebase.apps||!firebase.apps.length)firebase.initializeApp(FIREBASE_CFG);
-      auth=firebase.auth();db=firebase.firestore();firebaseListo=true;
-      await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
-      startAuthStateListener();
-      return true;
-    }catch(e){console.warn("Firebase aún no disponible:",e);firebaseListo=false;return false}
-    finally{firebaseCargando=null}
-  })();
-  return firebaseCargando;
-}
+firebase.initializeApp({
+  apiKey:"AIzaSyAlU6hNaT0OlFd1IlG3EVV9pN6qIQ0VyMk",
+  authDomain:"sensiking-a10d2.firebaseapp.com",
+  projectId:"sensiking-a10d2",
+  storageBucket:"sensiking-a10d2.firebasestorage.app",
+  messagingSenderId:"74095987518",
+  appId:"1:74095987518:web:d3360e3f58e2b0b5cefa6f"
+});
+const auth=firebase.auth(),db=firebase.firestore();
 const ADMIN="msipatax@gmail.com",WA="51992864467";
 const SV=[
   ["Corte clásico",15],
@@ -707,7 +712,6 @@ function errTxt(e){
 }
 
 function startAuthStateListener(){
-  if(!auth)return;
   auth.onAuthStateChanged(async u=>{
     user=u;
     document.body.classList.toggle("signed-in",!!u);
@@ -726,16 +730,21 @@ function startAuthStateListener(){
 
 /* Mantener la sesión en este navegador incluso al cerrar Chrome o recargar.
    Solo auth.signOut() (botón Salir) debe cerrar la sesión. */
-ensureFirebase();
+auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
+  .then(startAuthStateListener)
+  .catch(error=>{
+    console.warn("No se pudo fijar persistencia LOCAL; se mantiene el inicio de sesión predeterminado de Firebase.",error);
+    startAuthStateListener();
+  });
 
 function render(){
   document.body.classList.toggle("signed-in",!!user);
-  $("navr").innerHTML=user?`<span class="mut">${esc(user.displayName||user.email)}</span> <button class="btn o s" type="button" data-a="out">Salir</button>`:"";
+  $("navr").innerHTML=user?`<span class="mut">${esc(user.displayName||user.email)}</span> <button class="btn o s" data-a="out">Salir</button>`:"";
   const a=$("app");
   if(!user&&mode==="preg"){
     a.innerHTML=`<div class="card"><h2>Recuperar contraseña · Barbería Sensi King</h2>
-    ${recStep===1?`<p class="mut">Escribe tu correo para buscar tus preguntas de seguridad.</p><div class="grid"><div><label>Correo</label><input id="pe" type="email" autocomplete="email"></div></div><p><button class="btn" type="button" data-a="pregBuscar">Buscar mis preguntas</button></p>`
-    :`<p class="mut">Responde igual que cuando te registraste, con el correo <b>${esc(recEmail)}</b>. Si las 4 respuestas son correctas, te enviamos un correo para poner tu contraseña nueva.</p><div class="grid"><div><label>¿Cómo se llama tu mascota?</label><input id="aq1" autocomplete="off"></div><div><label>¿Qué plato de comida te gusta?</label><input id="aq2" autocomplete="off"></div><div><label>¿Quién es tu cantante favorito?</label><input id="aq3" autocomplete="off"></div><div><label>¿Cuál es tu deporte favorito?</label><input id="aq4" autocomplete="off"></div><div><label>Contraseña nueva</label><input id="npw" type="password" autocomplete="new-password"></div><div><label>Repite la contraseña nueva</label><input id="cpw" type="password" autocomplete="new-password"></div></div><p><button class="btn" type="button" data-a="pregCambiar">Verificar y cambiar contraseña</button></p>`}
+    ${recStep===1?`<p class="mut">Escribe tu correo para buscar tus preguntas de seguridad.</p><div class="grid"><div><label>Correo</label><input id="pe" type="email" autocomplete="email"></div></div><p><button class="btn" data-a="pregBuscar">Buscar mis preguntas</button></p>`
+    :`<p class="mut">Responde igual que cuando te registraste, con el correo <b>${esc(recEmail)}</b>. Si las 4 respuestas son correctas, te enviamos un correo para poner tu contraseña nueva.</p><div class="grid"><div><label>¿Cómo se llama tu mascota?</label><input id="aq1" autocomplete="off"></div><div><label>¿Qué plato de comida te gusta?</label><input id="aq2" autocomplete="off"></div><div><label>¿Quién es tu cantante favorito?</label><input id="aq3" autocomplete="off"></div><div><label>¿Cuál es tu deporte favorito?</label><input id="aq4" autocomplete="off"></div><div><label>Contraseña nueva</label><input id="npw" type="password" autocomplete="new-password"></div><div><label>Repite la contraseña nueva</label><input id="cpw" type="password" autocomplete="new-password"></div></div><p><button class="btn" data-a="pregCambiar">Verificar y cambiar contraseña</button></p>`}
     <div class="msg ${S.err?"e":""}">${esc(S.msg)}</div>
     <p class="mut"><a class="l" data-a="pregBack">← Volver a iniciar sesión</a></p></div>`;
     return;
@@ -747,8 +756,7 @@ function render(){
     <div><label>Correo</label><input id="re" type="email" autocomplete="email"></div>
     <div><label>Contraseña</label><input id="rw" type="password" autocomplete="${mode==="login"?"current-password":"new-password"}"></div></div>
     ${mode==="reg"?`<div class="preg-box"><h3>🔒 Preguntas de seguridad</h3><p class="mut preg-title">Responde estas 4 preguntas. Si olvidas tu contraseña, te las pediremos para recuperarla. Escríbelas tal como las recuerdes.</p><div class="grid"><div><label>¿Cómo se llama tu mascota?</label><input id="rq1" autocomplete="off"></div><div><label>¿Qué plato de comida te gusta?</label><input id="rq2" autocomplete="off"></div><div><label>¿Quién es tu cantante favorito?</label><input id="rq3" autocomplete="off"></div><div><label>¿Cuál es tu deporte favorito?</label><input id="rq4" autocomplete="off"></div></div></div>`: ""}
-    <p><button class="btn" type="button" data-a="${mode==="login"?"login":"reg"}">${mode==="login"?"Entrar":"Registrarme"}</button></p>
-    ${!auth?`<p><button class="btn o s" type="button" data-a="retryFirebase">↻ Reintentar conexión</button> <small class="mut">Si esto no conecta, ábrelo en Chrome, no dentro del chat.</small></p>`:""}
+    <p><button class="btn" data-a="${mode==="login"?"login":"reg"}">${mode==="login"?"Entrar":"Registrarme"}</button></p>
     <div class="msg ${S.err?"e":""}">${esc(S.msg)}</div>
     <p class="mut">${mode==="login"?`¿No tienes cuenta? <a class="l" data-a="tog">Regístrate</a> · <a class="l" data-a="reset">Olvidé mi contraseña</a> · <a class="l" data-a="preg">Responder preguntas</a>`:`¿Ya tienes cuenta? <a class="l" data-a="tog">Inicia sesión</a>`}</p></div>`;
     return;
@@ -762,8 +770,8 @@ function render(){
     </div>
   </section>
   <div class="tabs"><button class="tab ${tab==="res"?"on":""}" data-t="res">Reservar</button><button class="tab ${tab==="mis"?"on":""}" data-t="mis">Mis citas</button>${isAdmin?`<button class="tab ${tab==="adm"?"on":""}" data-t="adm">Agenda</button><button class="tab ${tab==="ven"?"on":""}" data-t="ven">Ventas</button>`:""}</div>`;
-  if(user.email===ADMIN&&!user.emailVerified)h+=`<div class="card"><b>Verifica tu correo de administrador · Barbería Sensi King</b><p class="mut">Te enviamos un mensaje a ${esc(user.email)}. Ábrelo, toca el enlace y luego pulsa el botón.</p><button class="btn s" type="button" data-a="ver">Ya verifiqué</button> <button class="btn o s" type="button" data-a="resend">Reenviar correo</button></div>`;
-  if(S.wal&&tab==="mis")h+=`<div class="card"><b>Último paso: avisa a Barbería Sensi King</b><p class="mut">Toca el botón y luego <b>Enviar</b> en WhatsApp para que el barbero reciba tu cita al instante.</p><div class="aviso-wa"><a class="btn" href="${esc(S.wal)}" target="_blank" rel="noopener">Enviar aviso por WhatsApp</a><button class="btn o s" type="button" data-a="xwa">Cerrar</button></div></div>`;
+  if(user.email===ADMIN&&!user.emailVerified)h+=`<div class="card"><b>Verifica tu correo de administrador · Barbería Sensi King</b><p class="mut">Te enviamos un mensaje a ${esc(user.email)}. Ábrelo, toca el enlace y luego pulsa el botón.</p><button class="btn s" data-a="ver">Ya verifiqué</button> <button class="btn o s" data-a="resend">Reenviar correo</button></div>`;
+  if(S.wal&&tab==="mis")h+=`<div class="card"><b>Último paso: avisa a Barbería Sensi King</b><p class="mut">Toca el botón y luego <b>Enviar</b> en WhatsApp para que el barbero reciba tu cita al instante.</p><div class="aviso-wa"><a class="btn" href="${esc(S.wal)}" target="_blank" rel="noopener">Enviar aviso por WhatsApp</a><button class="btn o s" data-a="xwa">Cerrar</button></div></div>`;
   h+=`<div class="msg ${S.err?"e":""}">${esc(S.msg)}</div>`;
   if(tab==="res")h+=viewRes();else if(tab==="mis")h+=viewMis();else if(tab==="adm"&&isAdmin)h+=viewAdm();else if(tab==="ven"&&isAdmin)h+=viewVen();
   a.innerHTML=h;
@@ -777,27 +785,27 @@ function viewRes(){
   <div><label>Servicio</label><select id="sv">${SV.map((s,i)=>`<option value="${i}" ${S.svc==i?"selected":""}>${esc(s[0])} · S/ ${s[1]}</option>`).join("")}</select></div>
   <div><label>Fecha</label><input id="dt" type="date" value="${S.date}" min="${today()}" max="${ymd(max)}"></div></div>
   <label style="margin-top:12px">Horarios disponibles</label><div class="hrs">${hrs.join("")}</div>
-  <button class="btn" type="button" data-a="book" ${S.hour==null?"disabled":""}>Confirmar cita</button></div>`;
+  <button class="btn" data-a="book" ${S.hour==null?"disabled":""}>Confirmar cita</button></div>`;
 }
 function viewMis(){
-  return `<div class="card"><h2>Mis citas · Barbería Sensi King</h2>${S.mine.length?S.mine.map(b=>`<div class="row"><div>${esc(b.service)} · S/ ${b.price}<small>${esc(b.date)} · ${hlabel(b.hour)}</small></div><button class="btn o s" type="button" data-a="cancel" data-id="${esc(b.id)}">Cancelar</button></div>`).join(""):'<p class="mut">No tienes citas próximas en Barbería Sensi King.</p>'}</div>`;
+  return `<div class="card"><h2>Mis citas · Barbería Sensi King</h2>${S.mine.length?S.mine.map(b=>`<div class="row"><div>${esc(b.service)} · S/ ${b.price}<small>${esc(b.date)} · ${hlabel(b.hour)}</small></div><button class="btn o s" data-a="cancel" data-id="${esc(b.id)}">Cancelar</button></div>`).join(""):'<p class="mut">No tienes citas próximas en Barbería Sensi King.</p>'}</div>`;
 }
 function viewAdm(){
   const t=S.adm.reduce((a,b)=>a+b.price,0);
   return `<div class="card"><h2>Agenda del día · Barbería Sensi King</h2><div class="grid"><div><label>Fecha</label><input id="ad" type="date" value="${S.adate}"></div></div>
   <p class="mut">${S.adm.length} citas · S/ ${t}</p>
-  ${S.adm.length?S.adm.map(b=>`<div class="row"><div><b>${hlabel(b.hour)}</b> · ${esc(b.name)}<small>${esc(b.service)} · S/ ${b.price} · <a class="l" href="https://wa.me/51${esc(String(b.phone).replace(/\D/g,"").replace(/^51/,""))}" target="_blank" rel="noopener">${esc(b.phone)}</a></small></div><button class="btn o s" type="button" data-a="cancel" data-id="${esc(b.id)}">Cancelar</button></div>`).join(""):'<p class="mut">Sin citas este día en Barbería Sensi King.</p>'}
-  <p><button class="btn o s" type="button" data-a="csvb">Exportar agenda (CSV)</button></p></div>`;
+  ${S.adm.length?S.adm.map(b=>`<div class="row"><div><b>${hlabel(b.hour)}</b> · ${esc(b.name)}<small>${esc(b.service)} · S/ ${b.price} · <a class="l" href="https://wa.me/51${esc(String(b.phone).replace(/\D/g,"").replace(/^51/,""))}" target="_blank" rel="noopener">${esc(b.phone)}</a></small></div><button class="btn o s" data-a="cancel" data-id="${esc(b.id)}">Cancelar</button></div>`).join(""):'<p class="mut">Sin citas este día en Barbería Sensi King.</p>'}
+  <p><button class="btn o s" data-a="csvb">Exportar agenda (CSV)</button></p></div>`;
 }
 function viewVen(){
   const t=S.sales.reduce((a,s)=>a+s.qty*s.price,0);
   return `<div class="card"><h2>Registrar venta · Barbería Sensi King</h2><div class="grid">
   <div><label>Producto o servicio</label><input id="vp"></div><div><label>Cantidad</label><input id="vq" type="number" min="1" value="1"></div>
   <div><label>Precio (S/)</label><input id="vr" type="number" min="0" step="0.5"></div><div><label>Cliente</label><input id="vc"></div></div>
-  <p><button class="btn" type="button" data-a="sale">Guardar venta</button></p></div>
+  <p><button class="btn" data-a="sale">Guardar venta</button></p></div>
   <div class="card"><div class="row"><h2 style="margin:0">Últimas ventas · Barbería Sensi King</h2><div class="tot">S/ ${t.toFixed(2)}</div></div>
-  ${S.sales.map(s=>`<div class="row"><div>${esc(s.product)} × ${s.qty}<small>${esc(s.client||"Sin cliente")} · ${esc(s.date)}</small></div><div><b>${(s.qty*s.price).toFixed(2)}</b> <button class="btn o s" type="button" data-a="dsale" data-id="${esc(s.id)}">✕</button></div></div>`).join("")||'<p class="mut">Aún no hay ventas registradas en Barbería Sensi King.</p>'}
-  <p><button class="btn o s" type="button" data-a="csvv">Exportar ventas (CSV)</button></p></div>`;
+  ${S.sales.map(s=>`<div class="row"><div>${esc(s.product)} × ${s.qty}<small>${esc(s.client||"Sin cliente")} · ${esc(s.date)}</small></div><div><b>${(s.qty*s.price).toFixed(2)}</b> <button class="btn o s" data-a="dsale" data-id="${esc(s.id)}">✕</button></div></div>`).join("")||'<p class="mut">Aún no hay ventas registradas en Barbería Sensi King.</p>'}
+  <p><button class="btn o s" data-a="csvv">Exportar ventas (CSV)</button></p></div>`;
 }
 
 async function loadSlots(){
@@ -842,13 +850,11 @@ document.addEventListener("click",async e=>{
   if(t.dataset.h){S.hour=+t.dataset.h;render();return}
   const a=t.dataset.a;
   try{
-  if(a==="retryFirebase"){say("Conectando…");render();if(await ensureFirebase()){say("¡Conectado! Ya puedes iniciar sesión.");}else{say("Sigue sin conectar. Ábrelo en Chrome (no dentro del chat) y revisa tu internet.",1);}render()}
-  else if(a==="tog"){mode=mode==="login"?"reg":"login";say("");render()}
+  if(a==="tog"){mode=mode==="login"?"reg":"login";say("");render()}
   else if(a==="goBook"){tab="res";render();setTimeout(()=>$("bookingPanel")?.scrollIntoView({behavior:"smooth",block:"start"}),80)}
   else if(a==="openXeco"){openXecoRoom()}
-  else if(a==="login"){const em=$("re").value.trim(),pw=$("rw").value;if(!em||!pw){say("Escribe tu correo y tu contraseña.",1);render();return}if(!(await ensureFirebase())){say("Aún no se pudo conectar con el servidor. Toca «Reintentar conexión» o ábrelo en Chrome.",1);render();return}const b=t;b.disabled=true;const txt=b.textContent;b.textContent="Entrando…";try{await auth.signInWithEmailAndPassword(em,pw)}finally{b.disabled=false;b.textContent=txt}}
+  else if(a==="login"){await auth.signInWithEmailAndPassword($("re").value.trim(),$("rw").value)}
   else if(a==="reg"){
-    if(!(await ensureFirebase())){say("Aún no se pudo conectar con el servidor. Toca «Reintentar conexión».",1);render();return}
     const n=$("rn").value.trim(),p=$("rp").value.trim(),em=$("re").value.trim(),w=$("rw").value;
     if(n.length<2||p.replace(/\D/g,"").length<7){say("Escribe tu nombre y un celular válido.",1);render();return}
     const yaExiste=await db.collection("users").where("email","==",em).get();if(!yaExiste.empty){say("Este correo está registrado, usa otro correo.",1);render();return}
@@ -918,7 +924,7 @@ if(regBtn) regBtn.addEventListener("click",()=>{document.body.classList.add("log
 const sobreLink=$("openSalaPrivada"), sala=$("salaPrivada"), closeSala=$("closeSalaPrivada");
 if(sobreLink&&sala){ sobreLink.addEventListener("click",()=>{ sala.classList.add("open"); sala.setAttribute("aria-hidden","false"); document.body.style.overflow="hidden"; }); }
 if(closeSala&&sala){ closeSala.addEventListener("click",()=>{ sala.classList.remove("open"); sala.setAttribute("aria-hidden","true"); document.body.style.overflow=""; }); sala.addEventListener("click",(e)=>{ if(e.target===sala){ sala.classList.remove("open"); sala.setAttribute("aria-hidden","true"); document.body.style.overflow=""; } }); }
-$("loginFromEntry")?.addEventListener("click",()=>{
+$("loginFromEntry").addEventListener("click",()=>{
   document.body.classList.add("login-open");
   mode="login";say("");render();
   setTimeout(()=>$("app").scrollIntoView({behavior:"smooth",block:"start"}),60);
@@ -930,7 +936,30 @@ render();
 (function(){
   const box=$("aiBox"),btn=$("aiToggle"),entryAiBtn=$("openAiFromEntry"),closeBtn=$("aiClose");
   const msgs=$("aiMsgs"),chips=$("aiChips"),form=$("aiForm"),inp=$("aiInput");
-  const conjuntoDesc=$("conjuntoDesc"),conjuntoBadge=$("conjuntoEmojiBadge");
+  const conjuntoBadge=$("conjuntoEmojiBadge");
+  const miniPlay=$("miniPlay"),miniWaves=$("miniWaves"),miniTrack=$("miniTrack"),miniState=$("miniState"),miniFill=$("miniProgressFill");
+  const MINI_NOMBRES={urbano:"Conjunto 1 · Urbano",elegante:"Conjunto 2 · Elegante",deportivo:"Conjunto 3 · Deportivo"};
+  if(miniWaves)miniWaves.innerHTML=Array.from({length:28},()=>"<i></i>").join("");
+  function setMiniUI(estado,sonando){
+    if(miniState)miniState.textContent=estado;
+    if(miniWaves)miniWaves.classList.toggle("playing",!!sonando);
+    if(miniPlay)miniPlay.textContent=sonando?"⏸":"▶";
+    if(miniPlay)miniPlay.setAttribute("aria-label",sonando?"Pausar música":"Reproducir música");
+  }
+  function updateMiniTrack(k){if(miniTrack)miniTrack.textContent=MINI_NOMBRES[k]||MINI_NOMBRES.deportivo}
+  function bindMiniAudio(a){
+    a.addEventListener("play",()=>setMiniUI("Sonando…",true));
+    a.addEventListener("pause",()=>setMiniUI("En pausa",false));
+    a.addEventListener("ended",()=>{setMiniUI("Terminó",false);if(miniFill)miniFill.style.width="0%"});
+    a.addEventListener("error",()=>setMiniUI("Sin música en este conjunto",false));
+    a.addEventListener("timeupdate",()=>{if(miniFill&&a.duration>0)miniFill.style.width=Math.min(100,(a.currentTime/a.duration)*100)+"%"});
+  }
+  function toggleMiniPlay(){
+    if(musicaSilenciada){musicaSilenciada=false;const m=$("aiMute");if(m)m.textContent="🔊 Música";playConjuntoAudio(currentConjunto);return}
+    if(audioActual){if(audioActual.paused){audioActual.play().catch(()=>{})}else{audioActual.pause()}}
+    else playConjuntoAudio(currentConjunto);
+  }
+  miniPlay?.addEventListener("click",toggleMiniPlay);
   const photoInput=$("facePhotoInput"),photoBtn=$("facePhotoBtn"),photoPreview=$("facePhotoPreview");
   const xCanvas=$("xecoCanvas"),xCtx=xCanvas.getContext("2d");
 
@@ -960,17 +989,18 @@ render();
   let audioActual=null,musicaSilenciada=false;
   function stopConjuntoAudio(){
     if(audioActual){try{audioActual.pause();audioActual.currentTime=0}catch(e){}audioActual=null}
+    setMiniUI("Cambiando…",false);if(miniFill)miniFill.style.width="0%";
   }
   function playConjuntoAudio(tipo){
     stopConjuntoAudio();
-    if(musicaSilenciada)return;
+    if(musicaSilenciada){setMiniUI("Silenciada",false);return}
     const m=MUSICA[tipo];if(!m)return;
     const a=new Audio(m.src);
     a.volume=.6;
     a.addEventListener("loadedmetadata",()=>{try{a.currentTime=m.inicio||0}catch(e){}},{once:true});
     a.addEventListener("error",()=>{if(audioActual===a)audioActual=null});
-    audioActual=a;
-    const pr=a.play();if(pr&&typeof pr.catch==="function")pr.catch(()=>{});
+    audioActual=a;bindMiniAudio(a);
+    const pr=a.play();if(pr&&typeof pr.catch==="function")pr.catch(()=>setMiniUI("Toca ▶ para sonar",false));
   }
 
   const PALETTES={
@@ -1069,13 +1099,7 @@ render();
     document.querySelectorAll(".style-opt").forEach(b=>{
       b.classList.toggle("active",b.dataset.conjunto===k);
     });
-    if(k==="urbano"){
-      if(conjuntoDesc)conjuntoDesc.textContent="Conjunto número 1 · Urbano: estilo callejero, actitud y corte al gusto en Barbería Sensi King.";
-    }else if(k==="elegante"){
-      if(conjuntoDesc)conjuntoDesc.textContent="Conjunto número 2 · Elegante: presencia limpia, acabado fino y detalle de Barbería Sensi King.";
-    }else{
-      if(conjuntoDesc)conjuntoDesc.textContent="Conjunto número 3 · Deportivo: estilo activo, degradado limpio y acabado pro en Barbería Sensi King.";
-    }
+    updateMiniTrack(k);
     if(conjuntoBadge){
       conjuntoBadge.innerHTML=avatarSvg(k);
       conjuntoBadge.setAttribute("data-conjunto",k);
@@ -1254,7 +1278,7 @@ render();
     if(quiz.active && quiz.step===2){quiz.skin=s;quiz.step=3;addMsg("Perfecto. ¿Cómo son tus cejas?","bot");setChips(BROWS);return;}
     if(quiz.active && quiz.step===3){quiz.brow=s;quiz.step=4;addMsg("Genial. ¿Prefieres sin tinte, rubio platinado, tinte de color u ondulación?","bot");setChips(STYLES);return;}
     if(quiz.active && quiz.step===4){quiz.style=s;buildFullRecommendation();return;}
-    if(s.includes("foto")){photoInput?.click();return;}
+    if(s.includes("foto")){photoInput.click();return;}
 
     const asksBrow=s.includes("ceja");
     const asksBeard=s.includes("barba");
@@ -1405,22 +1429,22 @@ render();
     btnOpt.addEventListener("click",()=>applyConjunto(btnOpt.dataset.conjunto,true));
   });
 
-  photoBtn?.addEventListener("click",()=>photoInput?.click());
-  photoInput?.addEventListener("change",e=>{
+  photoBtn.addEventListener("click",()=>photoInput.click());
+  photoInput.addEventListener("change",e=>{
     const f=e.target.files&&e.target.files[0];
     if(f)analyzeFacePhoto(f);
     e.target.value="";
   });
-  chips?.addEventListener("click",e=>{const c=e.target.closest(".ai-chip");if(c)handleInput(c.textContent)});
-  form?.addEventListener("submit",e=>{e.preventDefault();const v=inp.value;inp.value="";handleInput(v)});
+  chips.addEventListener("click",e=>{const c=e.target.closest(".ai-chip");if(c)handleInput(c.textContent)});
+  form.addEventListener("submit",e=>{e.preventDefault();const v=inp.value;inp.value="";handleInput(v)});
   window.openXecoRoom=openRoom;
-  btn?.addEventListener("click",openRoom);
+  btn.addEventListener("click",openRoom);
   if(entryAiBtn) entryAiBtn.addEventListener("click",openRoom);
-  closeBtn?.addEventListener("click",closeRoom);
-  $("aiMute")?.addEventListener("click",()=>{
+  closeBtn.addEventListener("click",closeRoom);
+  $("aiMute").addEventListener("click",()=>{
     musicaSilenciada=!musicaSilenciada;
     $("aiMute").textContent=musicaSilenciada?"🔇 Música":"🔊 Música";
-    if(musicaSilenciada){if(audioActual)audioActual.pause()}
+    if(musicaSilenciada){if(audioActual)audioActual.pause();setMiniUI("Silenciada",false)}
     else if(audioActual){audioActual.play().catch(()=>{})}
     else playConjuntoAudio(currentConjunto);
   });
@@ -1479,15 +1503,6 @@ render();
   }
   for(let i=0;i<5;i++)setTimeout(spawn,i*500);
   setInterval(spawn,1500);
-})();
-</script>
-
-<script>
-(function(){
-  var b=document.getElementById("loginFromEntry"),r=document.getElementById("registerFromEntry");
-  function abrir(m){document.body.classList.add("login-open");if(typeof mode!=="undefined")mode=m;if(typeof say==="function")say("");if(typeof render==="function")render();setTimeout(function(){var a=document.getElementById("app");if(a)a.scrollIntoView({behavior:"smooth",block:"start"})},60)}
-  if(b&&!b.dataset.respaldo){b.dataset.respaldo="1";b.addEventListener("click",function(){abrir("login")})}
-  if(r&&!r.dataset.respaldo){r.dataset.respaldo="1";r.addEventListener("click",function(){abrir("reg")})}
 })();
 </script>
 </body>
