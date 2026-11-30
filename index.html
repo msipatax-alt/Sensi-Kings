@@ -155,22 +155,22 @@ body.ai-active .glow{display:none!important}
     linear-gradient(180deg,#0c0716 0%,#140924 55%,#090d1a 100%);
   color:#f7f4ff;
   padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
-  overflow:hidden;
+  overflow-y:auto;
 }
 .ai-stage.open{display:flex}
 
 .ai-top{
   display:flex;justify-content:space-between;align-items:center;gap:10px;
   padding:12px 16px;border-bottom:1px solid rgba(255,121,198,.28);
-  background:rgba(16,8,30,.9);position:relative;z-index:2;
+  background:rgba(16,8,30,.92);position:sticky;top:0;z-index:10;
 }
 .ai-brand{font-weight:800;font-size:16px;letter-spacing:.2px}
 .ai-brand b{color:#ff5cc8;text-shadow:0 0 12px rgba(255,92,200,.75)}
 .ai-brand small{display:block;font-size:11px;font-weight:500;color:#8be9fd}
 
 .ai-back{
-  background:rgba(0,229,255,.18);color:#e6fbff;
-  border:1px solid rgba(0,229,255,.65);border-radius:99px;
+  background:rgba(0,229,255,.2);color:#e6fbff;
+  border:1px solid rgba(0,229,255,.75);border-radius:99px;
   padding:9px 16px;font-weight:700;font-size:13px;cursor:pointer;
   box-shadow:0 0 16px rgba(0,229,255,.25);white-space:nowrap;
   touch-action:manipulation;
@@ -178,15 +178,15 @@ body.ai-active .glow{display:none!important}
 .ai-back:hover,.ai-back:active{background:#00e5ff;color:#05131a}
 
 .ai-wrap{
-  width:min(840px,100%);margin:0 auto;padding:12px 16px;
-  display:flex;flex-direction:column;gap:10px;flex:1;min-height:0;
+  width:min(840px,100%);margin:0 auto;padding:12px 16px 24px;
+  display:flex;flex-direction:column;gap:10px;flex:1;
   position:relative;z-index:1;
 }
 
 .ai-hero-card{
   position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;
   padding:12px 14px;border-radius:22px;
-  background:rgba(27,13,48,.92);border:1px solid rgba(255,92,200,.42);
+  background:rgba(27,13,48,.94);border:1px solid rgba(255,92,200,.42);
   box-shadow:0 8px 26px rgba(0,0,0,.45),inset 0 0 20px rgba(255,92,200,.12);
   overflow:visible;
 }
@@ -280,22 +280,23 @@ body.ai-active .glow{display:none!important}
 
 /* Panel lateral: Cambiar stylo */
 .style-switcher{
-  flex:0 0 176px;
+  flex:0 0 184px;
   display:flex;flex-direction:column;gap:6px;
   padding:10px;border-radius:16px;
-  background:rgba(13,7,24,.88);
-  border:1px solid rgba(139,233,253,.32);
+  background:rgba(13,7,24,.92);
+  border:1px solid rgba(139,233,253,.38);
 }
 .style-switcher-title{
   font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;
   color:#8be9fd;margin-bottom:2px;
 }
 .style-opt{
-  background:#1c0f32;color:#f5efff;border:1px solid rgba(255,121,198,.35);
-  border-radius:11px;padding:7px 10px;font-size:12px;font-weight:700;
+  background:#1f1138;color:#f5efff;border:1px solid rgba(255,121,198,.45);
+  border-radius:11px;padding:8px 10px;font-size:12px;font-weight:700;
   text-align:left;cursor:pointer;touch-action:manipulation;transition:.15s;
+  width:100%;
 }
-.style-opt small{display:block;font-size:10.5px;font-weight:500;color:#b8add4}
+.style-opt small{display:block;font-size:10.5px;font-weight:500;color:#c4b8e0}
 .style-opt.active{
   background:linear-gradient(135deg,#ff49ab,#00e5ff);
   color:#080814;border-color:transparent;box-shadow:0 0 14px rgba(255,73,171,.45);
@@ -311,8 +312,8 @@ body.ai-active .glow{display:none!important}
 
 .ai-msgs{
   padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;
-  flex:1;min-height:130px;border-radius:20px;
-  background:rgba(12,7,23,.82);border:1px solid rgba(139,233,253,.22);
+  min-height:170px;max-height:320px;border-radius:20px;
+  background:rgba(12,7,23,.88);border:1px solid rgba(139,233,253,.28);
 }
 .ai-m{padding:10px 13px;border-radius:15px;font-size:14px;max-width:92%;white-space:pre-line;line-height:1.45}
 .ai-m.bot{background:#1b102e;border:1px solid rgba(255,121,198,.35);color:#f7f4ff;align-self:flex-start}
@@ -325,8 +326,8 @@ body.ai-active .glow{display:none!important}
 
 .ai-q{display:flex;flex-wrap:wrap;gap:6px}
 .ai-chip{
-  background:#1a0f2c;border:1px solid rgba(255,121,198,.5);color:#f5efff;
-  border-radius:99px;padding:7px 12px;font-size:12.5px;cursor:pointer;
+  background:#1c1030;border:1px solid rgba(255,121,198,.55);color:#f5efff;
+  border-radius:99px;padding:8px 13px;font-size:12.5px;cursor:pointer;
   touch-action:manipulation;
 }
 .ai-chip:hover,.ai-chip:active{background:#ff49ab;color:#0b0514;border-color:#ff49ab;font-weight:700}
@@ -337,7 +338,7 @@ body.ai-active .glow{display:none!important}
 }
 .ai-in input[type="text"]{
   padding:10px 12px;font-size:15px;border-radius:12px;
-  background:#0b0614;border-color:rgba(139,233,253,.35);color:#fff;
+  background:#0b0614;border-color:rgba(139,233,253,.35);color:#fff;flex:1;
 }
 .ai-in input[type="text"]:focus{outline:2px solid #00e5ff;border-color:transparent;box-shadow:0 0 12px rgba(0,229,255,.55)}
 .ai-send{background:#ff49ab;color:#0b0514;box-shadow:0 0 14px rgba(255,73,171,.55)}
@@ -391,9 +392,7 @@ body.ai-active .glow{display:none!important}
     <div class="ai-hero-card" id="aiHeroCard">
       <div class="skull-left-box">
         <div class="skull-stage" id="skullStage" title="Toca la calavera">
-          <!-- Calavera humana de cuerpo completo con pies y 3 estilos intercambiables -->
           <svg class="skull-body" id="skullSvg" viewBox="0 0 130 190" role="img" aria-label="Calavera humana de cuerpo completo con pies">
-            <!-- Piernas y pies humanos -->
             <g class="leg-left">
               <path id="legL" d="M47 124 L43 162" stroke="#1b1228" stroke-width="12" stroke-linecap="round"/>
               <path id="shoeL" d="M31 163 Q43 158 51 166 Q49 175 30 174 Q25 169 31 163 Z" fill="#f5f2fc" stroke="#140924" stroke-width="2.2"/>
@@ -403,7 +402,6 @@ body.ai-active .glow{display:none!important}
               <path id="shoeR" d="M79 166 Q87 158 99 163 Q105 169 100 174 Q81 175 79 166 Z" fill="#f5f2fc" stroke="#140924" stroke-width="2.2"/>
             </g>
 
-            <!-- Brazos humanos con manos -->
             <g class="arm-left">
               <path id="armL" d="M34 80 Q15 98 20 121" fill="none" stroke="#f5f2fc" stroke-width="8.5" stroke-linecap="round"/>
               <path d="M34 80 Q15 98 20 121" fill="none" stroke="#190e2c" stroke-width="2" stroke-linecap="round"/>
@@ -415,15 +413,12 @@ body.ai-active .glow{display:none!important}
               <ellipse cx="109" cy="122" rx="5.5" ry="6.5" fill="#f5f2fc" stroke="#190e2c" stroke-width="2"/>
             </g>
 
-            <!-- Torso / Ropa humana -->
             <g id="outfitLayer">
-              <!-- Stylo 1: Conjunto Nike -->
               <path d="M32 72 L98 72 L94 126 L36 126 Z" fill="#181b22" stroke="#b6ff3c" stroke-width="2.3"/>
               <path d="M47 100 Q60 107 82 91 Q65 101 50 96 Z" fill="#b6ff3c"/>
               <path d="M34 74 L38 125 M96 74 L92 125" stroke="#ffffff" stroke-width="2.2" stroke-dasharray="4 3"/>
             </g>
 
-            <!-- Cabeza humana con cráneo y accesorios por stylo -->
             <g class="skull-head">
               <rect x="56" y="56" width="18" height="14" rx="4" fill="#ebe7f5" stroke="#1b102e" stroke-width="2"/>
               <path d="M35 33 Q35 16 65 16 Q95 16 95 33 Q97 49 86 56 L81 64 L49 64 L44 56 Q33 49 35 33 Z" fill="#f5f2fc" stroke="#190e2c" stroke-width="2.4"/>
@@ -433,7 +428,6 @@ body.ai-active .glow{display:none!important}
               <circle cx="78" cy="39" r="2.3" fill="#ff49ab"/>
               <path d="M65 43 L61.5 51 L68.5 51 Z" fill="#140924"/>
               <path d="M51 57 L51 64 M58 57 L58 64 M65 57 L65 64 M72 57 L72 64 M79 57 L79 64" stroke="#190e2c" stroke-width="2"/>
-              <!-- Gorra / Lentes según stylo -->
               <g id="headGearLayer">
                 <path d="M34 26 Q35 10 65 10 Q95 10 96 26 Z" fill="#141820" stroke="#b6ff3c" stroke-width="2"/>
                 <path d="M58 23 Q66 26 84 19 Q70 23 60 20 Z" fill="#b6ff3c"/>
@@ -454,7 +448,6 @@ body.ai-active .glow{display:none!important}
         </div>
       </div>
 
-      <!-- Opción al costado: Cambiar stylo -->
       <aside class="style-switcher" aria-label="Cambiar stylo de la calavera">
         <div class="style-switcher-title">Cambiar stylo</div>
         <div class="style-switcher-grid">
@@ -710,10 +703,9 @@ render();
     document.querySelectorAll(".style-opt").forEach(b=>b.classList.toggle("active",b.dataset.style===k));
 
     if(k==="2"){
-      // 2. Elegante: camisero, zapatos elegantes, lentes
       if(styleDesc)styleDesc.textContent="Stylo 2: Camisero elegante, zapatos de vestir y lentes.";
-      if(legL)legL.setAttribute("stroke","#1e293b");
-      if(legR)legR.setAttribute("stroke","#1e293b");
+      if(legL){legL.setAttribute("stroke","#1e293b");legL.setAttribute("stroke-width","12");}
+      if(legR){legR.setAttribute("stroke","#1e293b");legR.setAttribute("stroke-width","12");}
       if(shoeL){shoeL.setAttribute("fill","#231712");shoeL.setAttribute("stroke","#d4af37");}
       if(shoeR){shoeR.setAttribute("fill","#231712");shoeR.setAttribute("stroke","#d4af37");}
       if(outfitLayer){
@@ -732,7 +724,6 @@ render();
         `;
       }
     }else if(k==="3"){
-      // 3. Stetik: pantalón baggy, polo de araña, gorra como Belé
       if(styleDesc)styleDesc.textContent="Stylo 3: Pantalón baggy, polo de araña y gorra urbana estilo Belé.";
       if(legL){legL.setAttribute("stroke","#2c3e55");legL.setAttribute("stroke-width","16");}
       if(legR){legR.setAttribute("stroke","#2c3e55");legR.setAttribute("stroke-width","16");}
@@ -753,8 +744,7 @@ render();
         `;
       }
     }else{
-      // 1. Conjunto Nike + gorra Nike + zapatos Jordan
-      if(styleDesc)styleDesc.textContent="Stylo 1: Conjunto Nike, gorra Nike y zapatos Jordan.";
+      if(styleDesc)styleDesc.textContent="Stylo 1: Conjunto Nike, gorra Nike y Jordan.";
       if(legL){legL.setAttribute("stroke","#1b1228");legL.setAttribute("stroke-width","12");}
       if(legR){legR.setAttribute("stroke","#1b1228");legR.setAttribute("stroke-width","12");}
       if(shoeL){shoeL.setAttribute("fill","#f5f2fc");shoeL.setAttribute("stroke","#ff3b30");}
@@ -781,6 +771,7 @@ render();
     box.setAttribute("aria-hidden","false");
     document.body.classList.add("ai-active");
     btn.setAttribute("aria-expanded","true");
+    box.scrollTop=0;
     window.scrollTo(0,0);
     setTimeout(()=>inp.focus(),60);
   }
@@ -878,7 +869,7 @@ render();
         setTimeout(()=>{
           closeRoom();
           $("app").scrollIntoView({behavior:"smooth"});
-        },450);
+        },420);
       });
       d.appendChild(document.createElement("br"));
       d.appendChild(b);
@@ -928,12 +919,7 @@ render();
         quiz.step=3;
 
         triggerFaceTouch();
-        addMsg("📷 Foto analizada:
-• Forma de rostro estimada: "+detected+"
-• Tipo de piel estimado: "+skinGuess+"
-• Definición de bordes: "+(avgEdge>18?"marcada":"suave")+"
-
-¿Cómo son tus cejas?","bot");
+        addMsg("📷 Foto analizada:\n• Forma de rostro estimada: "+detected+"\n• Tipo de piel estimado: "+skinGuess+"\n• Definición de bordes: "+(avgEdge>18?"marcada":"suave")+"\n\n¿Cómo son tus cejas?","bot");
         setChips(BROWS);
       };
       img.src=dataUrl;
@@ -1001,21 +987,13 @@ render();
 
     quiz.active=false;quiz.step=0;
     addMsg(
-      "✨ Asesoría lista:
-
-"+
-      "• Rostro: "+f.charAt(0).toUpperCase()+f.slice(1)+"
-"+
-      "• Corte ideal: "+corte+"
-"+
-      "• Motivo: "+motivo+"
-"+
-      "• Cejas: "+cejas+"
-"+
-      "• Tinte: "+tinte+"
-"+
-      "• Ondulación: "+ondulacion+"
-"+
+      "✨ Asesoría lista:\n\n"+
+      "• Rostro: "+f.charAt(0).toUpperCase()+f.slice(1)+"\n"+
+      "• Corte ideal: "+corte+"\n"+
+      "• Motivo: "+motivo+"\n"+
+      "• Cejas: "+cejas+"\n"+
+      "• Tinte: "+tinte+"\n"+
+      "• Ondulación: "+ondulacion+"\n"+
       "• Servicio sugerido: "+SV[svcIdx][0]+" (S/ "+SV[svcIdx][1]+")",
       "bot",
       svcIdx
@@ -1061,7 +1039,6 @@ render();
       return;
     }
 
-    // Respuestas directas y puntuales según lo que pide el usuario
     const asksBrow = s.includes("ceja");
     const asksBeard = s.includes("barba");
     const asksCut = s.includes("corte") || s.includes("fade") || s.includes("degradado") || s.includes("clásico") || s.includes("clasico") || s.includes("niño") || s.includes("nino");
@@ -1073,10 +1050,7 @@ render();
     }
     if(asksBeard && !asksCut && !asksFull){
       if(asksBrow){
-        addMsg("Si buscas barba y cejas, tenemos:
-• Solo barba: S/ 12
-• Perfilado de cejas: S/ 5
-• Servicio completo (corte + barba + cejas): S/ 35","bot",3);
+        addMsg("Si buscas barba y cejas, tenemos:\n• Solo barba: S/ 12\n• Perfilado de cejas: S/ 5\n• Servicio completo (corte + barba + cejas): S/ 35","bot",3);
       }else{
         addMsg("Solo barba cuesta S/ 12 (y corte + barba cuesta S/ 30).","bot",3);
       }
@@ -1102,11 +1076,7 @@ render();
     }
     if(s.includes("precio")||s.includes("costo")||s.includes("cuanto")||s.includes("cuánto")){
       triggerBullets();
-      addMsg("Lista de precios de Barbería Sensi King:
-"+SV.map(x=>"• "+x[0]+": S/ "+x[1]).join("
-")+"
-
-Citas de 1 hora.","bot");
+      addMsg("Lista de precios de Barbería Sensi King:\n"+SV.map(x=>"• "+x[0]+": S/ "+x[1]).join("\n")+"\n\nCitas de 1 hora.","bot");
       setChips(HOME_CHIPS);return;
     }
     if(s.includes("comprar")||s.includes("reservar")||s.includes("cita")){
