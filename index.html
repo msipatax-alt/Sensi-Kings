@@ -357,6 +357,82 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--g);outline-offset:2
 .conjunto-emoji-badge{width:118px;height:128px;padding:4px;border-radius:26px;overflow:hidden;animation:bob 3.4s ease-in-out infinite}
 .conjunto-emoji-badge svg{width:100%;height:100%;display:block}
 @keyframes bob{50%{transform:translateY(-4px)}}
+
+
+/* Tema global: el conjunto elegido en XECO IA también viste inicio, cuenta y reservas */
+html,body,.about-entry,.card,.dashboard-room,.tab,.btn,.btn-ai-entry,input,select,.hr{
+  transition:background-color .28s ease,border-color .28s ease,color .28s ease,box-shadow .28s ease;
+}
+body[data-conjunto="urbano"]{
+  --g:#facc15;--bg:#111318;--card:#20252d;--line:#424955;--tx:#f8fafc;--mut:#cbd5e1;
+  background:radial-gradient(850px 440px at 90% -5%,#3b3210 0%,transparent 62%),var(--bg);
+}
+body[data-conjunto="elegante"]{
+  --g:#fff0d8;--bg:#1b120d;--card:#302015;--line:#6b4a32;--tx:#fff8ef;--mut:#e3cdb7;
+  background:radial-gradient(850px 440px at 90% -5%,#68432b 0%,transparent 62%),var(--bg);
+}
+body[data-conjunto="deportivo"]{
+  --g:#ffffff;--bg:#07090a;--card:#17191d;--line:#45484f;--tx:#f8fafc;--mut:#cbd5e1;
+  background:radial-gradient(850px 440px at 90% -5%,#34363d 0%,transparent 62%),var(--bg);
+}
+body[data-conjunto] .about-entry,
+body[data-conjunto] .card,
+body[data-conjunto] .dashboard-room{
+  background:color-mix(in srgb,var(--card) 92%,transparent);
+  border-color:color-mix(in srgb,var(--g) 48%,var(--line));
+  box-shadow:0 0 24px color-mix(in srgb,var(--g) 13%,transparent),0 12px 30px #0005;
+}
+body[data-conjunto] .logo b,body[data-conjunto] h1 span,
+body[data-conjunto] .sv b,body[data-conjunto] .tot,
+body[data-conjunto] .msg,body[data-conjunto] a.l{color:var(--g);text-shadow:0 0 12px color-mix(in srgb,var(--g) 50%,transparent)}
+body[data-conjunto] .btn,body[data-conjunto] .tab.on,body[data-conjunto] .hr.on{
+  background:var(--g);border-color:var(--g);color:#111!important;
+  box-shadow:0 0 16px color-mix(in srgb,var(--g) 38%,transparent);
+}
+body[data-conjunto] .btn.o,body[data-conjunto] .tab,body[data-conjunto] .hr{
+  background:var(--card);color:var(--tx);border-color:var(--line);box-shadow:none;
+}
+body[data-conjunto] .btn-ai-entry{background:linear-gradient(135deg,var(--card),color-mix(in srgb,var(--g) 24%,var(--card)));color:var(--tx);border-color:var(--g)}
+body[data-conjunto] input,body[data-conjunto] select{background:color-mix(in srgb,var(--bg) 85%,var(--card));color:var(--tx);border-color:var(--line)}
+body[data-conjunto] input:focus,body[data-conjunto] select:focus{outline-color:var(--g);box-shadow:0 0 14px color-mix(in srgb,var(--g) 40%,transparent)}
+body[data-conjunto] .about-badge{background:var(--g);color:#111}
+body[data-conjunto] .card:hover{border-color:var(--g);box-shadow:0 0 28px color-mix(in srgb,var(--g) 22%,transparent)}
+body[data-conjunto] .ai-btn{background:linear-gradient(135deg,var(--card),#09090b);border-color:var(--g)}
+
+/* Experiencia de entrada y panel de cliente */
+body:not(.login-open):not(.signed-in) #app{display:none}
+body.login-open #app,body.signed-in #app{display:block}
+.entry-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.entry-main-btn{width:100%;min-height:54px;border-radius:15px;font-size:16px}
+.btn-ai-entry.entry-main-btn{padding:12px 18px}
+.dashboard-room{padding:22px;margin:10px 0 18px;border-radius:22px;background:linear-gradient(145deg,#111b22,#101417);border:1px solid #38bdf855;box-shadow:0 12px 30px #0005}
+.dashboard-room h2{font-size:clamp(22px,5vw,30px);margin:0 0 6px}
+.dashboard-room p{color:var(--mut);margin:0 0 18px}
+.dashboard-actions{display:grid;grid-template-columns:1fr;gap:14px}
+.dashboard-action{width:100%;min-height:64px;padding:16px 20px;border-radius:16px;font-size:17px;justify-content:center}
+#bookingPanel{scroll-margin-top:18px}
+#app .card{margin-bottom:18px}
+#app .tabs{gap:10px;margin:18px 0; padding:3px 0 8px}
+#app .tab{padding:12px 20px}
+.ai-top{flex-wrap:wrap}
+.ai-top>div:last-child{display:flex;gap:10px;flex-wrap:wrap}
+.ai-back{min-height:42px}
+.ai-wrap{gap:14px;padding:16px 16px 34px}
+.ai-msgs{gap:12px;min-height:190px;padding:16px}
+.ai-in{gap:12px;padding:12px;margin-bottom:8px}
+.ai-in input[type="text"]{min-width:0}
+.ai-send{min-width:86px}
+@media(max-width:560px){
+  .about-entry{padding:22px 17px}
+  .entry-actions{grid-template-columns:1fr;gap:12px}
+  .entry-main-btn{min-height:56px}
+  .ai-top{align-items:flex-start}
+  .ai-brand{max-width:48%}
+  .ai-top>div:last-child{margin-left:auto}
+  .ai-back{padding:9px 12px;font-size:12px}
+  .ai-in{align-items:stretch}
+}
+
 </style>
 </head>
 <body>
@@ -366,7 +442,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--g);outline-offset:2
 
 <div class="w">
   <nav>
-    <div class="logo">Sensi <b>Kings</b></div>
+    <div class="logo">Sensi <b>King</b></div>
     <div id="navr"></div>
   </nav>
 
@@ -376,21 +452,16 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--g);outline-offset:2
     <p class="about-lead">Cortes a gusto del cliente: nos dedicamos 100 % a la barbería con precisión, limpieza y estilo propio.</p>
     <p class="about-sub">Atención personalizada, degradados limpios, perfilado de barba y cejas, asesoría de estilo de XECO IA y citas de 1 hora todos los días de 6:00 a. m. a 11:00 p. m.</p>
     <div class="entry-actions">
-      <button class="btn" id="goReserveBtn" type="button">Reservar una cita</button>
-      <button class="btn-ai-entry" id="openAiFromEntry" type="button">XECO IA</button>
+      <button class="btn entry-main-btn" id="loginFromEntry" type="button">Iniciar sesión</button>
+      <button class="btn-ai-entry entry-main-btn" id="openAiFromEntry" type="button">Entrar a XECO IA</button>
     </div>
   </section>
-
-  <div class="card">
-    <h2>Servicios y precios · Barbería Sensi King</h2>
-    <div id="svl"></div>
-  </div>
 
   <div id="app"></div>
   <footer>© Barbería Sensi King · Barbería 100 % · Citas de 1 hora</footer>
 </div>
 
-<button class="ai-btn" id="aiToggle" type="button" aria-expanded="false">XECO IA</button>
+<button class="ai-btn" id="aiToggle" type="button" aria-expanded="false" hidden>XECO IA</button>
 
 <section class="ai-stage theme-deportivo" id="aiBox" aria-label="Sala XECO IA Barbería Sensi King" aria-hidden="true">
   <canvas id="xecoCanvas"></canvas>
@@ -520,13 +591,17 @@ function errTxt(e){
 }
 
 auth.onAuthStateChanged(async u=>{
-  user=u;isAdmin=!!u&&u.email===ADMIN&&u.emailVerified;
+  user=u;
+  document.body.classList.toggle("signed-in",!!u);
+  if(u)document.body.classList.remove("login-open");
+  isAdmin=!!u&&u.email===ADMIN&&u.emailVerified;
   if(u){await u.reload().catch(()=>{});user=auth.currentUser;isAdmin=!!user&&user.email===ADMIN&&user.emailVerified}
   say("");render();
   if(user){await loadSlots();await loadMine()}
 });
 
 function render(){
+  document.body.classList.toggle("signed-in",!!user);
   $("navr").innerHTML=user?`<span class="mut">${esc(user.displayName||user.email)}</span> <button class="btn o s" data-a="out">Salir</button>`:"";
   const a=$("app");
   if(!user){
@@ -540,7 +615,15 @@ function render(){
     <p class="mut">${mode==="login"?`¿No tienes cuenta? <a class="l" data-a="tog">Regístrate</a> · <a class="l" data-a="reset">Olvidé mi contraseña</a>`:`¿Ya tienes cuenta? <a class="l" data-a="tog">Inicia sesión</a>`}</p></div>`;
     return;
   }
-  let h=`<div class="tabs"><button class="tab ${tab==="res"?"on":""}" data-t="res">Reservar</button><button class="tab ${tab==="mis"?"on":""}" data-t="mis">Mis citas</button>${isAdmin?`<button class="tab ${tab==="adm"?"on":""}" data-t="adm">Agenda</button><button class="tab ${tab==="ven"?"on":""}" data-t="ven">Ventas</button>`:""}</div>`;
+  let h=`<section class="dashboard-room" aria-label="Sala principal de Barbería Sensi King">
+    <h2>Bienvenido a Barbería Sensi King</h2>
+    <p>Tu espacio personal. Elige qué deseas hacer.</p>
+    <div class="dashboard-actions">
+      <button class="btn dashboard-action" type="button" data-a="goBook">✂️ Agendar cita</button>
+      <button class="btn o dashboard-action" type="button" data-a="openXeco">✨ Entrar a XECO IA</button>
+    </div>
+  </section>
+  <div class="tabs"><button class="tab ${tab==="res"?"on":""}" data-t="res">Reservar</button><button class="tab ${tab==="mis"?"on":""}" data-t="mis">Mis citas</button>${isAdmin?`<button class="tab ${tab==="adm"?"on":""}" data-t="adm">Agenda</button><button class="tab ${tab==="ven"?"on":""}" data-t="ven">Ventas</button>`:""}</div>`;
   if(user.email===ADMIN&&!user.emailVerified)h+=`<div class="card"><b>Verifica tu correo de administrador · Barbería Sensi King</b><p class="mut">Te enviamos un mensaje a ${esc(user.email)}. Ábrelo, toca el enlace y luego pulsa el botón.</p><button class="btn s" data-a="ver">Ya verifiqué</button> <button class="btn o s" data-a="resend">Reenviar correo</button></div>`;
   if(S.wal)h+=`<div class="card"><b>Último paso: avisa a Barbería Sensi King</b><p class="mut">Toca el botón y luego <b>Enviar</b> en WhatsApp para que el barbero reciba tu cita al instante.</p><a class="btn" href="${esc(S.wal)}" target="_blank" rel="noopener">Enviar aviso por WhatsApp</a> <button class="btn o s" data-a="xwa">Cerrar</button></div>`;
   h+=`<div class="msg ${S.err?"e":""}">${esc(S.msg)}</div>`;
@@ -552,7 +635,7 @@ function viewRes(){
   const now=new Date(),isT=S.date===today();
   const hrs=[];for(let h=H0;h<=H1;h++){const off=S.taken[h]||(isT&&h<=now.getHours());hrs.push(`<button class="hr ${S.hour===h?"on":""}" data-h="${h}" ${off?"disabled":""}>${hlabel(h)}</button>`)}
   const max=new Date();max.setDate(max.getDate()+30);
-  return `<div class="card"><h2>Reservar cita · Barbería Sensi King</h2><div class="grid">
+  return `<div class="card" id="bookingPanel"><h2>Agendar cita · Barbería Sensi King</h2><div class="grid">
   <div><label>Servicio</label><select id="sv">${SV.map((s,i)=>`<option value="${i}" ${S.svc==i?"selected":""}>${esc(s[0])} · S/ ${s[1]}</option>`).join("")}</select></div>
   <div><label>Fecha</label><input id="dt" type="date" value="${S.date}" min="${today()}" max="${ymd(max)}"></div></div>
   <label style="margin-top:12px">Horarios disponibles</label><div class="hrs">${hrs.join("")}</div>
@@ -622,6 +705,8 @@ document.addEventListener("click",async e=>{
   const a=t.dataset.a;
   try{
   if(a==="tog"){mode=mode==="login"?"reg":"login";say("");render()}
+  else if(a==="goBook"){tab="res";render();setTimeout(()=>$("bookingPanel")?.scrollIntoView({behavior:"smooth",block:"start"}),80)}
+  else if(a==="openXeco"){openXecoRoom()}
   else if(a==="login"){await auth.signInWithEmailAndPassword($("re").value.trim(),$("rw").value)}
   else if(a==="reg"){
     const n=$("rn").value.trim(),p=$("rp").value.trim(),em=$("re").value.trim(),w=$("rw").value;
@@ -681,9 +766,10 @@ document.addEventListener("change",e=>{
   if(e.target.id==="ad"){S.adate=e.target.value||today();loadAdm()}
 });
 
-$("goReserveBtn").addEventListener("click",()=>{
-  if(user){tab="res";render();}
-  $("app").scrollIntoView({behavior:"smooth"});
+$("loginFromEntry").addEventListener("click",()=>{
+  document.body.classList.add("login-open");
+  mode="login";say("");render();
+  setTimeout(()=>$("app").scrollIntoView({behavior:"smooth",block:"start"}),60);
 });
 
 render();
@@ -831,6 +917,11 @@ render();
   function applyConjunto(tipo,withSound){
     const k=(tipo==="urbano"||tipo==="elegante"||tipo==="deportivo")?tipo:"deportivo";
     currentConjunto=k;
+    /* El conjunto se aplica a toda la web, no solo a la ventana de XECO IA. */
+    document.body.dataset.conjunto=k;
+    try{localStorage.setItem("sensiKingConjunto",k)}catch(e){}
+    const metaTheme=document.querySelector('meta[name="theme-color"]');
+    if(metaTheme)metaTheme.setAttribute("content",k==="urbano"?"#111318":k==="elegante"?"#1b120d":"#07090a");
     box.classList.remove("theme-urbano","theme-elegante","theme-deportivo");
     box.classList.add("theme-"+k);
     document.querySelectorAll(".style-opt").forEach(b=>{
@@ -862,7 +953,7 @@ render();
     setTimeout(()=>inp.focus(),60);
   }
   function closeRoom(){
-    stopConjuntoAudio();
+    /* La música sigue sonando al regresar; no reiniciar ni cambiar la pista. */
     cancelAnimationFrame(xRaf);
     box.classList.remove("open");
     box.setAttribute("aria-hidden","true");
@@ -1059,7 +1150,7 @@ render();
   const GEMINI_KEY="AQ.Ab8RN6L7Cxz3S3lHam0H_YEGKufI9H2V8Sdb2AEzE8aR2eZIvg";   // <- aquí va la clave gratuita de Google AI Studio
   const AI_API="https://generativelanguage.googleapis.com/v1beta";
   const AI_DAILY_LIMIT=40;   // mensajes de IA por visitante y por día (cuida la cuota gratis)
-  const AI_MODELS=["models/gemini-2.5-flash","models/gemini-2.0-flash","models/gemini-1.5-flash","models/gemini-flash-latest"];
+  const AI_MODELS=["models/gemini-2.5-flash","models/gemini-2.0-flash"];
   let aiNames=AI_MODELS.slice(),aiBusy=false,aiDownUntil=0;
   const aiHist=[];
 
@@ -1073,7 +1164,7 @@ render();
     return !!GEMINI_KEY&&Date.now()>aiDownUntil&&visitorCount()<AI_DAILY_LIMIT;
   }
   function systemPrompt(){
-    return "Eres XECO IA, el asistente virtual de Barbería Sensi King (Tacna, Perú). Hablas en español, con tono cercano y respetuoso. Respondes corto: máximo 110 palabras, sin formato markdown pesado (puedes usar guiones simples).\n"+
+    return "Eres XECO IA, asistente de Barbería Sensi King (Tacna, Perú). Responde SIEMPRE en español claro, directo, rápido y amable. Máximo 65 palabras; primero responde exactamente lo que preguntan, sin rodeos ni introducciones repetidas. Usa frases cortas y listas solo si ayudan. Si falta un dato imprescindible, haz una sola pregunta concreta.\n"+
     "Servicios y precios en soles (usa SOLO estos, con estos precios exactos):\n"+SV.map((x,i)=>i+") "+x[0]+": S/ "+x[1]).join("\n")+"\n"+
     "Horario: todos los días de 6:00 a. m. a 11:00 p. m. Las citas duran 1 hora. Se reserva en esta misma página con una cuenta gratis. WhatsApp: +"+WA+" (menciónalo solo si preguntan algo que no sabes).\n"+
     "Reglas: no ofrezcas tinte, decoloración ni ondulación; si los piden, diles que consulten por WhatsApp. No inventes direcciones, promociones ni datos. Si no sabes algo, dilo.\n"+
@@ -1090,9 +1181,9 @@ render();
       let r;
       try{
         r=await fetch(AI_API+"/"+name+":generateContent",{
-          method:"POST",signal:AbortSignal.timeout(15000),
+          method:"POST",signal:AbortSignal.timeout(9000),
           headers:{"Content-Type":"application/json","x-goog-api-key":GEMINI_KEY},
-          body:JSON.stringify({systemInstruction:{parts:[{text:systemPrompt()}]},contents:aiHist,generationConfig:{temperature:.6,maxOutputTokens:640}})
+          body:JSON.stringify({systemInstruction:{parts:[{text:systemPrompt()}]},contents:aiHist,generationConfig:{temperature:.35,maxOutputTokens:380}})
         });
       }catch(e){lastErr=e;continue}
       if(r.status===429){quota=true;continue}
@@ -1109,7 +1200,7 @@ render();
   async function askAI(text,imgB64){
     if(aiBusy)return;
     aiBusy=true;
-    const wait=addMsg("XECO IA está pensando...","bot");
+    const wait=addMsg("XECO IA está preparando una respuesta...","bot");
     try{
       if(imgB64)aiHist.forEach(h=>{h.parts=h.parts.filter(p=>!p.inlineData)});
       const parts=[{text}];
@@ -1160,15 +1251,20 @@ render();
   });
   chips.addEventListener("click",e=>{const c=e.target.closest(".ai-chip");if(c)handleInput(c.textContent)});
   form.addEventListener("submit",e=>{e.preventDefault();const v=inp.value;inp.value="";handleInput(v)});
+  window.openXecoRoom=openRoom;
   btn.addEventListener("click",openRoom);
   entryAiBtn.addEventListener("click",openRoom);
   closeBtn.addEventListener("click",closeRoom);
   $("aiMute").addEventListener("click",()=>{
     musicaSilenciada=!musicaSilenciada;
     $("aiMute").textContent=musicaSilenciada?"🔇 Música":"🔊 Música";
-    if(musicaSilenciada)stopConjuntoAudio();else playConjuntoAudio(currentConjunto);
+    if(musicaSilenciada){if(audioActual)audioActual.pause()}
+    else if(audioActual){audioActual.play().catch(()=>{})}
+    else playConjuntoAudio(currentConjunto);
   });
-  applyConjunto("deportivo",false);
+  let conjuntoGuardado="deportivo";
+  try{const saved=localStorage.getItem("sensiKingConjunto");if(["urbano","elegante","deportivo"].includes(saved))conjuntoGuardado=saved}catch(e){}
+  applyConjunto(conjuntoGuardado,false);
 })();
 
 /* Partículas página principal */
