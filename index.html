@@ -68,10 +68,10 @@ h1 span{
 .about-sub{color:var(--mut);max-width:700px;margin:0 0 20px;font-size:15px}
 .entry-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .btn-ai-entry{
-  background:linear-gradient(135deg,#2a0944,#ff2e93);
-  color:#fff;border:1px solid #ff79c6;border-radius:99px;
+  background:linear-gradient(135deg,#27272a,#52525b);
+  color:#fafafa;border:1px solid #a1a1aa;border-radius:99px;
   padding:11px 20px;font-weight:700;font-size:15px;cursor:pointer;
-  box-shadow:0 0 18px rgba(255,46,147,.45);
+  box-shadow:0 0 16px rgba(255,255,255,.16);
   touch-action:manipulation;
 }
 .btn-ai-entry:hover{filter:brightness(1.08)}
@@ -97,13 +97,13 @@ input:focus,select:focus{outline:2px solid var(--g);border-color:transparent;box
   background:var(--card);color:var(--tx);font-weight:600;cursor:pointer;
   white-space:nowrap;font-size:14px;touch-action:manipulation;
 }
-.tab.on{background:var(--g);color:#0a1200;border-color:var(--g);box-shadow:0 0 14px #b6ff3caa}
+.tab.on{background:var(--g);color:#0a1200;border-color:var(--g);box-shadow:0 0 14px #b6ff3ccaa}
 .hrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:8px;margin:12px 0}
 .hr{
   padding:10px 4px;border-radius:12px;border:1px solid var(--line);
   background:#0b0f11;color:var(--tx);cursor:pointer;font-size:14px;touch-action:manipulation;
 }
-.hr.on{background:var(--g);color:#0a1200;border-color:var(--g);font-weight:700;box-shadow:0 0 14px #b6ff3caa}
+.hr.on{background:var(--g);color:#0a1200;border-color:var(--g);font-weight:700;box-shadow:0 0 14px #b6ff3ccaa}
 .hr[disabled]{opacity:.3;text-decoration:line-through;cursor:not-allowed}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
 .row:last-child{border:0}.row small{color:var(--mut);display:block}
@@ -119,7 +119,7 @@ a.l{color:var(--g);cursor:pointer;text-decoration:underline;font-size:14px}
 }
 footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 0 80px}
 
-/* Fondo animado */
+/* Fondo animado página principal */
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .glow{position:fixed;border-radius:50%;filter:blur(70px);z-index:0;pointer-events:none;opacity:.55}
 .g1{width:380px;height:380px;background:#b6ff3c;top:-120px;right:-100px;animation:dr1 14s ease-in-out infinite alternate}
@@ -131,13 +131,13 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 0 80px}
 .fl{position:absolute;bottom:-90px;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:0;animation:fup linear forwards}
 @keyframes fup{0%{opacity:0;transform:translateY(0) rotate(0)}15%{opacity:.5}80%{opacity:.35}100%{opacity:0;transform:translateY(-115vh) rotate(var(--rot))}}
 
-/* ===== Sala independiente del Asesor IA ===== */
+/* ===== Sala XECO IA ===== */
 .ai-btn{
   position:fixed;right:16px;bottom:calc(72px + env(safe-area-inset-bottom,0));
-  background:linear-gradient(135deg,#2a0944,#ff2e93);color:#fff;
-  border:1px solid #ff79c6;border-radius:99px;padding:10px 16px;
+  background:linear-gradient(135deg,#27272a,#52525b);color:#fff;
+  border:1px solid #d4d4d8;border-radius:99px;padding:10px 16px;
   font-weight:700;font-size:14px;cursor:pointer;
-  box-shadow:0 6px 22px #000b,0 0 16px #ff2e9388;z-index:9;
+  box-shadow:0 6px 22px #000b;z-index:9;
   touch-action:manipulation;
 }
 body.ai-active .w,
@@ -149,202 +149,206 @@ body.ai-active .glow{display:none!important}
 
 .ai-stage{
   position:fixed;inset:0;z-index:50;display:none;flex-direction:column;
-  background:
-    radial-gradient(760px 440px at 88% -8%,rgba(255,46,147,.28) 0%,transparent 60%),
-    radial-gradient(640px 420px at 8% 105%,rgba(0,229,255,.22) 0%,transparent 62%),
-    linear-gradient(180deg,#0c0716 0%,#140924 55%,#090d1a 100%);
-  color:#f7f4ff;
+  background:var(--xeco-bg,linear-gradient(180deg,#09090b 0%,#18181b 55%,#09090b 100%));
+  color:var(--xeco-tx,#f4f4f5);
   padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
   overflow-y:auto;
+  transition:background .35s ease,color .35s ease;
 }
 .ai-stage.open{display:flex}
 
+/* Temas dinámicos de fondo por conjunto (sin animar botones) */
+.ai-stage.theme-deportivo{
+  --xeco-bg:radial-gradient(760px 440px at 85% -8%,rgba(255,255,255,.16) 0%,transparent 60%),linear-gradient(180deg,#09090b 0%,#18181b 55%,#050505 100%);
+  --xeco-tx:#fafafa;
+  --xeco-mut:#d4d4d8;
+  --xeco-panel:rgba(18,18,21,.9);
+  --xeco-border:rgba(255,255,255,.28);
+  --xeco-accent:#ffffff;
+  --xeco-accent-ink:#09090b;
+}
+.ai-stage.theme-elegante{
+  --xeco-bg:radial-gradient(760px 440px at 85% -8%,rgba(255,250,240,.22) 0%,transparent 60%),linear-gradient(180deg,#2c1a11 0%,#4a2c1d 55%,#23140d 100%);
+  --xeco-tx:#fffaf2;
+  --xeco-mut:#ead8c3;
+  --xeco-panel:rgba(43,25,16,.9);
+  --xeco-border:rgba(255,248,235,.32);
+  --xeco-accent:#fff8eb;
+  --xeco-accent-ink:#2b180e;
+}
+.ai-stage.theme-urbano{
+  --xeco-bg:radial-gradient(760px 440px at 85% -8%,rgba(250,204,21,.22) 0%,transparent 60%),linear-gradient(180deg,#1f2328 0%,#2d3239 55%,#181b20 100%);
+  --xeco-tx:#f8fafc;
+  --xeco-mut:#cbd5e1;
+  --xeco-panel:rgba(31,35,41,.9);
+  --xeco-border:rgba(250,204,21,.38);
+  --xeco-accent:#facc15;
+  --xeco-accent-ink:#18181b;
+}
+
+#xecoCanvas{
+  position:fixed;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;
+}
+
+.xeco-waves{
+  position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+}
+.xeco-orb{
+  position:absolute;border-radius:50%;filter:blur(58px);opacity:.32;
+  animation:xecoDrift 12s ease-in-out infinite alternate;
+}
+.xeco-orb.o1{width:340px;height:340px;top:-80px;right:-70px;background:var(--xeco-accent,#fff)}
+.xeco-orb.o2{width:280px;height:280px;bottom:-70px;left:-60px;opacity:.22;animation-duration:16s;animation-direction:alternate-reverse;background:var(--xeco-accent,#fff)}
+@keyframes xecoDrift{
+  0%{transform:translate(0,0) scale(1)}
+  100%{transform:translate(-45px,55px) scale(1.14)}
+}
+
 .ai-top{
   display:flex;justify-content:space-between;align-items:center;gap:10px;
-  padding:12px 16px;border-bottom:1px solid rgba(255,121,198,.28);
-  background:rgba(16,8,30,.92);position:sticky;top:0;z-index:10;
+  padding:12px 16px;border-bottom:1px solid var(--xeco-border,rgba(255,255,255,.2));
+  background:var(--xeco-panel,rgba(16,16,20,.92));position:sticky;top:0;z-index:10;
 }
 .ai-brand{font-weight:800;font-size:16px;letter-spacing:.2px}
-.ai-brand b{color:#ff5cc8;text-shadow:0 0 12px rgba(255,92,200,.75)}
-.ai-brand small{display:block;font-size:11px;font-weight:500;color:#8be9fd}
+.ai-brand b{color:var(--xeco-accent,#facc15)}
+.ai-brand small{display:block;font-size:11px;font-weight:500;color:var(--xeco-mut,#cbd5e1)}
 
-.ai-back{
-  background:rgba(0,229,255,.2);color:#e6fbff;
-  border:1px solid rgba(0,229,255,.75);border-radius:99px;
-  padding:9px 16px;font-weight:700;font-size:13px;cursor:pointer;
-  box-shadow:0 0 16px rgba(0,229,255,.25);white-space:nowrap;
+/* Botones estáticos sin animación */
+.ai-back,
+.ai-photo-btn,
+.style-opt,
+.ai-chip,
+.ai-cta,
+.ai-send{
+  animation:none!important;
+  transition:background .16s ease,color .16s ease,border-color .16s ease;
   touch-action:manipulation;
 }
-.ai-back:hover,.ai-back:active{background:#00e5ff;color:#05131a}
+
+.ai-back{
+  background:rgba(255,255,255,.1);color:var(--xeco-tx,#fff);
+  border:1px solid var(--xeco-border,rgba(255,255,255,.35));border-radius:99px;
+  padding:9px 16px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap;
+}
+.ai-back:hover{background:var(--xeco-accent,#fff);color:var(--xeco-accent-ink,#111)}
 
 .ai-wrap{
-  width:min(840px,100%);margin:0 auto;padding:12px 16px 24px;
+  width:min(860px,100%);margin:0 auto;padding:12px 16px 26px;
   display:flex;flex-direction:column;gap:10px;flex:1;
   position:relative;z-index:1;
 }
 
 .ai-hero-card{
   position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;
-  padding:12px 14px;border-radius:22px;
-  background:rgba(27,13,48,.94);border:1px solid rgba(255,92,200,.42);
-  box-shadow:0 8px 26px rgba(0,0,0,.45),inset 0 0 20px rgba(255,92,200,.12);
-  overflow:visible;
+  padding:14px;border-radius:22px;
+  background:var(--xeco-panel,rgba(24,24,28,.92));
+  border:1px solid var(--xeco-border,rgba(255,255,255,.24));
+  box-shadow:0 10px 28px rgba(0,0,0,.45);
 }
 
-.skull-left-box{
-  display:flex;align-items:center;gap:12px;flex:1;min-width:0;
+.human-left-box{
+  display:flex;align-items:center;gap:14px;flex:1;min-width:0;
 }
 
-.skull-stage{
-  position:relative;width:112px;height:166px;flex:0 0 auto;
+.human-stage{
+  position:relative;width:118px;height:178px;flex:0 0 auto;
   display:flex;align-items:center;justify-content:center;cursor:pointer;
   touch-action:manipulation;
 }
-.skull-body{
-  width:108px;height:162px;
-  filter:drop-shadow(0 0 12px rgba(255,92,200,.45));
-  transition:transform .25s ease,filter .25s ease;
-  transform-origin:50% 55%;
-}
-.skull-head{transform-box:fill-box;transform-origin:50% 82%}
-.arm-right{transform-box:fill-box;transform-origin:15% 18%}
-.arm-left{transform-box:fill-box;transform-origin:85% 18%}
-.leg-left{transform-box:fill-box;transform-origin:50% 5%}
-.leg-right{transform-box:fill-box;transform-origin:50% 5%}
-
-.skull-stage.touching-face .skull-head{animation:headInspect 1s ease-in-out 2}
-.skull-stage.touching-face .arm-right{animation:reachFace 1s ease-in-out 2}
-.skull-stage.touching-face .skull-body{filter:drop-shadow(0 0 16px rgba(0,229,255,.75))}
-
-.skull-stage.shooting-bullets .skull-body{animation:recoilShot .18s ease-out 4;filter:drop-shadow(0 0 18px rgba(255,214,70,.85))}
-.skull-stage.shooting-bullets .arm-right{animation:aimShot .18s ease-out 4}
-
-.skull-stage.pulling-cash .skull-body{animation:flexCash .85s ease-in-out 2;filter:drop-shadow(0 0 18px rgba(80,255,155,.8))}
-.skull-stage.pulling-cash .arm-left,
-.skull-stage.pulling-cash .arm-right{animation:pocketReach .85s ease-in-out 2}
-
-@keyframes headInspect{0%,100%{transform:rotate(0deg)}45%{transform:rotate(8deg) translateY(1px)}}
-@keyframes reachFace{0%,100%{transform:rotate(0deg) translate(0,0)}50%{transform:rotate(-60deg) translate(-7px,-15px)}}
-@keyframes recoilShot{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(-6px) rotate(-3deg)}}
-@keyframes aimShot{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-18deg) translateX(2px)}}
-@keyframes flexCash{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.04) translateY(-3px)}}
-@keyframes pocketReach{0%,100%{transform:rotate(0deg) translateY(0)}50%{transform:rotate(14deg) translateY(3px)}}
-
-.bullet-fx{
-  position:absolute;left:90px;top:74px;width:15px;height:6px;
-  border-radius:3px 99px 99px 3px;
-  background:linear-gradient(90deg,#ff5cc8,#ffd84d 65%,#ffffff);
-  box-shadow:0 0 10px #ffd84d,0 0 18px #ff49ab;
-  pointer-events:none;z-index:25;
-  animation:bulletFly var(--dur,.62s) cubic-bezier(.16,.84,.44,1) forwards;
-}
-@keyframes bulletFly{
-  0%{opacity:1;transform:translate(0,0) scale(1) rotate(var(--ang,0deg))}
-  85%{opacity:1}
-  100%{opacity:0;transform:translate(var(--dx,260px),var(--dy,-18px)) scale(.85) rotate(var(--ang,0deg))}
-}
-
-.bill-fx{
-  position:absolute;left:var(--bx,48px);top:var(--by,96px);
-  width:24px;height:13px;border-radius:3px;
-  background:linear-gradient(135deg,#2ce682,#8affb8);
-  border:1px solid #d9ffe8;color:#052b14;font-size:8px;font-weight:900;
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 0 12px rgba(44,230,130,.75);
-  pointer-events:none;z-index:25;
-  animation:billFly var(--bdur,.9s) cubic-bezier(.18,.85,.35,1) forwards;
-}
-@keyframes billFly{
-  0%{opacity:1;transform:translate(0,0) scale(.75) rotate(0deg)}
-  75%{opacity:1}
-  100%{opacity:0;transform:translate(var(--bdx,70px),var(--bdy,-65px)) scale(1.08) rotate(var(--brot,28deg))}
+.human-svg{
+  width:114px;height:174px;
+  filter:drop-shadow(0 8px 16px rgba(0,0,0,.55));
 }
 
 .ai-hero-txt{flex:1;min-width:0}
-.ai-hero-txt h2{margin:0 0 3px;font-size:17px;color:#fff}
-.ai-hero-txt h2 span{color:#ff5cc8}
-.ai-hero-txt p{margin:0 0 8px;font-size:12.5px;color:#c7bde0}
-.ai-photo-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ai-hero-txt h2{margin:0 0 4px;font-size:18px;color:var(--xeco-tx,#fff)}
+.ai-hero-txt h2 span{color:var(--xeco-accent,#facc15)}
+.ai-hero-txt p{margin:0 0 10px;font-size:13px;color:var(--xeco-mut,#cbd5e1)}
+.ai-photo-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .ai-photo-btn{
-  background:rgba(0,229,255,.16);color:#9ef2ff;
-  border:1px solid rgba(0,229,255,.55);border-radius:99px;
-  padding:7px 13px;font-size:12px;font-weight:700;cursor:pointer;
-  touch-action:manipulation;
+  background:rgba(255,255,255,.12);color:var(--xeco-tx,#fff);
+  border:1px solid var(--xeco-border,rgba(255,255,255,.35));border-radius:99px;
+  padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;
 }
-.ai-photo-btn:hover{background:#00e5ff;color:#05141c}
+.ai-photo-btn:hover{background:var(--xeco-accent,#fff);color:var(--xeco-accent-ink,#111)}
 .ai-photo-preview{
-  width:38px;height:38px;border-radius:10px;object-fit:cover;
-  border:1px solid #ff5cc8;display:none;
+  width:40px;height:40px;border-radius:10px;object-fit:cover;
+  border:1px solid var(--xeco-accent,#fff);display:none;
 }
 .ai-photo-preview.show{display:inline-block}
 
-/* Panel lateral: Cambiar stylo */
+/* Panel lateral: Cambiar conjuntos */
 .style-switcher{
-  flex:0 0 184px;
+  flex:0 0 176px;
   display:flex;flex-direction:column;gap:6px;
   padding:10px;border-radius:16px;
-  background:rgba(13,7,24,.92);
-  border:1px solid rgba(139,233,253,.38);
+  background:rgba(10,10,14,.55);
+  border:1px solid var(--xeco-border,rgba(255,255,255,.24));
 }
 .style-switcher-title{
-  font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;
-  color:#8be9fd;margin-bottom:2px;
+  font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;
+  color:var(--xeco-accent,#facc15);margin-bottom:2px;
 }
 .style-opt{
-  background:#1f1138;color:#f5efff;border:1px solid rgba(255,121,198,.45);
-  border-radius:11px;padding:8px 10px;font-size:12px;font-weight:700;
-  text-align:left;cursor:pointer;touch-action:manipulation;transition:.15s;
-  width:100%;
+  background:rgba(255,255,255,.07);color:var(--xeco-tx,#fff);
+  border:1px solid var(--xeco-border,rgba(255,255,255,.22));
+  border-radius:11px;padding:9px 12px;font-size:13.5px;font-weight:700;
+  text-align:left;cursor:pointer;width:100%;
 }
-.style-opt small{display:block;font-size:10.5px;font-weight:500;color:#c4b8e0}
 .style-opt.active{
-  background:linear-gradient(135deg,#ff49ab,#00e5ff);
-  color:#080814;border-color:transparent;box-shadow:0 0 14px rgba(255,73,171,.45);
+  background:var(--xeco-accent,#facc15);
+  color:var(--xeco-accent-ink,#111);
+  border-color:var(--xeco-accent,#facc15);
 }
-.style-opt.active small{color:#080814;font-weight:600}
 
 @media (max-width:640px){
   .ai-hero-card{flex-direction:column;align-items:stretch}
   .style-switcher{flex:none;width:100%}
   .style-switcher-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .style-opt{text-align:center;padding:9px 8px}
 }
 .style-switcher-grid{display:flex;flex-direction:column;gap:6px}
 
 .ai-msgs{
   padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;
   min-height:170px;max-height:320px;border-radius:20px;
-  background:rgba(12,7,23,.88);border:1px solid rgba(139,233,253,.28);
+  background:var(--xeco-panel,rgba(18,18,22,.88));
+  border:1px solid var(--xeco-border,rgba(255,255,255,.2));
 }
 .ai-m{padding:10px 13px;border-radius:15px;font-size:14px;max-width:92%;white-space:pre-line;line-height:1.45}
-.ai-m.bot{background:#1b102e;border:1px solid rgba(255,121,198,.35);color:#f7f4ff;align-self:flex-start}
-.ai-m.usr{background:linear-gradient(135deg,#ff3ea5,#00e5ff);color:#080814;font-weight:700;align-self:flex-end}
+.ai-m.bot{background:rgba(255,255,255,.08);border:1px solid var(--xeco-border,rgba(255,255,255,.22));color:var(--xeco-tx,#fff);align-self:flex-start}
+.ai-m.usr{background:var(--xeco-accent,#facc15);color:var(--xeco-accent-ink,#111);font-weight:700;align-self:flex-end}
 .ai-cta{
-  margin-top:8px;display:inline-block;background:#2ce682;color:#052110;
+  margin-top:8px;display:inline-block;background:#22c55e;color:#052e16;
   border:0;border-radius:99px;padding:7px 14px;font-size:12.5px;font-weight:800;
-  cursor:pointer;box-shadow:0 0 14px rgba(44,230,130,.5);touch-action:manipulation;
+  cursor:pointer;
 }
 
 .ai-q{display:flex;flex-wrap:wrap;gap:6px}
 .ai-chip{
-  background:#1c1030;border:1px solid rgba(255,121,198,.55);color:#f5efff;
+  background:var(--xeco-panel,rgba(24,24,28,.9));
+  border:1px solid var(--xeco-border,rgba(255,255,255,.28));
+  color:var(--xeco-tx,#fff);
   border-radius:99px;padding:8px 13px;font-size:12.5px;cursor:pointer;
-  touch-action:manipulation;
 }
-.ai-chip:hover,.ai-chip:active{background:#ff49ab;color:#0b0514;border-color:#ff49ab;font-weight:700}
+.ai-chip:hover{background:var(--xeco-accent,#facc15);color:var(--xeco-accent-ink,#111);font-weight:700}
 
 .ai-in{
   display:flex;gap:8px;padding:10px 12px;border-radius:16px;
-  background:rgba(20,10,36,.95);border:1px solid rgba(255,121,198,.35);
+  background:var(--xeco-panel,rgba(20,20,24,.95));
+  border:1px solid var(--xeco-border,rgba(255,255,255,.25));
 }
 .ai-in input[type="text"]{
   padding:10px 12px;font-size:15px;border-radius:12px;
-  background:#0b0614;border-color:rgba(139,233,253,.35);color:#fff;flex:1;
+  background:rgba(0,0,0,.35);border-color:var(--xeco-border,rgba(255,255,255,.28));
+  color:var(--xeco-tx,#fff);flex:1;
 }
-.ai-in input[type="text"]:focus{outline:2px solid #00e5ff;border-color:transparent;box-shadow:0 0 12px rgba(0,229,255,.55)}
-.ai-send{background:#ff49ab;color:#0b0514;box-shadow:0 0 14px rgba(255,73,171,.55)}
+.ai-in input[type="text"]:focus{outline:2px solid var(--xeco-accent,#facc15);border-color:transparent}
+.ai-send{background:var(--xeco-accent,#facc15);color:var(--xeco-accent-ink,#111);font-weight:800}
 
 @media (prefers-reduced-motion:reduce){
-  .glow,h1 span,.skull-head,.arm-right,.arm-left,.skull-body,.bullet-fx,.bill-fx{animation:none!important}
+  .glow,h1 span,.xeco-orb{animation:none!important}
   #flo{display:none}
 }
 </style>
@@ -367,7 +371,7 @@ body.ai-active .glow{display:none!important}
     <p class="about-sub">Atención personalizada, degradados limpios, perfilado de barba y cejas, asesoría de estilo y citas de 1 hora todos los días de 6:00 a. m. a 11:00 p. m.</p>
     <div class="entry-actions">
       <button class="btn" id="goReserveBtn" type="button">Reservar una cita</button>
-      <button class="btn-ai-entry" id="openAiFromEntry" type="button">Asesor IA</button>
+      <button class="btn-ai-entry" id="openAiFromEntry" type="button">XECO IA</button>
     </div>
   </section>
 
@@ -380,66 +384,64 @@ body.ai-active .glow{display:none!important}
   <footer>© Sensi Kings · Barbería 100 % · Citas de 1 hora</footer>
 </div>
 
-<button class="ai-btn" id="aiToggle" type="button" aria-expanded="false">Asesor IA</button>
+<button class="ai-btn" id="aiToggle" type="button" aria-expanded="false">XECO IA</button>
 
-<section class="ai-stage" id="aiBox" aria-label="Sala Asesor de estilo Sensi Kings" aria-hidden="true">
+<section class="ai-stage theme-deportivo" id="aiBox" aria-label="Sala XECO IA Barbería Sensi Kings" aria-hidden="true">
+  <canvas id="xecoCanvas"></canvas>
+  <div class="xeco-waves">
+    <div class="xeco-orb o1"></div>
+    <div class="xeco-orb o2"></div>
+  </div>
+
   <header class="ai-top">
-    <div class="ai-brand">SALA IA · <b>SENSI KINGS</b><small>Calavera Humana 3 Stylos · Cejas, Rostro, Piel, Tinte y Ondulación</small></div>
+    <div class="ai-brand">SALA · <b>XECO IA</b><small>Persona IA Real · Urbano, Elegante y Deportivo</small></div>
     <button class="ai-back" id="aiClose" type="button">← Regresar</button>
   </header>
 
   <div class="ai-wrap">
     <div class="ai-hero-card" id="aiHeroCard">
-      <div class="skull-left-box">
-        <div class="skull-stage" id="skullStage" title="Toca la calavera">
-          <svg class="skull-body" id="skullSvg" viewBox="0 0 130 190" role="img" aria-label="Calavera humana de cuerpo completo con pies">
-            <g class="leg-left">
-              <path id="legL" d="M47 124 L43 162" stroke="#1b1228" stroke-width="12" stroke-linecap="round"/>
-              <path id="shoeL" d="M31 163 Q43 158 51 166 Q49 175 30 174 Q25 169 31 163 Z" fill="#f5f2fc" stroke="#140924" stroke-width="2.2"/>
-            </g>
-            <g class="leg-right">
-              <path id="legR" d="M83 124 L87 162" stroke="#1b1228" stroke-width="12" stroke-linecap="round"/>
-              <path id="shoeR" d="M79 166 Q87 158 99 163 Q105 169 100 174 Q81 175 79 166 Z" fill="#f5f2fc" stroke="#140924" stroke-width="2.2"/>
-            </g>
+      <div class="human-left-box">
+        <div class="human-stage" id="humanStage" title="XECO IA">
+          <svg class="human-svg" id="humanSvg" viewBox="0 0 136 202" role="img" aria-label="Persona IA de cuerpo completo">
+            <defs>
+              <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e5b28c"/>
+                <stop offset="100%" stop-color="#c98e65"/>
+              </linearGradient>
+            </defs>
 
-            <g class="arm-left">
-              <path id="armL" d="M34 80 Q15 98 20 121" fill="none" stroke="#f5f2fc" stroke-width="8.5" stroke-linecap="round"/>
-              <path d="M34 80 Q15 98 20 121" fill="none" stroke="#190e2c" stroke-width="2" stroke-linecap="round"/>
-              <ellipse cx="20" cy="124" rx="5.5" ry="6.5" fill="#f5f2fc" stroke="#190e2c" stroke-width="2"/>
-            </g>
-            <g class="arm-right">
-              <path id="armR" d="M96 80 Q115 96 109 119" fill="none" stroke="#f5f2fc" stroke-width="8.5" stroke-linecap="round"/>
-              <path d="M96 80 Q115 96 109 119" fill="none" stroke="#190e2c" stroke-width="2" stroke-linecap="round"/>
-              <ellipse cx="109" cy="122" rx="5.5" ry="6.5" fill="#f5f2fc" stroke="#190e2c" stroke-width="2"/>
-            </g>
+            <path id="legLeft" d="M51 126 L47 172" stroke="#18181b" stroke-width="13" stroke-linecap="round"/>
+            <path id="legRight" d="M85 126 L89 172" stroke="#18181b" stroke-width="13" stroke-linecap="round"/>
+            <path id="footLeft" d="M33 173 Q46 168 54 176 Q51 185 32 184 Q27 179 33 173 Z" fill="#ffffff" stroke="#18181b" stroke-width="2"/>
+            <path id="footRight" d="M82 176 Q90 168 103 173 Q109 179 104 184 Q85 185 82 176 Z" fill="#ffffff" stroke="#18181b" stroke-width="2"/>
 
-            <g id="outfitLayer">
-              <path d="M32 72 L98 72 L94 126 L36 126 Z" fill="#181b22" stroke="#b6ff3c" stroke-width="2.3"/>
-              <path d="M47 100 Q60 107 82 91 Q65 101 50 96 Z" fill="#b6ff3c"/>
-              <path d="M34 74 L38 125 M96 74 L92 125" stroke="#ffffff" stroke-width="2.2" stroke-dasharray="4 3"/>
-            </g>
+            <path id="armLeft" d="M36 79 Q17 101 22 126" fill="none" stroke="url(#skinGrad)" stroke-width="9" stroke-linecap="round"/>
+            <ellipse cx="22" cy="129" rx="5.5" ry="6.5" fill="url(#skinGrad)" stroke="#9e6944" stroke-width="1.4"/>
 
-            <g class="skull-head">
-              <rect x="56" y="56" width="18" height="14" rx="4" fill="#ebe7f5" stroke="#1b102e" stroke-width="2"/>
-              <path d="M35 33 Q35 16 65 16 Q95 16 95 33 Q97 49 86 56 L81 64 L49 64 L44 56 Q33 49 35 33 Z" fill="#f5f2fc" stroke="#190e2c" stroke-width="2.4"/>
-              <circle cx="51" cy="40" r="8" fill="#140924"/>
-              <circle cx="79" cy="40" r="8" fill="#140924"/>
-              <circle cx="50" cy="39" r="2.3" fill="#00e5ff"/>
-              <circle cx="78" cy="39" r="2.3" fill="#ff49ab"/>
-              <path d="M65 43 L61.5 51 L68.5 51 Z" fill="#140924"/>
-              <path d="M51 57 L51 64 M58 57 L58 64 M65 57 L65 64 M72 57 L72 64 M79 57 L79 64" stroke="#190e2c" stroke-width="2"/>
-              <g id="headGearLayer">
-                <path d="M34 26 Q35 10 65 10 Q95 10 96 26 Z" fill="#141820" stroke="#b6ff3c" stroke-width="2"/>
-                <path d="M58 23 Q66 26 84 19 Q70 23 60 20 Z" fill="#b6ff3c"/>
-                <path d="M36 26 L104 28 L96 31 L35 29 Z" fill="#0e1117" stroke="#b6ff3c" stroke-width="1.6"/>
-              </g>
-            </g>
+            <path id="armRight" d="M100 79 Q119 101 114 126" fill="none" stroke="url(#skinGrad)" stroke-width="9" stroke-linecap="round"/>
+            <ellipse cx="114" cy="129" rx="5.5" ry="6.5" fill="url(#skinGrad)" stroke="#9e6944" stroke-width="1.4"/>
+
+            <g id="outfitLayer"></g>
+
+            <rect x="60" y="54" width="16" height="17" rx="5" fill="url(#skinGrad)" stroke="#9e6944" stroke-width="1.3"/>
+            <ellipse cx="68" cy="37" rx="20" ry="23" fill="url(#skinGrad)" stroke="#9e6944" stroke-width="1.5"/>
+
+            <path d="M51 31 Q56 28 62 31" fill="none" stroke="#2c1d14" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M74 31 Q80 28 85 31" fill="none" stroke="#2c1d14" stroke-width="2.2" stroke-linecap="round"/>
+            <ellipse cx="57" cy="36" rx="3.2" ry="2.2" fill="#ffffff"/>
+            <circle cx="57" cy="36" r="1.7" fill="#271810"/>
+            <ellipse cx="79" cy="36" rx="3.2" ry="2.2" fill="#ffffff"/>
+            <circle cx="79" cy="36" r="1.7" fill="#271810"/>
+            <path d="M68 35 L66.5 43 L70 44" fill="none" stroke="#9e6944" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M61 50 Q68 54 75 50" fill="none" stroke="#8a4f38" stroke-width="2" stroke-linecap="round"/>
+
+            <g id="headWearLayer"></g>
           </svg>
         </div>
 
         <div class="ai-hero-txt">
-          <h2>Calavera <span>Barber IA</span></h2>
-          <p id="styleDesc">Stylo 1: Conjunto Nike, gorra Nike y Jordan.</p>
+          <h2><span>XECO IA</span> · Barbería</h2>
+          <p id="conjuntoDesc">Deportivo: Conjunto Nike / Adidas, corte limpio y zapatillas.</p>
           <div class="ai-photo-bar">
             <input type="file" id="facePhotoInput" accept="image/*" style="display:none">
             <button type="button" class="ai-photo-btn" id="facePhotoBtn">📷 Subir foto de rostro</button>
@@ -448,21 +450,12 @@ body.ai-active .glow{display:none!important}
         </div>
       </div>
 
-      <aside class="style-switcher" aria-label="Cambiar stylo de la calavera">
-        <div class="style-switcher-title">Cambiar stylo</div>
+      <aside class="style-switcher" aria-label="Cambiar conjuntos de XECO IA">
+        <div class="style-switcher-title">Cambiar conjuntos</div>
         <div class="style-switcher-grid">
-          <button type="button" class="style-opt active" data-style="1">
-            1. Nike + Jordan
-            <small>Conjunto, gorra y Jordan</small>
-          </button>
-          <button type="button" class="style-opt" data-style="2">
-            2. Elegante
-            <small>Camisero, zapatos y lentes</small>
-          </button>
-          <button type="button" class="style-opt" data-style="3">
-            3. Stetik
-            <small>Baggy, araña y gorra Belé</small>
-          </button>
+          <button type="button" class="style-opt" data-conjunto="urbano">número 1</button>
+          <button type="button" class="style-opt" data-conjunto="elegante">número 2</button>
+          <button type="button" class="style-opt active" data-conjunto="deportivo">número 3</button>
         </div>
       </aside>
     </div>
@@ -470,7 +463,7 @@ body.ai-active .glow{display:none!important}
     <div class="ai-msgs" id="aiMsgs"></div>
     <div class="ai-q" id="aiChips"></div>
     <form class="ai-in" id="aiForm">
-      <input id="aiInput" type="text" placeholder="Escribe lo que buscas (ej. solo cejas, fade, tinte, precios)..." autocomplete="off">
+      <input id="aiInput" type="text" placeholder="Escribe lo que buscas (ej. solo cejas, fade, barba, precios)..." autocomplete="off">
       <button class="btn s ai-send" type="submit">Enviar</button>
     </form>
   </div>
@@ -611,8 +604,9 @@ async function loadSales(){
   render();
 }
 function csv(name,rows){
-  const t=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\n");
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+t],{type:"text/csv"}));a.download=name;a.click();
+  const t=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("
+");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+t],{type:"text/csv"}));a.download=name;a.click();
 }
 async function cancelB(id){
   if(!confirm("¿Cancelar esta cita?"))return;
@@ -681,14 +675,14 @@ $("goReserveBtn").addEventListener("click",()=>{
 
 render();
 
-/* ===== Sala independiente del Asesor IA (Calavera Humana + 3 Stylos + Respuestas Precisas) ===== */
+/* ===== XECO IA (Persona IA Real + 3 Conjuntos: número 1, número 2, número 3 + Audio por Conjunto + Partículas en Movimiento) ===== */
 (function(){
   const box=$("aiBox"),btn=$("aiToggle"),entryAiBtn=$("openAiFromEntry"),closeBtn=$("aiClose");
   const msgs=$("aiMsgs"),chips=$("aiChips"),form=$("aiForm"),inp=$("aiInput");
-  const skullStage=$("skullStage"),heroCard=$("aiHeroCard");
-  const outfitLayer=$("outfitLayer"),headGearLayer=$("headGearLayer"),styleDesc=$("styleDesc");
-  const legL=$("legL"),legR=$("legR"),shoeL=$("shoeL"),shoeR=$("shoeR");
+  const outfitLayer=$("outfitLayer"),headWearLayer=$("headWearLayer"),conjuntoDesc=$("conjuntoDesc");
+  const legLeft=$("legLeft"),legRight=$("legRight"),footLeft=$("footLeft"),footRight=$("footRight");
   const photoInput=$("facePhotoInput"),photoBtn=$("facePhotoBtn"),photoPreview=$("facePhotoPreview");
+  const xCanvas=$("xecoCanvas"),xCtx=xCanvas.getContext("2d");
 
   const HOME_CHIPS=["Solo cejas","Corte degradado","Corte + barba","Precios","📷 Subir foto","Asesoría completa"];
   const FACES=["Ovalado","Redondo","Cuadrado","Alargado","Diamante"];
@@ -697,73 +691,166 @@ render();
   const STYLES=["Sin tinte / Natural","Rubio platinado","Tinte fantasía / Color","Ondulación / Permanentes"];
 
   const quiz={active:false,step:0,face:"",skin:"",brow:"",style:""};
+  let currentConjunto="deportivo";
+  let xW=0,xH=0,xParticles=[],xRaf=0;
+  const CONJUNTO_AUDIOS = {
+    urbano: new Audio("conjunto-astetik-desde-4s.mp3"),
+    deportivo: new Audio("conjunto-desde-4m40s.mp3"),
+    elegante: new Audio("UB40 - Red Red Wine (Official Video HD Remastered).mp3")
+  };
 
-  function applyOutfitStyle(n){
-    const k=String(n||"1");
-    document.querySelectorAll(".style-opt").forEach(b=>b.classList.toggle("active",b.dataset.style===k));
+  Object.values(CONJUNTO_AUDIOS).forEach(aud => {
+    aud.preload = "auto";
+    aud.loop = false;
+  });
 
-    if(k==="2"){
-      if(styleDesc)styleDesc.textContent="Stylo 2: Camisero elegante, zapatos de vestir y lentes.";
-      if(legL){legL.setAttribute("stroke","#1e293b");legL.setAttribute("stroke-width","12");}
-      if(legR){legR.setAttribute("stroke","#1e293b");legR.setAttribute("stroke-width","12");}
-      if(shoeL){shoeL.setAttribute("fill","#231712");shoeL.setAttribute("stroke","#d4af37");}
-      if(shoeR){shoeR.setAttribute("fill","#231712");shoeR.setAttribute("stroke","#d4af37");}
+  function stopConjuntoAudio(){
+    Object.values(CONJUNTO_AUDIOS).forEach(aud => {
+      try{
+        aud.pause();
+        aud.currentTime = 0;
+      }catch(e){}
+    });
+  }
+
+  function playConjuntoAudio(tipo){
+    const key = (tipo === "urbano" || tipo === "elegante" || tipo === "deportivo") ? tipo : "deportivo";
+    stopConjuntoAudio();
+    const target = CONJUNTO_AUDIOS[key];
+    if(!target) return;
+    target.currentTime = 0;
+    const pr = target.play();
+    if(pr && typeof pr.catch === "function"){
+      pr.catch(() => {});
+    }
+  }
+
+  const PALETTES={
+    deportivo:{c1:"#ffffff",c2:"#a1a1aa",c3:"#27272a"},
+    elegante:{c1:"#fffaf0",c2:"#d6b48c",c3:"#6e472b"},
+    urbano:{c1:"#facc15",c2:"#94a3b8",c3:"#e2e8f0"}
+  };
+
+  function initXecoParticles(){
+    xW=xCanvas.width=innerWidth||360;
+    xH=xCanvas.height=innerHeight||640;
+    const count=Math.min(72,Math.max(32,Math.floor((xW*xH)/13500)));
+    xParticles=[];
+    for(let i=0;i<count;i++){
+      xParticles.push({
+        x:Math.random()*xW,
+        y:Math.random()*xH,
+        r:1.4+Math.random()*3,
+        vx:(Math.random()-.5)*.85,
+        vy:-.35-Math.random()*.85,
+        phase:Math.random()*Math.PI*2,
+        tone:i%3
+      });
+    }
+  }
+
+  function renderXecoParticles(){
+    if(!box.classList.contains("open"))return;
+    if(xCanvas.width!==innerWidth||xCanvas.height!==innerHeight){
+      initXecoParticles();
+    }
+    xCtx.clearRect(0,0,xW,xH);
+    const pal=PALETTES[currentConjunto]||PALETTES.deportivo;
+    for(const p of xParticles){
+      p.phase+=0.025;
+      p.x+=p.vx+Math.sin(p.phase)*0.45;
+      p.y+=p.vy;
+      if(p.y<-12){p.y=xH+12;p.x=Math.random()*xW}
+      if(p.x<-12)p.x=xW+12;
+      if(p.x>xW+12)p.x=-12;
+
+      const col=p.tone===0?pal.c1:p.tone===1?pal.c2:pal.c3;
+      xCtx.save();
+      xCtx.globalAlpha=0.35+0.45*Math.abs(Math.sin(p.phase));
+      xCtx.fillStyle=col;
+      xCtx.shadowColor=col;
+      xCtx.shadowBlur=10;
+      xCtx.beginPath();
+      xCtx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      xCtx.fill();
+      xCtx.restore();
+    }
+    xRaf=requestAnimationFrame(renderXecoParticles);
+  }
+
+  function applyConjunto(tipo,withSound){
+    const k=tipo==="urbano"||tipo==="elegante"||tipo==="deportivo"?tipo:"deportivo";
+    currentConjunto=k;
+
+    box.classList.remove("theme-urbano","theme-elegante","theme-deportivo");
+    box.classList.add("theme-"+k);
+
+    document.querySelectorAll(".style-opt").forEach(b=>{
+      b.classList.toggle("active",b.dataset.conjunto===k);
+    });
+
+    if(k==="urbano"){
+      if(conjuntoDesc)conjuntoDesc.textContent="Urbano: Pantalón baggy, polo a tu gusto y estilo callejero.";
+      if(legLeft){legLeft.setAttribute("stroke","#64748b");legLeft.setAttribute("stroke-width","17");}
+      if(legRight){legRight.setAttribute("stroke","#64748b");legRight.setAttribute("stroke-width","17");}
+      if(footLeft){footLeft.setAttribute("fill","#facc15");footLeft.setAttribute("stroke","#1e293b");}
+      if(footRight){footRight.setAttribute("fill","#facc15");footRight.setAttribute("stroke","#1e293b");}
       if(outfitLayer){
         outfitLayer.innerHTML=`
-          <path d="M33 72 L97 72 L93 126 L37 126 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.2"/>
-          <path d="M56 72 L65 86 L74 72" fill="none" stroke="#334155" stroke-width="2"/>
-          <polygon points="65,86 61,106 65,122 69,106" fill="#be123c"/>
-          <circle cx="65" cy="96" r="1.4" fill="#e2e8f0"/><circle cx="65" cy="108" r="1.4" fill="#e2e8f0"/>
+          <path d="M29 70 L107 70 L102 128 L34 128 Z" fill="#334155" stroke="#facc15" stroke-width="2.2"/>
+          <path d="M53 96 L68 85 L83 96 L68 109 Z" fill="none" stroke="#facc15" stroke-width="2.2"/>
+          <circle cx="68" cy="97" r="3" fill="#facc15"/>
         `;
       }
-      if(headGearLayer){
-        headGearLayer.innerHTML=`
-          <rect x="41" y="34" width="19" height="11" rx="3" fill="rgba(0,229,255,.16)" stroke="#ffd166" stroke-width="2"/>
-          <rect x="70" y="34" width="19" height="11" rx="3" fill="rgba(0,229,255,.16)" stroke="#ffd166" stroke-width="2"/>
-          <path d="M60 39 L70 39 M36 37 L41 38 M89 38 L94 37" stroke="#ffd166" stroke-width="2" stroke-linecap="round"/>
+      if(headWearLayer){
+        headWearLayer.innerHTML=`
+          <path d="M48 26 Q48 11 68 11 Q88 11 88 26 Z" fill="#1e293b"/>
+          <path d="M49 25 L96 27 L89 30 L49 28 Z" fill="#facc15"/>
         `;
       }
-    }else if(k==="3"){
-      if(styleDesc)styleDesc.textContent="Stylo 3: Pantalón baggy, polo de araña y gorra urbana estilo Belé.";
-      if(legL){legL.setAttribute("stroke","#2c3e55");legL.setAttribute("stroke-width","16");}
-      if(legR){legR.setAttribute("stroke","#2c3e55");legR.setAttribute("stroke-width","16");}
-      if(shoeL){shoeL.setAttribute("fill","#e2e8f0");shoeL.setAttribute("stroke","#ff49ab");}
-      if(shoeR){shoeR.setAttribute("fill","#e2e8f0");shoeR.setAttribute("stroke","#ff49ab");}
+    }else if(k==="elegante"){
+      if(conjuntoDesc)conjuntoDesc.textContent="Elegante: Camisa de vestir, pantalón formal y zapatos.";
+      if(legLeft){legLeft.setAttribute("stroke","#3b2314");legLeft.setAttribute("stroke-width","13");}
+      if(legRight){legRight.setAttribute("stroke","#3b2314");legRight.setAttribute("stroke-width","13");}
+      if(footLeft){footLeft.setAttribute("fill","#2c180e");footLeft.setAttribute("stroke","#fffaf0");}
+      if(footRight){footRight.setAttribute("fill","#2c180e");footRight.setAttribute("stroke","#fffaf0");}
       if(outfitLayer){
         outfitLayer.innerHTML=`
-          <path d="M29 72 L101 72 L97 127 L33 127 Z" fill="#130d24" stroke="#ff49ab" stroke-width="2.2"/>
-          <circle cx="65" cy="97" r="4" fill="#ff49ab"/>
-          <path d="M65 97 L53 86 M65 97 L77 86 M65 97 L50 97 M65 97 L80 97 M65 97 L54 109 M65 97 L76 109" stroke="#ff49ab" stroke-width="2" stroke-linecap="round"/>
+          <path d="M35 70 L101 70 L97 127 L39 127 Z" fill="#fffaf0" stroke="#d6b48c" stroke-width="2"/>
+          <path d="M59 70 L68 84 L77 70" fill="none" stroke="#5c3a21" stroke-width="2"/>
+          <polygon points="68,84 64,104 68,121 72,104" fill="#5c3a21"/>
         `;
       }
-      if(headGearLayer){
-        headGearLayer.innerHTML=`
-          <path d="M33 27 Q35 9 65 9 Q95 9 97 27 Z" fill="#18122b" stroke="#00e5ff" stroke-width="2"/>
-          <path d="M35 27 L98 25 L92 30 L35 30 Z" fill="#231942" stroke="#00e5ff" stroke-width="1.6"/>
-          <path d="M57 18 L65 13 L73 18 L65 23 Z" fill="none" stroke="#ff49ab" stroke-width="1.8"/>
+      if(headWearLayer){
+        headWearLayer.innerHTML=`
+          <path d="M48 27 Q48 10 68 10 Q88 10 88 27 Q82 21 68 21 Q54 21 48 27 Z" fill="#3b2314"/>
+          <rect x="52" y="33" width="12" height="8" rx="2" fill="none" stroke="#fffaf0" stroke-width="1.6"/>
+          <rect x="72" y="33" width="12" height="8" rx="2" fill="none" stroke="#fffaf0" stroke-width="1.6"/>
+          <line x1="64" y1="37" x2="72" y2="37" stroke="#fffaf0" stroke-width="1.6"/>
         `;
       }
     }else{
-      if(styleDesc)styleDesc.textContent="Stylo 1: Conjunto Nike, gorra Nike y Jordan.";
-      if(legL){legL.setAttribute("stroke","#1b1228");legL.setAttribute("stroke-width","12");}
-      if(legR){legR.setAttribute("stroke","#1b1228");legR.setAttribute("stroke-width","12");}
-      if(shoeL){shoeL.setAttribute("fill","#f5f2fc");shoeL.setAttribute("stroke","#ff3b30");}
-      if(shoeR){shoeR.setAttribute("fill","#f5f2fc");shoeR.setAttribute("stroke","#ff3b30");}
+      if(conjuntoDesc)conjuntoDesc.textContent="Deportivo: Conjunto Nike / Adidas, corte limpio y zapatillas.";
+      if(legLeft){legLeft.setAttribute("stroke","#111111");legLeft.setAttribute("stroke-width","13");}
+      if(legRight){legRight.setAttribute("stroke","#111111");legRight.setAttribute("stroke-width","13");}
+      if(footLeft){footLeft.setAttribute("fill","#ffffff");footLeft.setAttribute("stroke","#111111");}
+      if(footRight){footRight.setAttribute("fill","#ffffff");footRight.setAttribute("stroke","#111111");}
       if(outfitLayer){
         outfitLayer.innerHTML=`
-          <path d="M32 72 L98 72 L94 126 L36 126 Z" fill="#181b22" stroke="#b6ff3c" stroke-width="2.3"/>
-          <path d="M47 100 Q60 107 82 91 Q65 101 50 96 Z" fill="#b6ff3c"/>
-          <path d="M34 74 L38 125 M96 74 L92 125" stroke="#ffffff" stroke-width="2.2" stroke-dasharray="4 3"/>
+          <path d="M34 70 L102 70 L98 127 L38 127 Z" fill="#141416" stroke="#ffffff" stroke-width="2"/>
+          <path d="M36 73 L40 126 M100 73 L96 126" stroke="#ffffff" stroke-width="2.2"/>
+          <path d="M51 99 Q64 105 86 90 Q68 99 54 95 Z" fill="#ffffff"/>
         `;
       }
-      if(headGearLayer){
-        headGearLayer.innerHTML=`
-          <path d="M34 26 Q35 10 65 10 Q95 10 96 26 Z" fill="#141820" stroke="#b6ff3c" stroke-width="2"/>
-          <path d="M58 23 Q66 26 84 19 Q70 23 60 20 Z" fill="#b6ff3c"/>
-          <path d="M36 26 L104 28 L96 31 L35 29 Z" fill="#0e1117" stroke="#b6ff3c" stroke-width="1.6"/>
+      if(headWearLayer){
+        headWearLayer.innerHTML=`
+          <path d="M48 27 Q48 10 68 10 Q88 10 88 27 Q82 21 68 21 Q54 21 48 27 Z" fill="#18181b"/>
+          <path d="M62 17 Q69 20 82 15 Q72 18 64 15 Z" fill="#ffffff"/>
         `;
       }
     }
+
+    if(withSound)playConjuntoAudio(k);
   }
 
   function openRoom(){
@@ -771,81 +858,20 @@ render();
     box.setAttribute("aria-hidden","false");
     document.body.classList.add("ai-active");
     btn.setAttribute("aria-expanded","true");
+    initXecoParticles();
+    cancelAnimationFrame(xRaf);
+    xRaf=requestAnimationFrame(renderXecoParticles);
     box.scrollTop=0;
     window.scrollTo(0,0);
     setTimeout(()=>inp.focus(),60);
   }
   function closeRoom(){
+    stopConjuntoAudio();
+    cancelAnimationFrame(xRaf);
     box.classList.remove("open");
     box.setAttribute("aria-hidden","true");
     document.body.classList.remove("ai-active");
     btn.setAttribute("aria-expanded","false");
-  }
-
-  function clearAnim(cls){
-    if(!skullStage)return;
-    skullStage.classList.remove("touching-face","shooting-bullets","pulling-cash");
-    void skullStage.offsetWidth;
-    if(cls)skullStage.classList.add(cls);
-  }
-
-  function triggerFaceTouch(){
-    clearAnim("touching-face");
-    clearTimeout(triggerFaceTouch._t);
-    triggerFaceTouch._t=setTimeout(()=>skullStage?.classList.remove("touching-face"),2000);
-  }
-
-  function triggerBullets(){
-    if(!skullStage||!heroCard)return;
-    clearAnim("shooting-bullets");
-    clearTimeout(triggerBullets._t);
-    triggerBullets._t=setTimeout(()=>skullStage.classList.remove("shooting-bullets"),950);
-
-    const cardRect=heroCard.getBoundingClientRect();
-    const maxDx=Math.max(140,cardRect.width-130);
-    for(let i=0;i<7;i++){
-      setTimeout(()=>{
-        const b=document.createElement("span");
-        b.className="bullet-fx";
-        const dy=((Math.random()-.5)*46).toFixed(0)+"px";
-        const ang=((Math.random()-.5)*14).toFixed(1)+"deg";
-        b.style.setProperty("--dx",maxDx+"px");
-        b.style.setProperty("--dy",dy);
-        b.style.setProperty("--ang",ang);
-        b.style.setProperty("--dur",(0.55+Math.random()*0.25).toFixed(2)+"s");
-        heroCard.appendChild(b);
-        b.addEventListener("animationend",()=>b.remove());
-      },i*110);
-    }
-  }
-
-  function triggerPocketCash(){
-    if(!skullStage||!heroCard)return;
-    clearAnim("pulling-cash");
-    clearTimeout(triggerPocketCash._t);
-    triggerPocketCash._t=setTimeout(()=>skullStage.classList.remove("pulling-cash"),1750);
-
-    const origins=[
-      {bx:38,by:96,bdx:-38,bdy:-58,brot:-26},
-      {bx:72,by:96,bdx:68,bdy:-64,brot:24},
-      {bx:44,by:102,bdx:-18,bdy:-72,brot:-14},
-      {bx:66,by:102,bdx:92,bdy:-48,brot:34}
-    ];
-    origins.forEach((o,idx)=>{
-      setTimeout(()=>{
-        const bill=document.createElement("span");
-        bill.className="bill-fx";
-        bill.textContent="S/";
-        bill.style.setProperty("--bx",o.bx+"px");
-        bill.style.setProperty("--by",o.by+"px");
-        bill.style.setProperty("--bdx",o.bdx+"px");
-        bill.style.setProperty("--bdy",o.bdy+"px");
-        bill.style.setProperty("--brot",o.brot+"deg");
-        bill.style.setProperty("--bdur",(0.85+Math.random()*0.25).toFixed(2)+"s");
-        heroCard.appendChild(bill);
-        bill.addEventListener("animationend",()=>bill.remove());
-      },idx*115);
-    });
   }
 
   function setChips(list){
@@ -862,14 +888,11 @@ render();
       b.className="ai-cta";
       b.textContent="Reservar "+SV[ctaSvcIdx][0]+" (S/ "+SV[ctaSvcIdx][1]+")";
       b.addEventListener("click",()=>{
-        triggerPocketCash();
         S.svc=ctaSvcIdx;
         if(user)tab="res";
         render();
-        setTimeout(()=>{
-          closeRoom();
-          $("app").scrollIntoView({behavior:"smooth"});
-        },420);
+        closeRoom();
+        $("app").scrollIntoView({behavior:"smooth"});
       });
       d.appendChild(document.createElement("br"));
       d.appendChild(b);
@@ -918,8 +941,12 @@ render();
         quiz.skin=skinGuess.toLowerCase();
         quiz.step=3;
 
-        triggerFaceTouch();
-        addMsg("📷 Foto analizada:\n• Forma de rostro estimada: "+detected+"\n• Tipo de piel estimado: "+skinGuess+"\n• Definición de bordes: "+(avgEdge>18?"marcada":"suave")+"\n\n¿Cómo son tus cejas?","bot");
+        addMsg("📷 Foto analizada:
+• Forma de rostro estimada: "+detected+"
+• Tipo de piel estimado: "+skinGuess+"
+• Definición de bordes: "+(avgEdge>18?"marcada":"suave")+"
+
+¿Cómo son tus cejas?","bot");
         setChips(BROWS);
       };
       img.src=dataUrl;
@@ -929,7 +956,6 @@ render();
 
   function startQuiz(){
     quiz.active=true;quiz.step=1;quiz.face="";quiz.skin="";quiz.brow="";quiz.style="";
-    triggerFaceTouch();
     addMsg("Empecemos paso a paso. ¿Qué forma tiene tu rostro?","bot");
     setChips(FACES);
   }
@@ -987,13 +1013,21 @@ render();
 
     quiz.active=false;quiz.step=0;
     addMsg(
-      "✨ Asesoría lista:\n\n"+
-      "• Rostro: "+f.charAt(0).toUpperCase()+f.slice(1)+"\n"+
-      "• Corte ideal: "+corte+"\n"+
-      "• Motivo: "+motivo+"\n"+
-      "• Cejas: "+cejas+"\n"+
-      "• Tinte: "+tinte+"\n"+
-      "• Ondulación: "+ondulacion+"\n"+
+      "✨ Asesoría XECO IA lista:
+
+"+
+      "• Rostro: "+f.charAt(0).toUpperCase()+f.slice(1)+"
+"+
+      "• Corte ideal: "+corte+"
+"+
+      "• Motivo: "+motivo+"
+"+
+      "• Cejas: "+cejas+"
+"+
+      "• Tinte: "+tinte+"
+"+
+      "• Ondulación: "+ondulacion+"
+"+
       "• Servicio sugerido: "+SV[svcIdx][0]+" (S/ "+SV[svcIdx][1]+")",
       "bot",
       svcIdx
@@ -1015,12 +1049,12 @@ render();
     }
 
     if(quiz.active && quiz.step===1){
-      quiz.face=s;quiz.step=2;triggerFaceTouch();
+      quiz.face=s;quiz.step=2;
       addMsg("Anotado ("+raw+"). ¿Qué tipo de piel tienes?","bot");
       setChips(SKINS);return;
     }
     if(quiz.active && quiz.step===2){
-      quiz.skin=s;quiz.step=3;triggerFaceTouch();
+      quiz.skin=s;quiz.step=3;
       addMsg("Perfecto. ¿Cómo son tus cejas?","bot");
       setChips(BROWS);return;
     }
@@ -1034,7 +1068,6 @@ render();
     }
 
     if(s.includes("foto")){
-      triggerFaceTouch();
       photoInput.click();
       return;
     }
@@ -1050,7 +1083,10 @@ render();
     }
     if(asksBeard && !asksCut && !asksFull){
       if(asksBrow){
-        addMsg("Si buscas barba y cejas, tenemos:\n• Solo barba: S/ 12\n• Perfilado de cejas: S/ 5\n• Servicio completo (corte + barba + cejas): S/ 35","bot",3);
+        addMsg("Si buscas barba y cejas, tenemos:
+• Solo barba: S/ 12
+• Perfilado de cejas: S/ 5
+• Servicio completo (corte + barba + cejas): S/ 35","bot",3);
       }else{
         addMsg("Solo barba cuesta S/ 12 (y corte + barba cuesta S/ 30).","bot",3);
       }
@@ -1075,17 +1111,17 @@ render();
       startQuiz();return;
     }
     if(s.includes("precio")||s.includes("costo")||s.includes("cuanto")||s.includes("cuánto")){
-      triggerBullets();
-      addMsg("Lista de precios de Barbería Sensi King:\n"+SV.map(x=>"• "+x[0]+": S/ "+x[1]).join("\n")+"\n\nCitas de 1 hora.","bot");
+      addMsg("Lista de precios de Barbería Sensi King:
+"+SV.map(x=>"• "+x[0]+": S/ "+x[1]).join("
+")+"
+
+Citas de 1 hora.","bot");
       setChips(HOME_CHIPS);return;
     }
     if(s.includes("comprar")||s.includes("reservar")||s.includes("cita")){
-      triggerPocketCash();
       if(user){tab="res";render();}
-      setTimeout(()=>{
-        closeRoom();
-        $("app").scrollIntoView({behavior:"smooth"});
-      },420);
+      closeRoom();
+      $("app").scrollIntoView({behavior:"smooth"});
       return;
     }
     if(s.includes("hora")||s.includes("abierto")){
@@ -1093,21 +1129,19 @@ render();
       setChips(HOME_CHIPS);return;
     }
 
-    addMsg("Dime exactamente qué buscas —por ejemplo: «solo cejas», «fade», «barba», «precios»— o elige «Asesoría completa» para evaluar rostro, piel, cejas, tinte y ondulación.","bot");
+    addMsg("Soy XECO IA. Dime qué buscas —por ejemplo: «solo cejas», «fade», «barba», «precios»— o elige «Asesoría completa» para evaluar rostro, piel, cejas, tinte y ondulación.","bot");
     setChips(HOME_CHIPS);
   }
 
-  addMsg("¡Qué tal! Soy la Calavera Barber IA de Barbería Sensi King. Cambia el stylo al costado, sube una foto o dime directo qué necesitas.","bot");
+  addMsg("¡Qué tal! Soy XECO IA de Barbería Sensi King. Cambia el conjunto al costado (número 1, número 2 o número 3), sube una foto o dime directo qué necesitas.","bot");
   setChips(HOME_CHIPS);
 
   document.querySelectorAll(".style-opt").forEach(btnOpt=>{
     btnOpt.addEventListener("click",()=>{
-      applyOutfitStyle(btnOpt.dataset.style);
-      triggerFaceTouch();
+      applyConjunto(btnOpt.dataset.conjunto,true);
     });
   });
 
-  skullStage.addEventListener("click",triggerFaceTouch);
   photoBtn.addEventListener("click",()=>photoInput.click());
   photoInput.addEventListener("change",e=>{
     const f=e.target.files&&e.target.files[0];
@@ -1119,10 +1153,10 @@ render();
   btn.addEventListener("click",openRoom);
   entryAiBtn.addEventListener("click",openRoom);
   closeBtn.addEventListener("click",closeRoom);
-  applyOutfitStyle("1");
+  applyConjunto("deportivo",false);
 })();
 
-/* ===== Partículas ===== */
+/* ===== Partículas página principal ===== */
 (function(){
   const c=$("fx"),x=c.getContext("2d"),still=matchMedia("(prefers-reduced-motion: reduce)").matches;
   let W,H,P=[];
