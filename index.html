@@ -264,20 +264,13 @@ body.ai-active .glow{display:none!important}
 .ai-hero-txt h2{margin:0 0 4px;font-size:18px;color:var(--xeco-tx,#fff)}
 .ai-hero-txt h2 span{color:var(--xeco-accent,#facc15)}
 .ai-hero-txt p{margin:0 0 10px;font-size:13px;color:var(--xeco-mut,#cbd5e1)}
-.mini-player{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:9px 12px;border-radius:16px;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px)}
-.mini-play{flex:0 0 auto;width:38px;height:38px;border:0;border-radius:50%;background:var(--xeco-accent,#facc15);color:#111;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 0 16px color-mix(in srgb,var(--xeco-accent,#facc15) 55%,transparent);transition:transform .15s ease}
-.mini-play:active{transform:scale(.92)}
-.mini-meta{display:flex;flex-direction:column;min-width:0;line-height:1.25}
-.mini-meta b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mini-meta span{font-size:11px;color:var(--xeco-mut,#cbd5e1)}
-.mini-waves{flex:1;display:flex;align-items:center;gap:3px;height:28px;min-width:70px}
-.mini-waves i{display:block;flex:1;border-radius:99px;background:var(--xeco-accent,#facc15);height:22%;opacity:.85;transform-origin:center;transition:height .2s ease}
-.mini-waves.playing i{animation:miniWave 1s ease-in-out infinite alternate}
-.mini-waves.playing i:nth-child(3n){animation-delay:.15s}.mini-waves.playing i:nth-child(3n+1){animation-delay:.3s}.mini-waves.playing i:nth-child(4n){animation-delay:.45s}.mini-waves.playing i:nth-child(5n){animation-delay:.6s}
-@keyframes miniWave{from{height:18%}to{height:100%}}
-.mini-progress{flex:0 0 52px;height:4px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
-.mini-progress i{display:block;height:100%;width:0%;background:var(--xeco-accent,#facc15);border-radius:99px;transition:width .3s linear}
-@media(max-width:520px){.mini-waves{min-width:52px}.mini-progress{display:none}}
+/* Reproductor circular que gira en ondas — solo el reproductor */
+.spin-player{position:relative;width:150px;height:150px;margin:0 auto 12px;cursor:pointer}
+.spin-disc{position:absolute;inset:0;border-radius:50%;background:#050607;border:2px solid rgba(45,212,191,.6);box-shadow:0 0 0 1px rgba(45,212,191,.2),0 8px 24px rgba(0,0,0,.45);overflow:hidden;animation:spinDisc 6s linear infinite;animation-play-state:paused}
+.spin-disc.playing{animation-play-state:running;box-shadow:0 0 0 1px rgba(45,212,191,.5),0 0 28px rgba(45,212,191,.45),0 8px 24px rgba(0,0,0,.45)}
+.spin-disc span{position:absolute;left:50%;top:50%;width:5px;height:var(--h);margin:-2px 0 0 -2px;border-radius:99px;background:hsl(var(--c),95%,55%);transform:rotate(var(--a)) translateY(-58px)}
+@keyframes spinDisc{to{transform:rotate(360deg)}}
+.spin-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
 .ai-photo-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .ai-photo-btn{
   background:rgba(255,255,255,.12);color:var(--xeco-tx,#fff);
@@ -525,67 +518,6 @@ body[data-conjunto] .btn.o{color:var(--tx)!important}
 .btn,.tab,.hr,.ai-chip,.style-opt,.ai-btn,.ai-back,.btn-ai-entry{transition:transform .15s ease,box-shadow .25s ease,filter .2s ease,background .2s ease}
 .btn:active,.tab:active,.hr:active,.ai-chip:active,.style-opt:active,.ai-btn:active,.ai-back:active,.btn-ai-entry:active{transform:scale(.96);filter:brightness(1.15);box-shadow:0 0 0 3px color-mix(in srgb,var(--g) 35%,transparent),0 0 22px var(--g),0 0 44px color-mix(in srgb,var(--g) 55%,transparent)}
 .btn.o:active,.ai-back:active{box-shadow:0 0 0 3px rgba(255,255,255,.22),0 0 18px rgba(255,255,255,.35),0 0 32px rgba(255,255,255,.15)}
-
-/* ===== LUCES EN LOS BORDES (sin línea en el medio) ===== */
-@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
-body[data-conjunto="urbano"]{--luz1:#facc15;--luz2:#ef4444}
-body[data-conjunto="elegante"]{--luz1:#e8c07a;--luz2:#fff6e0}
-body[data-conjunto="deportivo"]{--luz1:#22d3ee;--luz2:#ffffff}
-body{--luz1:#22d3ee;--luz2:#ffffff}
-/* Cuadros con luz: todos menos botones. Los botones NO llevan este efecto. */
-body.luces-activas .card,
-body.luces-activas .ai-hero-card,
-body.luces-activas .ai-msgs,
-body.luces-activas .sala-privada-card,
-body.luces-activas .sala-privada,
-body.luces-activas .preg-box,
-body.luces-activas .style-switcher,
-body.luces-activas .human-stage,
-body.luces-activas .mini-player,
-body.luces-activas .ai-in,
-body.luces-activas .ai-q{position:relative;isolation:isolate}
-body.luces-activas .card::before,
-body.luces-activas .ai-hero-card::before,
-body.luces-activas .ai-msgs::before,
-body.luces-activas .sala-privada-card::before,
-body.luces-activas .sala-privada::before,
-body.luces-activas .preg-box::before,
-body.luces-activas .style-switcher::before,
-body.luces-activas .human-stage::before,
-body.luces-activas .mini-player::before,
-body.luces-activas .ai-in::before,
-body.luces-activas .ai-q::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--ang),transparent 0deg,var(--luz1) 60deg,var(--luz2) 130deg,transparent 200deg,var(--luz1) 300deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:girarLuz 3.2s linear infinite;pointer-events:none;z-index:3}
-/* Música en pausa: luces lentas, tenues, bajo brillo */
-body.luces-activas.musica-pausada .card::before,
-body.luces-activas.musica-pausada .ai-hero-card::before,
-body.luces-activas.musica-pausada .ai-msgs::before,
-body.luces-activas.musica-pausada .sala-privada-card::before,
-body.luces-activas.musica-pausada .sala-privada::before,
-body.luces-activas.musica-pausada .preg-box::before,
-body.luces-activas.musica-pausada .style-switcher::before,
-body.luces-activas.musica-pausada .human-stage::before,
-body.luces-activas.musica-pausada .mini-player::before,
-body.luces-activas.musica-pausada .ai-in::before,
-body.luces-activas.musica-pausada .ai-q::before{animation-duration:9s;opacity:.35;filter:brightness(.55) saturate(.6)}
-/* Música sonando: brillo y color al máximo */
-body.luces-activas.musica-activa .card::before,
-body.luces-activas.musica-activa .ai-hero-card::before,
-body.luces-activas.musica-activa .ai-msgs::before,
-body.luces-activas.musica-activa .sala-privada-card::before,
-body.luces-activas.musica-activa .sala-privada::before,
-body.luces-activas.musica-activa .preg-box::before,
-body.luces-activas.musica-activa .style-switcher::before,
-body.luces-activas.musica-activa .human-stage::before,
-body.luces-activas.musica-activa .mini-player::before,
-body.luces-activas.musica-activa .ai-in::before,
-body.luces-activas.musica-activa .ai-q::before{animation-duration:3.2s;opacity:1;filter:brightness(1.15) saturate(1.25)}
-@keyframes girarLuz{to{--ang:360deg}}
-/* El mini reproductor nunca deja escapar brillo hacia el medio del chat */
-.mini-player{overflow:hidden}
-/* Efecto 3+2 en el mini reproductor: late suave, sin línea que cruce */
-.mini-player{animation:latidoMini 2.2s ease-in-out infinite}
-@keyframes latidoMini{0%,100%{transform:scale(1)}50%{transform:scale(1.015)}}
-
 </style>
 </head>
 <body>
@@ -638,7 +570,7 @@ body.luces-activas.musica-activa .ai-q::before{animation-duration:3.2s;opacity:1
 
 <button class="ai-btn" id="aiToggle" type="button" aria-expanded="false" hidden>XECO IA</button>
 
-<section class="ai-stage theme-deportivo" id="aiBox" aria-label="Sala XECO IA" aria-hidden="true">
+<section class="ai-stage theme-deportivo" id="aiBox" aria-label="Sala XECO IA Barbería Sensi King" aria-hidden="true">
   <canvas id="xecoCanvas"></canvas>
   <div class="xeco-waves">
     <div class="xeco-orb o1"></div>
@@ -646,7 +578,7 @@ body.luces-activas.musica-activa .ai-q::before{animation-duration:3.2s;opacity:1
   </div>
 
   <header class="ai-top">
-    <div class="ai-brand">SALA · <b>XECO IA</b><small>Conjuntos 1, 2 y 3</small></div>
+    <div class="ai-brand">SALA · <b>XECO IA</b><small>Barbería Sensi King · Conjuntos 1, 2 y 3</small></div>
     <div style="display:flex;gap:8px"><button class="ai-back" id="aiMute" type="button">🔊 Música</button><button class="ai-back" id="aiClose" type="button">← Volver</button></div>
   </header>
 
@@ -658,12 +590,10 @@ body.luces-activas.musica-activa .ai-q::before{animation-duration:3.2s;opacity:1
         </div>
 
         <div class="ai-hero-txt">
-          <h2><span>XECO IA</span></h2>
-          <div class="mini-player" id="miniPlayer" aria-label="Mini reproductor de música">
-            <button class="mini-play" id="miniPlay" type="button" aria-label="Pausar música">⏸</button>
-            <div class="mini-meta"><b id="miniTrack">Anuel</b><span id="miniState">Sonando…</span></div>
-            <div class="mini-waves" id="miniWaves" aria-hidden="true"></div>
-            <div class="mini-progress"><i id="miniProgressFill"></i></div>
+          <h2><span>XECO IA</span> · Barbería Sensi King</h2>
+          <div class="spin-player" id="miniPlayer" role="group" aria-label="Reproductor">
+            <div class="spin-disc" id="spinDisc"><span style="--a:0deg;--h:14px;--c:0"></span><span style="--a:15deg;--h:21px;--c:15"></span><span style="--a:30deg;--h:28px;--c:30"></span><span style="--a:45deg;--h:35px;--c:45"></span><span style="--a:60deg;--h:16px;--c:60"></span><span style="--a:75deg;--h:23px;--c:75"></span><span style="--a:90deg;--h:30px;--c:90"></span><span style="--a:105deg;--h:37px;--c:105"></span><span style="--a:120deg;--h:18px;--c:120"></span><span style="--a:135deg;--h:25px;--c:135"></span><span style="--a:150deg;--h:32px;--c:150"></span><span style="--a:165deg;--h:39px;--c:165"></span><span style="--a:180deg;--h:20px;--c:180"></span><span style="--a:195deg;--h:27px;--c:195"></span><span style="--a:210deg;--h:34px;--c:210"></span><span style="--a:225deg;--h:15px;--c:225"></span><span style="--a:240deg;--h:22px;--c:240"></span><span style="--a:255deg;--h:29px;--c:255"></span><span style="--a:270deg;--h:36px;--c:270"></span><span style="--a:285deg;--h:17px;--c:285"></span><span style="--a:300deg;--h:24px;--c:300"></span><span style="--a:315deg;--h:31px;--c:315"></span><span style="--a:330deg;--h:38px;--c:330"></span><span style="--a:345deg;--h:19px;--c:345"></span></div>
+            <b id="miniTrack" class="spin-hidden">Anuel</b><small id="miniSub" class="spin-hidden">Toca para sonar</small>
           </div>
           <div class="ai-photo-bar">
             <input type="file" id="facePhotoInput" accept="image/*" style="display:none">
@@ -775,8 +705,6 @@ function errTxt(e){
 function startAuthStateListener(){
   auth.onAuthStateChanged(async u=>{
     user=u;
-    if(!u){try{localStorage.removeItem("sensiKingLuces")}catch(e){}document.body.classList.remove("luces-activas","musica-activa","musica-pausada");}
-    else if(localStorage.getItem("sensiKingLuces")==="1"){document.body.classList.add("luces-activas");}
     document.body.classList.toggle("signed-in",!!u);
     if(u)document.body.classList.remove("login-open");
     isAdmin=!!u&&u.email===ADMIN&&u.emailVerified;
@@ -999,30 +927,7 @@ render();
 (function(){
   const box=$("aiBox"),btn=$("aiToggle"),entryAiBtn=$("openAiFromEntry"),closeBtn=$("aiClose");
   const msgs=$("aiMsgs"),chips=$("aiChips"),form=$("aiForm"),inp=$("aiInput");
-  const conjuntoBadge=$("conjuntoEmojiBadge");
-  const miniPlay=$("miniPlay"),miniWaves=$("miniWaves"),miniTrack=$("miniTrack"),miniState=$("miniState"),miniFill=$("miniProgressFill");
-  const MINI_NOMBRES={urbano:"BLESSED",elegante:"UB40",deportivo:"Anuel"};
-  if(miniWaves)miniWaves.innerHTML=Array.from({length:28},()=>"<i></i>").join("");
-  function setMiniUI(estado,sonando){
-    if(miniState)miniState.textContent=estado;
-    if(miniWaves)miniWaves.classList.toggle("playing",!!sonando);
-    if(miniPlay)miniPlay.textContent=sonando?"⏸":"▶";
-    if(miniPlay)miniPlay.setAttribute("aria-label",sonando?"Pausar música":"Reproducir música");
-  }
-  function updateMiniTrack(k){if(miniTrack)miniTrack.textContent=MINI_NOMBRES[k]||MINI_NOMBRES.deportivo}
-  function bindMiniAudio(a){
-    a.addEventListener("play",()=>{setMiniUI("Sonando…",true);document.body.classList.add("musica-activa");document.body.classList.remove("musica-pausada")});
-    a.addEventListener("pause",()=>{setMiniUI("En pausa",false);document.body.classList.remove("musica-activa");document.body.classList.add("musica-pausada")});
-    a.addEventListener("ended",()=>{setMiniUI("Terminó",false);if(miniFill)miniFill.style.width="0%";document.body.classList.remove("musica-activa");document.body.classList.add("musica-pausada")});
-    a.addEventListener("error",()=>setMiniUI("Sin música en este conjunto",false));
-    a.addEventListener("timeupdate",()=>{if(miniFill&&a.duration>0)miniFill.style.width=Math.min(100,(a.currentTime/a.duration)*100)+"%"});
-  }
-  function toggleMiniPlay(){
-    if(musicaSilenciada){musicaSilenciada=false;const m=$("aiMute");if(m)m.textContent="🔊 Música";playConjuntoAudio(currentConjunto);return}
-    if(audioActual){if(audioActual.paused){audioActual.play().catch(()=>{})}else{audioActual.pause()}}
-    else playConjuntoAudio(currentConjunto);
-  }
-  miniPlay?.addEventListener("click",toggleMiniPlay);
+  const conjuntoDesc=null,conjuntoBadge=$("conjuntoEmojiBadge");
   const photoInput=$("facePhotoInput"),photoBtn=$("facePhotoBtn"),photoPreview=$("facePhotoPreview");
   const xCanvas=$("xecoCanvas"),xCtx=xCanvas.getContext("2d");
 
@@ -1045,28 +950,45 @@ render();
   /* Música por conjunto: sube los MP3 a la carpeta "musica" con estos nombres.
      "inicio" = segundo desde el que empieza a sonar. */
   const MUSICA={
-    urbano:{src:"musica/blessed.mp3",inicio:4},
-    elegante:{src:"musica/ub40.mp3",inicio:0},
-    deportivo:{src:"musica/anuel.mp3",inicio:0}
+    urbano:{src:"musica/conjunto1.mp3",inicio:4},
+    elegante:{src:"musica/conjunto2.mp3",inicio:0},
+    deportivo:{src:"musica/conjunto3.mp3",inicio:0}
   };
   let audioActual=null,musicaSilenciada=false;
   function stopConjuntoAudio(){
-    document.body.classList.remove("musica-activa");document.body.classList.add("musica-pausada");
     if(audioActual){try{audioActual.pause();audioActual.currentTime=0}catch(e){}audioActual=null}
-    setMiniUI("Cambiando…",false);if(miniFill)miniFill.style.width="0%";
   }
   function playConjuntoAudio(tipo){
     stopConjuntoAudio();
-    if(musicaSilenciada){setMiniUI("Silenciada",false);return}
+    if(musicaSilenciada)return;
     const m=MUSICA[tipo];if(!m)return;
     const a=new Audio(m.src);
     a.volume=.6;
     a.addEventListener("loadedmetadata",()=>{try{a.currentTime=m.inicio||0}catch(e){}},{once:true});
     a.addEventListener("error",()=>{if(audioActual===a)audioActual=null});
-    audioActual=a;bindMiniAudio(a);
-    const pr=a.play();if(pr&&typeof pr.catch==="function")pr.catch(()=>setMiniUI("Toca ▶ para sonar",false));
+    audioActual=a;
+    const pr=a.play();if(pr&&typeof pr.catch==="function")pr.catch(()=>{});
   }
 
+/* Reproductor circular tal cual: apretar la cajita = suena / pausa. Sin pasar de un conjunto a otro */
+  const miniPlayer=$("miniPlayer"),miniTrack=$("miniTrack"),miniSub=$("miniSub");
+  const MINI_LABEL={deportivo:"Anuel",elegante:"Elegante",urbano:"Urbano"};
+  function miniSyncUI(){
+    if(!miniPlayer)return;
+    const playing=!!(audioActual&&!audioActual.paused);
+    if(miniSub)miniSub.textContent=playing?"Sonando…":"Toca para sonar";
+    if(miniTrack)miniTrack.textContent=MINI_LABEL[currentConjunto]||"Anuel";
+    const sd=$("spinDisc");if(sd)sd.classList.toggle("playing",playing);
+  }
+  function miniPlayCurrent(){
+    if(audioActual&&!audioActual.paused){audioActual.pause();miniSyncUI();return}
+    if(audioActual&&audioActual.paused){const pr=audioActual.play();if(pr&&pr.catch)pr.catch(()=>{});miniSyncUI();return}
+    musicaSilenciada=false;const mb=$("aiMute");if(mb)mb.textContent="🔊 Música";
+    playConjuntoAudio(currentConjunto);
+    if(audioActual){audioActual.onended=()=>{miniSyncUI()};}
+    miniSyncUI();
+  }
+  if(miniPlayer)miniPlayer.addEventListener("click",miniPlayCurrent);
   const PALETTES={
     deportivo:{c1:"#ffffff",c2:"#a1a1aa",c3:"#27272a"},
     elegante:{c1:"#fffaf0",c2:"#d6b48c",c3:"#6e472b"},
@@ -1163,17 +1085,16 @@ render();
     document.querySelectorAll(".style-opt").forEach(b=>{
       b.classList.toggle("active",b.dataset.conjunto===k);
     });
-    updateMiniTrack(k);
-    /* Desbloqueo de luces: solo si cambió el conjunto dentro de la sala y está logueado */
-    if(withSound && document.body.classList.contains("ai-active") && typeof user!=="undefined" && user){
-      try{localStorage.setItem("sensiKingLuces","1")}catch(e){}
-      document.body.classList.add("luces-activas");
+    if(k==="urbano"){
+    }else if(k==="elegante"){
+    }else{
     }
     if(conjuntoBadge){
       conjuntoBadge.innerHTML=avatarSvg(k);
       conjuntoBadge.setAttribute("data-conjunto",k);
     }
-    if(withSound)playConjuntoAudio(k);
+    if(withSound){playConjuntoAudio(k);if(audioActual){audioActual.onended=()=>{miniSyncUI()};}}
+    try{miniSyncUI()}catch(e){}
   }
 
   let salaVistaAnterior=null;
@@ -1513,11 +1434,10 @@ render();
   $("aiMute").addEventListener("click",()=>{
     musicaSilenciada=!musicaSilenciada;
     $("aiMute").textContent=musicaSilenciada?"🔇 Música":"🔊 Música";
-    if(musicaSilenciada){if(audioActual)audioActual.pause();setMiniUI("Silenciada",false)}
+    if(musicaSilenciada){if(audioActual)audioActual.pause()}
     else if(audioActual){audioActual.play().catch(()=>{})}
     else playConjuntoAudio(currentConjunto);
   });
-  document.body.classList.remove("luces-activas","musica-activa");document.body.classList.add("musica-pausada");
   let conjuntoGuardado="deportivo";
   try{const saved=localStorage.getItem("sensiKingConjunto");if(["urbano","elegante","deportivo"].includes(saved))conjuntoGuardado=saved}catch(e){}
   applyConjunto(conjuntoGuardado,false);
