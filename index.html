@@ -264,6 +264,20 @@ body.ai-active .glow{display:none!important}
 .ai-hero-txt h2{margin:0 0 4px;font-size:18px;color:var(--xeco-tx,#fff)}
 .ai-hero-txt h2 span{color:var(--xeco-accent,#facc15)}
 .ai-hero-txt p{margin:0 0 10px;font-size:13px;color:var(--xeco-mut,#cbd5e1)}
+.mini-player{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:9px 12px;border-radius:16px;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px)}
+.mini-play{flex:0 0 auto;width:38px;height:38px;border:0;border-radius:50%;background:var(--xeco-accent,#facc15);color:#111;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 0 16px color-mix(in srgb,var(--xeco-accent,#facc15) 55%,transparent);transition:transform .15s ease}
+.mini-play:active{transform:scale(.92)}
+.mini-meta{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.mini-meta b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-meta span{font-size:11px;color:var(--xeco-mut,#cbd5e1)}
+.mini-waves{flex:1;display:flex;align-items:center;gap:3px;height:28px;min-width:70px}
+.mini-waves i{display:block;flex:1;border-radius:99px;background:var(--xeco-accent,#facc15);height:22%;opacity:.85;transform-origin:center;transition:height .2s ease}
+.mini-waves.playing i{animation:miniWave 1s ease-in-out infinite alternate}
+.mini-waves.playing i:nth-child(3n){animation-delay:.15s}.mini-waves.playing i:nth-child(3n+1){animation-delay:.3s}.mini-waves.playing i:nth-child(4n){animation-delay:.45s}.mini-waves.playing i:nth-child(5n){animation-delay:.6s}
+@keyframes miniWave{from{height:18%}to{height:100%}}
+.mini-progress{flex:0 0 52px;height:4px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.mini-progress i{display:block;height:100%;width:0%;background:var(--xeco-accent,#facc15);border-radius:99px;transition:width .3s linear}
+@media(max-width:520px){.mini-waves{min-width:52px}.mini-progress{display:none}}
 .ai-photo-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .ai-photo-btn{
   background:rgba(255,255,255,.12);color:var(--xeco-tx,#fff);
@@ -276,35 +290,6 @@ body.ai-active .glow{display:none!important}
   border:1px solid var(--xeco-accent,#fff);display:none;
 }
 .ai-photo-preview.show{display:inline-block}
-
-/* Barra "Sonando": vive debajo de "XECO IA · Barbería Sensi King", no arriba. */
-.now-playing{
-  display:flex;align-items:center;gap:10px;
-  margin:10px 0 0;padding:9px 14px;max-width:100%;width:fit-content;
-  border-radius:99px;border:1px solid var(--xeco-border,rgba(255,255,255,.35));
-  background:rgba(0,0,0,.35);color:var(--xeco-tx,#fff);
-  font-size:13px;font-weight:700;cursor:pointer;user-select:none;
-  animation:npFloat 3.2s ease-in-out infinite;
-  position:relative;overflow:hidden;
-}
-.now-playing::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);
-  transform:translateX(-130%);animation:npShine 3.2s ease-in-out infinite;pointer-events:none}
-.now-playing b{color:var(--xeco-accent,#facc15);white-space:nowrap}
-.now-playing small{font-weight:500;color:var(--xeco-mut,#cbd5e1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.now-playing .np-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 10px #22c55e;flex:0 0 auto;animation:npPulse 1.4s ease-in-out infinite}
-.now-playing.is-paused .np-dot{background:#9ca3af;box-shadow:none;animation:none}
-.now-playing.is-paused .np-eq i{animation-play-state:paused;transform:scaleY(.25)}
-.np-eq{display:flex;align-items:flex-end;gap:3px;height:16px;flex:0 0 auto}
-.np-eq i{display:block;width:3px;border-radius:2px;background:var(--xeco-accent,#facc15);transform-origin:bottom;animation:npEq 0.9s ease-in-out infinite}
-.np-eq i:nth-child(1){animation-delay:0s}.np-eq i:nth-child(2){animation-delay:.15s}.np-eq i:nth-child(3){animation-delay:.3s}
-.np-eq i:nth-child(4){animation-delay:.1s}.np-eq i:nth-child(5){animation-delay:.25s}
-@keyframes npEq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
-@keyframes npFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-@keyframes npShine{0%{transform:translateX(-130%)}55%,100%{transform:translateX(130%)}}
-@keyframes npPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.75)}}
-@media(prefers-reduced-motion:reduce){.now-playing,.now-playing::after,.np-eq i,.now-playing .np-dot{animation:none!important}}
-
 
 .style-switcher{
   flex:0 0 176px;
@@ -592,7 +577,7 @@ body[data-conjunto] .btn.o{color:var(--tx)!important}
 
 <button class="ai-btn" id="aiToggle" type="button" aria-expanded="false" hidden>XECO IA</button>
 
-<section class="ai-stage theme-deportivo" id="aiBox" aria-label="Sala XECO IA Barbería Sensi King" aria-hidden="true">
+<section class="ai-stage theme-deportivo" id="aiBox" aria-label="Sala XECO IA" aria-hidden="true">
   <canvas id="xecoCanvas"></canvas>
   <div class="xeco-waves">
     <div class="xeco-orb o1"></div>
@@ -600,7 +585,7 @@ body[data-conjunto] .btn.o{color:var(--tx)!important}
   </div>
 
   <header class="ai-top">
-    <div class="ai-brand">SALA · <b>XECO IA</b><small>Barbería Sensi King · Conjuntos 1, 2 y 3</small></div>
+    <div class="ai-brand">SALA · <b>XECO IA</b><small>Conjuntos 1, 2 y 3</small></div>
     <div style="display:flex;gap:8px"><button class="ai-back" id="aiMute" type="button">🔊 Música</button><button class="ai-back" id="aiClose" type="button">← Volver</button></div>
   </header>
 
@@ -612,13 +597,12 @@ body[data-conjunto] .btn.o{color:var(--tx)!important}
         </div>
 
         <div class="ai-hero-txt">
-          <h2><span>XECO IA</span> · Barbería Sensi King</h2>
-          <p id="conjuntoDesc">Conjunto número 3 · Deportivo: estilo activo, degradado limpio y acabado pro en Barbería Sensi King.</p>
-          <div class="now-playing" id="nowPlaying" role="button" tabindex="0" title="Tocar para pausar / sonar la música">
-            <span class="np-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-            <b>Sonando</b>
-            <small id="nowPlayingText">Conjunto 3 · Anuel</small>
-            <span class="np-dot" aria-hidden="true"></span>
+          <h2><span>XECO IA</span></h2>
+          <div class="mini-player" id="miniPlayer" aria-label="Mini reproductor de música">
+            <button class="mini-play" id="miniPlay" type="button" aria-label="Pausar música">⏸</button>
+            <div class="mini-meta"><b id="miniTrack">Anuel</b><span id="miniState">Sonando…</span></div>
+            <div class="mini-waves" id="miniWaves" aria-hidden="true"></div>
+            <div class="mini-progress"><i id="miniProgressFill"></i></div>
           </div>
           <div class="ai-photo-bar">
             <input type="file" id="facePhotoInput" accept="image/*" style="display:none">
@@ -952,7 +936,30 @@ render();
 (function(){
   const box=$("aiBox"),btn=$("aiToggle"),entryAiBtn=$("openAiFromEntry"),closeBtn=$("aiClose");
   const msgs=$("aiMsgs"),chips=$("aiChips"),form=$("aiForm"),inp=$("aiInput");
-  const conjuntoDesc=$("conjuntoDesc"),conjuntoBadge=$("conjuntoEmojiBadge");
+  const conjuntoBadge=$("conjuntoEmojiBadge");
+  const miniPlay=$("miniPlay"),miniWaves=$("miniWaves"),miniTrack=$("miniTrack"),miniState=$("miniState"),miniFill=$("miniProgressFill");
+  const MINI_NOMBRES={urbano:"BLESSED",elegante:"UB40",deportivo:"Anuel"};
+  if(miniWaves)miniWaves.innerHTML=Array.from({length:28},()=>"<i></i>").join("");
+  function setMiniUI(estado,sonando){
+    if(miniState)miniState.textContent=estado;
+    if(miniWaves)miniWaves.classList.toggle("playing",!!sonando);
+    if(miniPlay)miniPlay.textContent=sonando?"⏸":"▶";
+    if(miniPlay)miniPlay.setAttribute("aria-label",sonando?"Pausar música":"Reproducir música");
+  }
+  function updateMiniTrack(k){if(miniTrack)miniTrack.textContent=MINI_NOMBRES[k]||MINI_NOMBRES.deportivo}
+  function bindMiniAudio(a){
+    a.addEventListener("play",()=>setMiniUI("Sonando…",true));
+    a.addEventListener("pause",()=>setMiniUI("En pausa",false));
+    a.addEventListener("ended",()=>{setMiniUI("Terminó",false);if(miniFill)miniFill.style.width="0%"});
+    a.addEventListener("error",()=>setMiniUI("Sin música en este conjunto",false));
+    a.addEventListener("timeupdate",()=>{if(miniFill&&a.duration>0)miniFill.style.width=Math.min(100,(a.currentTime/a.duration)*100)+"%"});
+  }
+  function toggleMiniPlay(){
+    if(musicaSilenciada){musicaSilenciada=false;const m=$("aiMute");if(m)m.textContent="🔊 Música";playConjuntoAudio(currentConjunto);return}
+    if(audioActual){if(audioActual.paused){audioActual.play().catch(()=>{})}else{audioActual.pause()}}
+    else playConjuntoAudio(currentConjunto);
+  }
+  miniPlay?.addEventListener("click",toggleMiniPlay);
   const photoInput=$("facePhotoInput"),photoBtn=$("facePhotoBtn"),photoPreview=$("facePhotoPreview");
   const xCanvas=$("xecoCanvas"),xCtx=xCanvas.getContext("2d");
 
@@ -975,24 +982,25 @@ render();
   /* Música por conjunto: sube los MP3 a la carpeta "musica" con estos nombres.
      "inicio" = segundo desde el que empieza a sonar. */
   const MUSICA={
-    urbano:{src:"musica/conjunto1.mp3",inicio:4},
-    elegante:{src:"musica/conjunto2.mp3",inicio:0},
-    deportivo:{src:"musica/conjunto3.mp3",inicio:0}
+    urbano:{src:"musica/blessed.mp3",inicio:4},
+    elegante:{src:"musica/ub40.mp3",inicio:0},
+    deportivo:{src:"musica/anuel.mp3",inicio:0}
   };
   let audioActual=null,musicaSilenciada=false;
   function stopConjuntoAudio(){
     if(audioActual){try{audioActual.pause();audioActual.currentTime=0}catch(e){}audioActual=null}
+    setMiniUI("Cambiando…",false);if(miniFill)miniFill.style.width="0%";
   }
   function playConjuntoAudio(tipo){
     stopConjuntoAudio();
-    if(musicaSilenciada)return;
+    if(musicaSilenciada){setMiniUI("Silenciada",false);return}
     const m=MUSICA[tipo];if(!m)return;
     const a=new Audio(m.src);
     a.volume=.6;
     a.addEventListener("loadedmetadata",()=>{try{a.currentTime=m.inicio||0}catch(e){}},{once:true});
     a.addEventListener("error",()=>{if(audioActual===a)audioActual=null});
-    audioActual=a;
-    const pr=a.play();if(pr&&typeof pr.catch==="function")pr.catch(()=>{});
+    audioActual=a;bindMiniAudio(a);
+    const pr=a.play();if(pr&&typeof pr.catch==="function")pr.catch(()=>setMiniUI("Toca ▶ para sonar",false));
   }
 
   const PALETTES={
@@ -1091,20 +1099,11 @@ render();
     document.querySelectorAll(".style-opt").forEach(b=>{
       b.classList.toggle("active",b.dataset.conjunto===k);
     });
-    if(k==="urbano"){
-      if(conjuntoDesc)conjuntoDesc.textContent="Conjunto número 1 · Urbano: estilo callejero, actitud y corte al gusto en Barbería Sensi King.";
-    }else if(k==="elegante"){
-      if(conjuntoDesc)conjuntoDesc.textContent="Conjunto número 2 · Elegante: presencia limpia, acabado fino y detalle de Barbería Sensi King.";
-    }else{
-      if(conjuntoDesc)conjuntoDesc.textContent="Conjunto número 3 · Deportivo: estilo activo, degradado limpio y acabado pro en Barbería Sensi King.";
-    }
+    updateMiniTrack(k);
     if(conjuntoBadge){
       conjuntoBadge.innerHTML=avatarSvg(k);
       conjuntoBadge.setAttribute("data-conjunto",k);
     }
-    const npTxt=$("nowPlayingText"),npBar=$("nowPlaying");
-    if(npTxt)npTxt.textContent=k==="urbano"?"Conjunto 1 · Urbano":k==="elegante"?"Conjunto 2 · Elegante":"Conjunto 3 · Anuel";
-    if(npBar)npBar.classList.toggle("is-paused",musicaSilenciada);
     if(withSound)playConjuntoAudio(k);
   }
 
@@ -1442,17 +1441,13 @@ render();
   btn.addEventListener("click",openRoom);
   if(entryAiBtn) entryAiBtn.addEventListener("click",openRoom);
   closeBtn.addEventListener("click",closeRoom);
-  function toggleMusica(){
+  $("aiMute").addEventListener("click",()=>{
     musicaSilenciada=!musicaSilenciada;
-    const m=$("aiMute");if(m)m.textContent=musicaSilenciada?"🔇 Música":"🔊 Música";
-    const npBar=$("nowPlaying");if(npBar)npBar.classList.toggle("is-paused",musicaSilenciada);
-    if(musicaSilenciada){if(audioActual)audioActual.pause()}
+    $("aiMute").textContent=musicaSilenciada?"🔇 Música":"🔊 Música";
+    if(musicaSilenciada){if(audioActual)audioActual.pause();setMiniUI("Silenciada",false)}
     else if(audioActual){audioActual.play().catch(()=>{})}
     else playConjuntoAudio(currentConjunto);
-  }
-  $("aiMute")?.addEventListener("click",toggleMusica);
-  const npBar=$("nowPlaying");
-  if(npBar){npBar.addEventListener("click",toggleMusica);npBar.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleMusica()}})}
+  });
   let conjuntoGuardado="deportivo";
   try{const saved=localStorage.getItem("sensiKingConjunto");if(["urbano","elegante","deportivo"].includes(saved))conjuntoGuardado=saved}catch(e){}
   applyConjunto(conjuntoGuardado,false);
