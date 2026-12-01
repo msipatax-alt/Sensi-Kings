@@ -534,107 +534,81 @@ body[data-conjunto] .btn.o{color:var(--tx)!important}
 .btn:active,.tab:active,.hr:active,.ai-chip:active,.style-opt:active,.ai-btn:active,.ai-back:active,.btn-ai-entry:active{transform:scale(.96);filter:brightness(1.15);box-shadow:0 0 0 3px color-mix(in srgb,var(--g) 35%,transparent),0 0 22px var(--g),0 0 44px color-mix(in srgb,var(--g) 55%,transparent)}
 .btn.o:active,.ai-back:active{box-shadow:0 0 0 3px rgba(255,255,255,.22),0 0 18px rgba(255,255,255,.35),0 0 32px rgba(255,255,255,.15)}
 
-/* === EFECTO UNDIMIENTO PROFESIONAL - TODOS LOS BOTONES === */
+/* === BOTONES PRO — NIVEL EMPRESA: hundimiento + micro-partículas ===
+   Sin halo, sin destello que cruza. Solo: presión física real + respuesta táctil. */
 button, [role="button"], input[type="button"], input[type="submit"],
-.btn, .btn-ai-entry, .tab, .hr, .wa, .ai-chip, .style-opt, .chip-btn, .close-btn, .nav-btn, .cta-btn {
+.btn, .btn-ai-entry, .tab, .hr, .wa, .ai-chip, .style-opt, .chip-btn, .close-btn, .nav-btn, .cta-btn, .sala-close, .ai-btn, .ai-back {
   position: relative;
+  isolation: isolate;
+  overflow: visible;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
-  will-change: transform, box-shadow, filter;
-  transition: transform .14s cubic-bezier(.34,1.56,.64,1), box-shadow .18s ease, filter .18s ease, background .18s ease, border-color .18s ease !important;
+  -webkit-user-select: none;
+  will-change: transform, box-shadow;
+  /* Bajada suave al soltar, hundimiento inmediato al presionar */
+  transition: transform .18s cubic-bezier(.22,1,.36,1), box-shadow .22s ease, filter .22s ease, background .22s ease, border-color .22s ease !important;
 }
-/* Estado presionado: se hunde, sombra se aplana y entra sombra interior */
+/* Hover sobrio: levanta 1px, sin brillos */
+button:hover, .btn:hover, .tab:hover, .hr:hover, .wa:hover, .ai-chip:hover, .style-opt:hover {
+  transform: translateY(-1px);
+}
+/* PRESIONADO: se hunde de verdad — baja 2px, se comprime 3% y la sombra se aplana + sombra interior */
 button:active, [role="button"]:active, input[type="button"]:active, input[type="submit"]:active,
 .btn:active, .btn-ai-entry:active, .tab:active, .hr:active, .wa:active,
 .ai-chip:active, .style-opt:active, .chip-btn:active, .close-btn:active, .nav-btn:active, .cta-btn:active,
-button.is-pressing, .btn.is-pressing, .tab.is-pressing, .hr.is-pressing, .wa.is-pressing {
-  transform: translateY(2px) scale(.96) !important;
-  filter: brightness(1.08) saturate(1.05) !important;
-  box-shadow: inset 0 2px 6px rgba(0,0,0,.45), inset 0 -1px 0 rgba(255,255,255,.08), 0 1px 2px rgba(0,0,0,.35) !important;
+button.is-pressing, .btn.is-pressing, .tab.is-pressing, .hr.is-pressing, .wa.is-pressing, .ai-chip.is-pressing {
+  transform: translateY(2px) scale(.97) !important;
+  filter: brightness(.97) !important;
+  /* La clave del hundimiento: sombra exterior casi plana + sombra interior arriba */
+  box-shadow: inset 0 2px 5px rgba(0,0,0,.42), inset 0 -1px 0 rgba(255,255,255,.06), 0 1px 2px rgba(0,0,0,.30) !important;
+  transition-duration: .06s !important;
 }
-/* Botones que ya tenían glow: al hundirse el glow se recoge, no desaparece de golpe */
-.btn:active, .btn-ai-entry:active, .tab.on:active, .hr.on:active {
-  box-shadow: inset 0 2px 6px rgba(0,0,0,.45), 0 0 6px rgba(125,211,252,.55), 0 0 16px rgba(56,189,248,.35) !important;
+/* Al soltar: vuelve con un micro-rebote elegante (lo hace la clase .btn-release del JS) */
+button.btn-release, .btn.btn-release, .tab.btn-release, .hr.btn-release, .wa.btn-release, .ai-chip.btn-release {
+  animation: btnRelease .38s cubic-bezier(.22,1.4,.36,1);
 }
-.wa:active {
-  box-shadow: inset 0 2px 6px rgba(0,0,0,.35), 0 0 6px rgba(134,239,172,.6), 0 0 16px rgba(37,211,102,.35) !important;
-}
-/* Sin efecto en deshabilitados */
-button:disabled:active, .btn[disabled]:active, .hr[disabled]:active { transform: none !important; box-shadow: none !important; filter: none !important; }
-@media (prefers-reduced-motion: reduce) {
-  button, .btn, .tab, .hr, .wa { transition: none !important; }
-  button:active, .btn:active, .tab:active, .hr:active, .wa:active { transform: translateY(1px) !important; }
-}
-
-
-/* === EFECTO ANIMADO PRO: FLOTA + BRILLO + ONDA AL CLICK === */
-button, .btn, .btn-ai-entry, .tab, .hr, .wa, .ai-chip, .style-opt {
-  overflow: visible;
-  isolation: isolate;
-}
-/* Halo de brillo detrás del botón (siempre sutil, explota al click) */
-button::before, .btn::before, .btn-ai-entry::before, .tab::before, .hr::before, .wa::before, .ai-chip::before, .style-opt::before {
-  content:""; position:absolute; inset:-4px; border-radius:inherit; z-index:-1;
-  background: radial-gradient(ellipse at center, rgba(56,189,248,.45), rgba(56,189,248,0) 70%);
-  opacity:0; filter: blur(10px); transform: scale(.85);
-  transition: opacity .25s ease, transform .35s cubic-bezier(.34,1.56,.64,1);
-  pointer-events:none;
-}
-.wa::before { background: radial-gradient(ellipse at center, rgba(37,211,102,.55), rgba(37,211,102,0) 70%); }
-.tab.on::before, .hr.on::before { opacity:.55; transform:scale(1); }
-/* Al pasar el mouse: flota un poquito + halo */
-button:hover, .btn:hover, .btn-ai-entry:hover, .tab:hover, .hr:hover, .wa:hover, .ai-chip:hover, .style-opt:hover {
-  transform: translateY(-2px) !important;
-}
-button:hover::before, .btn:hover::before, .tab:hover::before, .hr:hover::before, .wa:hover::before, .ai-chip:hover::before, .style-opt:hover::before {
-  opacity:.75; transform: scale(1.12);
-}
-/* Brillo que cruza el botón (destello) */
-button::after, .btn::after, .btn-ai-entry::after, .tab::after, .hr::after, .wa::after, .ai-chip::after, .style-opt::after {
-  content:""; position:absolute; top:0; left:-80%; width:50%; height:100%;
-  background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
-  transform: skewX(-20deg); opacity:0; pointer-events:none; border-radius:inherit;
-}
-/* AL CLICK: rebote + flotada + destello + halo grande */
-button.btn-clicked, .btn.btn-clicked, .tab.btn-clicked, .hr.btn-clicked, .wa.btn-clicked, .ai-chip.btn-clicked {
-  animation: btnPop .55s cubic-bezier(.34,1.56,.64,1) !important;
-}
-button.btn-clicked::before, .btn.btn-clicked::before, .tab.btn-clicked::before, .hr.btn-clicked::before, .wa.btn-clicked::before {
-  animation: haloBurst .55s ease-out !important; opacity:1 !important;
-}
-button.btn-clicked::after, .btn.btn-clicked::after, .tab.btn-clicked::after, .hr.btn-clicked::after, .wa.btn-clicked::after, .ai-chip.btn-clicked::after {
-  animation: shineSweep .55s ease-out !important;
-}
-@keyframes btnPop {
-  0%{ transform: translateY(2px) scale(.96); }
-  35%{ transform: translateY(-4px) scale(1.06); }
-  60%{ transform: translateY(-1px) scale(1.02); }
+@keyframes btnRelease {
+  0%{ transform: translateY(2px) scale(.97); }
+  55%{ transform: translateY(-1px) scale(1.01); }
   100%{ transform: translateY(0) scale(1); }
 }
-@keyframes haloBurst {
-  0%{ opacity:1; transform: scale(.9); filter: blur(8px); }
-  100%{ opacity:0; transform: scale(1.7); filter: blur(18px); }
+/* Accesibilidad nivel empresa: foco visible con teclado */
+button:focus-visible, .btn:focus-visible, .tab:focus-visible, .hr:focus-visible, .wa:focus-visible {
+  outline: 2px solid var(--g); outline-offset: 2px;
 }
-@keyframes shineSweep {
-  0%{ left:-80%; opacity:0; } 25%{ opacity:1; } 100%{ left:130%; opacity:0; }
+/* Deshabilitados: sin ningún efecto */
+button:disabled, .btn[disabled], .hr[disabled] { pointer-events: none; }
+button:disabled:active, .btn[disabled]:active, .hr[disabled]:active { transform: none !important; box-shadow: none !important; filter: none !important; }
+/* --- Micro-partículas: chiquitas, sobrias, salen del punto exacto del click --- */
+.btn-fx { position: absolute; inset: 0; overflow: visible; pointer-events: none; z-index: 5; }
+.btn-particle {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  width: var(--ps, 4px); height: var(--ps, 4px);
+  background: var(--pc, #ffffff);
+  box-shadow: 0 0 5px var(--pc, #ffffff);
+  opacity: .95;
+  animation: btnParticle .52s cubic-bezier(.16,.8,.32,1) forwards;
+  animation-delay: var(--pd, 0ms);
+  will-change: transform, opacity;
 }
-/* Onda / ripple al click */
-.btn-ripple {
-  position:absolute; border-radius:50%; transform: scale(0); pointer-events:none; z-index:2;
-  background: radial-gradient(circle, rgba(255,255,255,.75) 0%, rgba(125,211,252,.45) 45%, transparent 70%);
-  animation: rippleOut .6s ease-out forwards;
+@keyframes btnParticle {
+  0%{ transform: translate(-50%,-50%) scale(1); opacity: .95; }
+  100%{ transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) - 8px)) scale(.15); opacity: 0; }
 }
-@keyframes rippleOut { to { transform: scale(3.2); opacity:0; } }
-/* Partículas de brillo que salen al click */
-.btn-spark {
-  position:absolute; width:6px; height:6px; border-radius:50%; pointer-events:none; z-index:3;
-  background:#fff; box-shadow:0 0 8px #7dd3fc, 0 0 14px #38bdf8;
-  animation: sparkFly .6s ease-out forwards;
+/* Onda de presión: un anillo muy tenue que se expande y muere, no es brillo */
+.btn-ring {
+  position: absolute; border-radius: 999px; pointer-events: none;
+  border: 1px solid rgba(255,255,255,.35);
+  animation: btnRing .48s ease-out forwards;
 }
-@keyframes sparkFly { to { transform: translate(var(--sx), var(--sy)) scale(0); opacity:0; } }
+@keyframes btnRing {
+  0%{ transform: translate(-50%,-50%) scale(.25); opacity: .45; }
+  100%{ transform: translate(-50%,-50%) scale(1.35); opacity: 0; }
+}
 @media (prefers-reduced-motion: reduce) {
-  button.btn-clicked, .btn.btn-clicked { animation:none !important; }
-  .btn-ripple, .btn-spark { display:none !important; }
+  button, .btn, .tab, .hr, .wa { transition: none !important; animation: none !important; }
+  button:active, .btn:active, .tab:active, .hr:active, .wa:active { transform: translateY(1px) !important; }
+  .btn-particle, .btn-ring, .btn-fx { display: none !important; }
 }
 
 </style>
@@ -1918,43 +1892,51 @@ function handleInput(q){
 </script>
 
 <script>
-/* Undimiento + Animación PRO: flota, brillo, onda y chispas al click */
+/* Botones PRO: hundimiento táctil + micro-partículas desde el punto exacto del click */
 (function(){
-  var SEL='button, .btn, .btn-ai-entry, .tab, .hr, .wa, .ai-chip, .style-opt, [role="button"]';
+  var SEL='button, .btn, .btn-ai-entry, .tab, .hr, .wa, .ai-chip, .style-opt, .chip-btn, .close-btn, .nav-btn, .cta-btn, .sala-close, .ai-btn, .ai-back, [role="button"]';
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function clearPress(){ document.querySelectorAll('.is-pressing').forEach(function(b){ b.classList.remove('is-pressing'); }); }
   document.addEventListener('pointerdown', function(e){
     var b=e.target.closest(SEL);
-    if(b && !b.disabled) b.classList.add('is-pressing');
+    if(b && !b.disabled && !b.hasAttribute('disabled')) b.classList.add('is-pressing');
   }, {passive:true});
-  ['pointerup','pointercancel','pointerleave'].forEach(function(ev){
-    document.addEventListener(ev, function(){
-      document.querySelectorAll('.is-pressing').forEach(function(b){ b.classList.remove('is-pressing'); });
-    }, {passive:true});
+  ['pointerup','pointercancel','pointerleave','blur'].forEach(function(ev){
+    document.addEventListener(ev, clearPress, {passive:true});
   });
   document.addEventListener('click', function(e){
     var b=e.target.closest(SEL);
-    if(!b || b.disabled) return;
-    // 1) Rebote + flotada + halo + destello
-    b.classList.remove('btn-clicked'); void b.offsetWidth; b.classList.add('btn-clicked');
-    setTimeout(function(){ b.classList.remove('btn-clicked'); }, 600);
-    // 2) Onda desde donde hiciste click
-    var r=b.getBoundingClientRect();
-    var x=e.clientX-r.left, y=e.clientY-r.top;
-    var size=Math.max(r.width, r.height);
-    var ripple=document.createElement('span');
-    ripple.className='btn-ripple';
-    ripple.style.cssText='width:'+size+'px;height:'+size+'px;left:'+(x-size/2)+'px;top:'+(y-size/2)+'px;';
-    b.appendChild(ripple);
-    setTimeout(function(){ ripple.remove(); }, 650);
-    // 3) Chispitas de brillo que salen volando
-    for(var i=0;i<6;i++){
-      var s=document.createElement('span');
-      s.className='btn-spark';
-      var ang=(i/6)*Math.PI*2 + Math.random()*.5;
-      var dist=28+Math.random()*26;
-      s.style.cssText='left:'+x+'px;top:'+y+'px;--sx:'+(Math.cos(ang)*dist)+'px;--sy:'+(Math.sin(ang)*dist-10)+'px;';
-      b.appendChild(s);
-      (function(el){ setTimeout(function(){ el.remove(); }, 650); })(s);
+    if(!b || b.disabled || b.hasAttribute('disabled') || reduceMotion) return;
+    // Rebote elegante al soltar
+    b.classList.remove('btn-release'); void b.offsetWidth; b.classList.add('btn-release');
+    setTimeout(function(){ b.classList.remove('btn-release'); }, 400);
+    // Limpia partículas anteriores para que nunca se acumulen
+    var old=b.querySelector('.btn-fx'); if(old) old.remove();
+    var rect=b.getBoundingClientRect();
+    var x=e.clientX-rect.left, y=e.clientY-rect.top;
+    // Si el click vino por teclado, sale del centro
+    if(e.clientX===0 && e.clientY===0){ x=rect.width/2; y=rect.height/2; }
+    var fx=document.createElement('span'); fx.className='btn-fx'; fx.setAttribute('aria-hidden','true');
+    // Color según el botón: WhatsApp verde, resto blanco/azul sobrio
+    var isWa=b.classList.contains('wa');
+    var colors=isWa?['#ffffff','#bbf7d0','#86efac']:['#ffffff','#e0f2fe','#7dd3fc'];
+    // 8 partículas chiquitas: tamaño 3-5px, salen en abanico, no todas a la vez
+    for(var i=0;i<8;i++){
+      var s=document.createElement('span'); s.className='btn-particle';
+      var ang=(i/8)*Math.PI*2 + (Math.random()-.5)*.55;
+      var dist=16+Math.random()*20; // corto y controlado, no invasivo
+      var size=3+Math.random()*2.5;
+      s.style.cssText='left:'+x+'px;top:'+y+'px;--dx:'+(Math.cos(ang)*dist).toFixed(1)+'px;--dy:'+(Math.sin(ang)*dist).toFixed(1)+'px;--ps:'+size.toFixed(1)+'px;--pc:'+colors[i%colors.length]+';--pd:'+(i*12)+'ms;';
+      fx.appendChild(s);
     }
+    // Anillo de presión muy tenue
+    var ring=document.createElement('span'); ring.className='btn-ring';
+    var rs=Math.max(rect.width, rect.height)*.55;
+    ring.style.cssText='left:'+x+'px;top:'+y+'px;width:'+rs+'px;height:'+rs+'px;';
+    fx.appendChild(ring);
+    b.appendChild(fx);
+    // Limpieza garantizada: se borra solo aunque la animación falle
+    setTimeout(function(){ fx.remove(); }, 700);
   }, {passive:true});
 })();
 </script>
