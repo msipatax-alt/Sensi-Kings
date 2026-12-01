@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script>try{var __s=JSON.parse(localStorage.getItem("sk_ui")||"null");if(__s&&(__s.room||__s.login||__s.signed)){document.documentElement.classList.add("sk-wait");setTimeout(function(){document.documentElement.classList.remove("sk-wait")},4000)}}catch(e){}</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07090a">
@@ -560,28 +562,34 @@ button:disabled:active, .btn[disabled]:active, .hr[disabled]:active { transform:
 
 
 
-/* ===== BORDES VIVOS V5 — giran, respiran y fluyen; más rápidos con música ===== */
-:root{--ra:0deg;--rb:360deg;--br:.5;--flow:7s;--t1:#38bdf8;--t2:#22d3ee;--t3:#2563eb}
-body[data-conjunto="urbano"]{--t1:#22ff88;--t2:#e5e7eb;--t3:#16a34a}
-body[data-conjunto="elegante"]{--t1:#fbbf24;--t2:#fff7d6;--t3:#b45309}
-body[data-conjunto="deportivo"]{--t1:#ff2d55;--t2:#a78bfa;--t3:#7c3aed}
+/* ===== BORDES VIVOS V6 — anillo de color que gira por todo el contorno y respira ===== */
+html.sk-wait::after{content:"";position:fixed;inset:0;z-index:2147483647;background:#07090a}
+:root{--ra:0deg;--rb:360deg;--br:.5;--flow:7s;--t1:#38bdf8;--t2:#22d3ee;--t3:#2563eb;--t4:#7dd3fc}
+body[data-conjunto="urbano"]{--t1:#eef2f7;--t2:#ffffff;--t3:#d00018;--t4:#8f0012}
+body[data-conjunto="elegante"]{--t1:#ffc83d;--t2:#ffe9a8;--t3:#b98a5e;--t4:#8a5a2b}
+body[data-conjunto="deportivo"]{--t1:#ff2e93;--t2:#22ff6a;--t3:#22d3ee;--t4:#ff3b5c}
 body.musica-activa{--flow:2.2s}
-.card,.about-entry,.dashboard-room,.sala-privada-card,.ai-hero-card,.ai-in,.ai-top,.dashboard-action{position:relative;box-shadow:0 0 calc(10px + 24px*var(--br)) color-mix(in srgb,var(--t1) 32%,transparent),inset 0 0 calc(8px + 14px*var(--br)) color-mix(in srgb,var(--t1) 10%,transparent)}
-.card::before,.about-entry::before,.dashboard-room::before,.sala-privada-card::before,.ai-hero-card::before,.ai-in::before,.ai-top::before,.dashboard-action::before,
-.card::after,.about-entry::after,.dashboard-room::after,.sala-privada-card::after,.ai-hero-card::after,.ai-in::after,.ai-top::after,.dashboard-action::after{
-  content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:3;
+.card,.about-entry,.dashboard-room,.sala-privada-card,.ai-hero-card,.ai-in,.dashboard-action,.style-opt,.ai-chip,.btn.o{position:relative}
+.card,.about-entry,.dashboard-room,.sala-privada-card,.ai-hero-card,.ai-in,.dashboard-action{box-shadow:0 0 calc(10px + 26px*var(--br)) color-mix(in srgb,var(--t1) 38%,transparent),inset 0 0 calc(8px + 16px*var(--br)) color-mix(in srgb,var(--t3) 14%,transparent)}
+.card::before,.about-entry::before,.dashboard-room::before,.sala-privada-card::before,.ai-hero-card::before,.ai-in::before,.dashboard-action::before,.style-opt::before,.ai-chip::before,.btn.o::before,
+.card::after,.about-entry::after,.dashboard-room::after,.sala-privada-card::after,.ai-hero-card::after,.ai-in::after,.dashboard-action::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:2.5px;pointer-events:none;z-index:3;
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-.card::before,.about-entry::before,.dashboard-room::before,.sala-privada-card::before,.ai-hero-card::before,.ai-in::before,.ai-top::before,.dashboard-action::before{
-  background:conic-gradient(from var(--ra),var(--t1),var(--t2),var(--t3),var(--t2),var(--t1))}
-.card::after,.about-entry::after,.dashboard-room::after,.sala-privada-card::after,.ai-hero-card::after,.ai-in::after,.ai-top::after,.dashboard-action::after{
-  padding:3px;opacity:calc(.35 + .4*var(--br));filter:blur(2.5px) saturate(1.4);
-  background:conic-gradient(from var(--rb),var(--t3),var(--t1),var(--t2),var(--t1),var(--t3))}
+.card::before,.about-entry::before,.dashboard-room::before,.sala-privada-card::before,.ai-hero-card::before,.ai-in::before,.dashboard-action::before,.style-opt::before,.ai-chip::before,.btn.o::before{
+  background:conic-gradient(from var(--ra),var(--t1),var(--t2),var(--t3),var(--t4),var(--t1))}
+.style-opt::before,.ai-chip::before,.btn.o::before{padding:2px}
+.card::after,.about-entry::after,.dashboard-room::after,.sala-privada-card::after,.ai-hero-card::after,.ai-in::after,.dashboard-action::after{
+  padding:5px;opacity:calc(.4 + .45*var(--br));filter:blur(4px) saturate(1.5);
+  background:conic-gradient(from var(--rb),var(--t4),var(--t3),var(--t2),var(--t1),var(--t4))}
 .ai-in input{position:relative;z-index:6}
-/* Chat: sin borde giratorio; mensajes con borde que fluye y respira */
+/* Barra superior de la sala: sin efecto */
+.ai-top::before,.ai-top::after{display:none!important;content:none!important}
+.ai-top{box-shadow:none!important}
+/* Chat: sin anillo giratorio; mensajes con borde que fluye y respira */
 .ai-msgs::before,.ai-msgs::after{display:none!important}
-.ai-msgs{box-shadow:0 0 calc(8px + 18px*var(--br)) color-mix(in srgb,var(--t1) 24%,transparent),inset 0 0 calc(10px + 22px*var(--br)) color-mix(in srgb,var(--t1) 12%,transparent);border:1px solid color-mix(in srgb,var(--t1) 45%,transparent)}
-.ai-m.bot{border:1.5px solid transparent;background:linear-gradient(#0b1018ee,#0b1018ee) padding-box,linear-gradient(100deg,var(--t1),var(--t2),var(--t3),var(--t2),var(--t1)) border-box;background-size:100% 100%,300% 100%;animation:flowB var(--flow) linear infinite;box-shadow:0 0 calc(5px + 13px*var(--br)) color-mix(in srgb,var(--t1) 40%,transparent)}
-.ai-m.usr{box-shadow:0 0 calc(5px + 12px*var(--br)) color-mix(in srgb,var(--t2) 45%,transparent)}
+.ai-msgs{box-shadow:0 0 calc(8px + 18px*var(--br)) color-mix(in srgb,var(--t1) 28%,transparent),inset 0 0 calc(10px + 22px*var(--br)) color-mix(in srgb,var(--t3) 14%,transparent);border:1px solid color-mix(in srgb,var(--t1) 55%,transparent)}
+.ai-m.bot{border:2px solid transparent;background:linear-gradient(#0b1018f0,#0b1018f0) padding-box,linear-gradient(100deg,var(--t1),var(--t2),var(--t3),var(--t4),var(--t1)) border-box;background-size:100% 100%,300% 100%;animation:flowB var(--flow) linear infinite;box-shadow:0 0 calc(5px + 13px*var(--br)) color-mix(in srgb,var(--t1) 45%,transparent)}
+.ai-m.usr{box-shadow:0 0 calc(5px + 12px*var(--br)) color-mix(in srgb,var(--t2) 50%,transparent)}
 @keyframes flowB{to{background-position:0 0,300% 0}}
 /* Botones: gelatina de malvavisco + ondas de lago */
 .jelly{animation:jelly .8s cubic-bezier(.28,.84,.42,1) both!important}
@@ -589,7 +597,6 @@ body.musica-activa{--flow:2.2s}
 .rip{position:absolute;border-radius:50%;pointer-events:none;z-index:7;transform:translate(-50%,-50%) scale(0);background:radial-gradient(circle,color-mix(in srgb,var(--t2) 70%,#fff) 0%,color-mix(in srgb,var(--t1) 45%,transparent) 45%,transparent 70%);animation:rip .85s ease-out forwards}
 @keyframes rip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
 @media (prefers-reduced-motion:reduce){.ai-m.bot,.jelly,.rip{animation:none!important}}
-
 </style>
 </head>
 <body>
@@ -761,6 +768,7 @@ async function notify(title,msg){
 
 let recEmail="",recUid="",recStep=1,recDoc=null;
 let user=null,isAdmin=false,tab="res",mode="login";
+try{var __r=JSON.parse(localStorage.getItem("sk_ui")||"null");if(__r){if(["res","mis","adm","ven"].indexOf(__r.tab)>-1)tab=__r.tab;if(__r.mode==="reg")mode="reg"}}catch(e){}
 const S={svc:0,date:today(),hour:null,taken:{},mine:[],adm:[],sales:[],adate:today(),msg:"",err:false,wal:""};
 
 function say(m,e){S.msg=m;S.err=!!e}
@@ -789,6 +797,7 @@ function startAuthStateListener(){
     }
     say("");
     render();
+    try{window.__skReady&&window.__skReady(user)}catch(e){}
     if(user){await loadSlots();await loadMine()}
   });
 }
@@ -936,7 +945,7 @@ document.addEventListener("click",async e=>{
   else if(a==="pregBuscar"){const em=$("pe")?$("pe").value.trim():"";if(!em){say("Escribe tu correo.",1);render();return}const q=await db.collection("users").where("email","==",em).get();if(q.empty){say("No encontramos una cuenta con ese correo. Regístrate primero.",1);render();return}const d=q.docs[0];recDoc=d.data();if(!recDoc.security){say("Esta cuenta se creó sin preguntas de seguridad. Usa 'Olvidé mi contraseña'.",1);render();return}recEmail=em;recUid=d.id;recStep=2;say("Ahora responde tus 4 preguntas.");render()}
   else if(a==="pregCambiar"){const npw=$("npw")?$("npw").value:"",cpw=$("cpw")?$("cpw").value:"";if(!recDoc||!recDoc.security){say("Primero busca tu correo.",1);render();return}const ok=normResp($("aq1")?$("aq1").value:"")===recDoc.security.pet&&normResp($("aq2")?$("aq2").value:"")===recDoc.security.food&&normResp($("aq3")?$("aq3").value:"")===recDoc.security.singer&&normResp($("aq4")?$("aq4").value:"")===recDoc.security.sport;if(!ok){say("Alguna respuesta no coincide con la que pusiste al registrarte. Inténtalo de nuevo.",1);render();return}if(npw.length<6){say("La contraseña nueva debe tener al menos 6 caracteres.",1);render();return}if(npw!==cpw){say("Las contraseñas nuevas no coinciden.",1);render();return}await auth.sendPasswordResetEmail(recEmail);mode="login";recStep=1;say("¡Respuestas correctas! Te enviamos un correo a "+recEmail+" para poner tu contraseña nueva. Ábrelo y luego inicia sesión.");render()}
   else if(a==="reset"){const em=$("re").value.trim();if(!em){say("Escribe tu correo arriba.",1);render();return}await auth.sendPasswordResetEmail(em);say("Te enviamos un correo para restablecer tu contraseña en Barbería Sensi King.");render()}
-  else if(a==="out"){ try{ if(typeof stopConjuntoAudio==="function") stopConjuntoAudio(); }catch(e){} try{ if(typeof audioActual!=="undefined" && audioActual){ audioActual.pause(); audioActual.currentTime=0; } }catch(e){} try{ document.body.classList.remove("musica-activa"); }catch(e){} await auth.signOut(); tab="res"; }
+  else if(a==="out"){ try{localStorage.removeItem("sk_ui")}catch(e){} try{ if(typeof stopConjuntoAudio==="function") stopConjuntoAudio(); }catch(e){} try{ if(typeof audioActual!=="undefined" && audioActual){ audioActual.pause(); audioActual.currentTime=0; } }catch(e){} try{ document.body.classList.remove("musica-activa"); }catch(e){} await auth.signOut(); tab="res"; }
   else if(a==="ver"){await user.reload();await user.getIdToken(true);user=auth.currentUser;isAdmin=!!user&&user.email===ADMIN&&user.emailVerified;say(isAdmin?"Administrador de Barbería Sensi King activado.":"Tu correo aún no está verificado.",!isAdmin);render()}
   else if(a==="resend"){await user.sendEmailVerification();say("Correo de verificación reenviado.");render()}
   else if(a==="book"){
@@ -1237,6 +1246,7 @@ render();
     else if(salaVistaAnterior && salaVistaAnterior.loginOpen){document.body.classList.add("login-open");}
     salaVistaAnterior=null;
   }
+  window.__skOpenRoom=openRoom;window.__skCloseRoom=closeRoom;
 
   let saludoMsg=null;
   function mostrarSaludoUnico(){ const s2=(typeof xecoSaludoConMemoria==="function" ? xecoSaludoConMemoria() : saludoConjunto()); if(saludoMsg && saludoMsg.isConnected){ saludoMsg.textContent=s2; return saludoMsg; } saludoMsg=addMsg(s2,"bot"); try{ xecoMem.visitas=(xecoMem.visitas||0)+1; xecoGuardarMemoria(); }catch(e){} return saludoMsg; }
@@ -1890,13 +1900,13 @@ function handleInput(q){
 (function(){
   var root=document.documentElement,body=document.body;
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  var a=0,ph=0,sp=42,last=performance.now();
+  var a=0,ph=0,sp=95,last=performance.now();
   function loop(t){
     var dt=Math.min(.05,(t-last)/1000);last=t;
     var fast=body.classList.contains("musica-activa");
-    sp+=((fast?320:42)-sp)*Math.min(1,dt*2.2);
+    sp+=((fast?420:95)-sp)*Math.min(1,dt*2.2);
     a=(a+sp*dt)%360;
-    ph+=dt*(fast?4.4:1.3);
+    ph+=dt*(fast?4.6:1.7);
     root.style.setProperty("--ra",a.toFixed(1)+"deg");
     root.style.setProperty("--rb",((360-(a*1.4)%360)).toFixed(1)+"deg");
     root.style.setProperty("--br",(.5+.5*Math.sin(ph)).toFixed(3));
@@ -1920,6 +1930,36 @@ function handleInput(q){
     s.addEventListener("animationend",function(){s.remove()});
     el.addEventListener("animationend",function f(ev){if(ev.animationName==="jelly"){el.classList.remove("jelly");el.removeEventListener("animationend",f)}});
   },{passive:true});
+})();
+</script>
+<script>
+/* Recordar dónde estabas: al recargar vuelves tal cual (salvo que cierres sesión) */
+(function(){
+  var H=document.documentElement;
+  window.__skReady=function(u){
+    if(window.__skDone)return;window.__skDone=1;
+    var s=null;try{s=JSON.parse(localStorage.getItem("sk_ui")||"null")}catch(e){}
+    if(s){
+      if(s.login&&!u)document.body.classList.add("login-open");
+      if(s.room&&window.__skOpenRoom){window.__skOpenRoom();try{document.activeElement&&document.activeElement.blur()}catch(e){}}
+      else if(s.y){window.scrollTo(0,s.y)}
+    }
+    requestAnimationFrame(function(){requestAnimationFrame(function(){H.classList.remove("sk-wait")})});
+  };
+  var t=null;
+  function save(){
+    if(H.classList.contains("sk-wait"))return;
+    try{
+      var b=document.body.classList;
+      localStorage.setItem("sk_ui",JSON.stringify({room:b.contains("ai-active"),login:b.contains("login-open"),signed:!!(typeof user!=="undefined"&&user),tab:(typeof tab!=="undefined"?tab:"res"),mode:(typeof mode!=="undefined"?mode:"login"),y:Math.round(window.scrollY||0)}));
+    }catch(e){}
+  }
+  function later(){clearTimeout(t);t=setTimeout(save,250)}
+  new MutationObserver(later).observe(document.body,{attributes:true,attributeFilter:["class"]});
+  document.addEventListener("click",later,true);
+  addEventListener("scroll",later,{passive:true});
+  addEventListener("pagehide",save);
+  document.addEventListener("visibilitychange",function(){if(document.hidden)save()});
 })();
 </script>
 </body>
