@@ -277,18 +277,20 @@ body.ai-active .glow{display:none!important}
 }
 .ai-photo-preview.show{display:inline-block}
 
-/* Artista arriba de XECO IA */
-.artista-actual{font-size:15px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#facc15;margin:4px 0 2px}
-/* Reproductor limpio: sin texto, solo onda + punto verde. Late (efecto 3) + brillo. */
-.eq-bar{position:relative;display:flex;align-items:center;margin:8px 0 10px;height:56px;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--xeco-border,rgba(255,255,255,.28));cursor:pointer;animation:eqLate 1s ease-in-out infinite}
+/* Ecualizador + luces girando en los bordes cuando suena la música */
+.eq-bar{position:relative;display:flex;align-items:center;margin:8px 0 10px;height:56px;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--xeco-border,rgba(255,255,255,.28));cursor:pointer}
 .eq-bar canvas{flex:1;width:100%;height:100%;display:block}
-.eq-bar::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);animation:eqBrillo 2.6s ease-in-out infinite;pointer-events:none}
+.eq-bar .eq-artist{position:relative;z-index:2;margin:0 26px 0 10px;font-weight:800;font-size:13px;letter-spacing:.08em;color:#fff;text-transform:uppercase;white-space:nowrap;text-shadow:0 0 10px rgba(255,255,255,.6)}
 .eq-bar .np-dot{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 10px #22c55e;animation:npPulse 1.4s ease-in-out infinite;z-index:2}
-.eq-bar.is-paused{animation:none}
 .eq-bar.is-paused .np-dot{background:#9ca3af;box-shadow:none;animation:none}
-@keyframes eqLate{0%,100%{transform:scale(1)}50%{transform:scale(1.015)}}
-@keyframes eqBrillo{0%{transform:translateX(-120%)}55%,100%{transform:translateX(120%)}}
 @keyframes npPulse{0%,100%{opacity:1;transform:translateY(-50%) scale(1)}50%{opacity:.5;transform:translateY(-50%) scale(.75)}}
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+body[data-conjunto="urbano"]{--luz1:#facc15;--luz2:#ef4444}
+body[data-conjunto="elegante"]{--luz1:#e8c07a;--luz2:#fff6e0}
+body[data-conjunto="deportivo"]{--luz1:#22d3ee;--luz2:#ffffff}
+body.musica-activa .ai-hero-card,body.musica-activa .ai-msgs,body.musica-activa .sala-privada-card,body.musica-activa .card{position:relative}
+body.musica-activa .ai-hero-card::before,body.musica-activa .ai-msgs::before,body.musica-activa .sala-privada-card::before,body.musica-activa .card::before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--ang),transparent 0deg,var(--luz1) 60deg,var(--luz2) 130deg,transparent 200deg,var(--luz1) 300deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:girarLuz 3.2s linear infinite;pointer-events:none;z-index:2}
+@keyframes girarLuz{to{--ang:360deg}}
 
 
 .style-switcher{
@@ -598,10 +600,10 @@ body[data-conjunto] .btn.o{color:var(--tx)!important}
 
         <div class="ai-hero-txt">
           <h2><span>XECO IA</span> · Barbería Sensi King</h2>
-          <div class="artista-actual" id="artistaActual">Anuel</div>
-          <p id="conjuntoDesc">Conjunto número 3 · Deportivo: estilo activo, degradado limpio y acabado pro en Barbería Sensi King.</p>
+          <p id="conjuntoDesc" style="display:none !important" aria-hidden="true"></p>
           <div class="eq-bar" id="eqBar" role="button" tabindex="0" title="Tocar para pausar / sonar la música">
             <canvas id="eqCanvas" width="640" height="112"></canvas>
+            <span class="eq-artist" id="eqArtist">Anuel</span>
             <span class="np-dot" aria-hidden="true"></span>
           </div>
           <div class="ai-photo-bar">
@@ -964,9 +966,6 @@ render();
     deportivo:{src:"musica/conjunto3.mp3",inicio:0}
   };
   let audioActual=null,musicaSilenciada=false;
-  /* Artista arriba según conjunto (los botones Conjunto 1,2,3 no se tocan) */
-  const ARTISTA={urbano:"BLESSED",elegante:"UB40",deportivo:"Anuel"};
-  /* --- Ecualizador: onda + barras, al ritmo de la música --- */
   const eqCanvas=$("eqCanvas"),eqBar=$("eqBar");
   const eqCtx=eqCanvas?eqCanvas.getContext("2d"):null;
   let eqAudioCtx=null,eqAnalyser=null,eqData=null,eqRaf=0,eqLevels=[];
@@ -995,36 +994,25 @@ render();
       let target=.12;
       if(eqAnalyser&&playing){const v=eqData[Math.floor(i*eqData.length/N)]||0;target=.08+(v/255)*.92}
       else if(playing){target=.25+.55*Math.abs(Math.sin(Date.now()/380+i*1.15))}
-      else if(musicaSilenciada||!audioActual){target=.06}
+      else{target=.06}
       eqLevels[i]=eqLevels[i]==null?target:eqLevels[i]+(target-eqLevels[i])*.35;
       const h=Math.max(4,eqLevels[i]*mid*.92);
       const hue=(eqHue+i*(250/N))%360;
       const blocks=9,bh=h/blocks;
       for(let b=0;b<blocks;b++){
-        const y=mid-b*bh-bh*.35;if(y<2)break;
+        const y=mid-b*bh-bh*.35; if(y<2)break;
         eqCtx.fillStyle=`hsl(${hue} 95% ${52+Math.min(18,b*2)}%)`;
         eqCtx.fillRect(i*slot+2,y,slot-4,Math.max(2,bh*.62));
         eqCtx.fillStyle=`hsla(${hue},95%,50%,${.18*(1-b/blocks)})`;
         eqCtx.fillRect(i*slot+2,mid+4+b*bh+bh*.35,slot-4,Math.max(2,bh*.62));
       }
     }
-    /* Onda (efecto 2) que se mueve */
-    eqCtx.lineWidth=3;eqCtx.lineJoin="round";eqCtx.lineCap="round";
-    eqCtx.beginPath();
-    for(let x=0;x<=W;x+=4){
-      const i=Math.floor(x/W*N);
-      const amp=6+(eqLevels[i]||.1)*34;
-      const y=mid+Math.sin(x*.045+Date.now()/140)*amp*.55+Math.sin(x*.012-Date.now()/260)*amp*.45;
-      if(x===0)eqCtx.moveTo(x,y);else eqCtx.lineTo(x,y);
-    }
-    const grad=eqCtx.createLinearGradient(0,0,W,0);
-    grad.addColorStop(0,`hsl(${eqHue} 95% 60%)`);grad.addColorStop(.5,`hsl(${(eqHue+140)%360} 95% 60%)`);grad.addColorStop(1,`hsl(${(eqHue+260)%360} 95% 60%)`);
-    eqCtx.strokeStyle=grad;eqCtx.shadowColor="rgba(255,255,255,.7)";eqCtx.shadowBlur=8;eqCtx.stroke();eqCtx.shadowBlur=0;
     eqRaf=requestAnimationFrame(drawEq);
   }
   function startEq(){if(!eqRaf)eqRaf=requestAnimationFrame(drawEq)}
   function stopConjuntoAudio(){
     if(audioActual){try{audioActual.pause();audioActual.currentTime=0}catch(e){}audioActual=null}
+    document.body.classList.remove("musica-activa");
   }
   function playConjuntoAudio(tipo){
     stopConjuntoAudio();
@@ -1035,6 +1023,8 @@ render();
     a.addEventListener("loadedmetadata",()=>{try{a.currentTime=m.inicio||0}catch(e){}},{once:true});
     a.addEventListener("error",()=>{if(audioActual===a)audioActual=null});
     audioActual=a;setupEq(a);startEq();
+    document.body.classList.add("musica-activa");
+    a.addEventListener("ended",()=>{if(audioActual===a)document.body.classList.remove("musica-activa")},{once:true});
     const pr=a.play();if(pr&&typeof pr.catch==="function")pr.catch(()=>{});
   }
 
@@ -1135,18 +1125,18 @@ render();
       b.classList.toggle("active",b.dataset.conjunto===k);
     });
     if(k==="urbano"){
-      if(conjuntoDesc)conjuntoDesc.textContent="Conjunto número 1 · Urbano: estilo callejero, actitud y corte al gusto en Barbería Sensi King.";
+      /* texto pequeño debajo del artista eliminado en los 3 conjuntos */
     }else if(k==="elegante"){
-      if(conjuntoDesc)conjuntoDesc.textContent="Conjunto número 2 · Elegante: presencia limpia, acabado fino y detalle de Barbería Sensi King.";
+      /* texto pequeño debajo del artista eliminado en los 3 conjuntos */
     }else{
-      if(conjuntoDesc)conjuntoDesc.textContent="Conjunto número 3 · Deportivo: estilo activo, degradado limpio y acabado pro en Barbería Sensi King.";
+      /* texto pequeño debajo del artista eliminado en los 3 conjuntos */
     }
     if(conjuntoBadge){
       conjuntoBadge.innerHTML=avatarSvg(k);
       conjuntoBadge.setAttribute("data-conjunto",k);
     }
     eqHue=EQ_HUE[k]||EQ_HUE.deportivo;
-    const art=$("artistaActual");if(art)art.textContent=ARTISTA[k]||"Anuel";
+    const eqArtist=$("eqArtist");if(eqArtist)eqArtist.textContent=k==="urbano"?"BLESSED":k==="elegante"?"UB40":"Anuel";
     if(withSound)playConjuntoAudio(k);
   }
 
@@ -1484,17 +1474,14 @@ render();
   btn.addEventListener("click",openRoom);
   if(entryAiBtn) entryAiBtn.addEventListener("click",openRoom);
   closeBtn.addEventListener("click",closeRoom);
-  function toggleMusica(){
+  $("aiMute").addEventListener("click",()=>{
     musicaSilenciada=!musicaSilenciada;
-    const m=$("aiMute");if(m)m.textContent=musicaSilenciada?"🔇 Música":"🔊 Música";
-    if(eqBar)eqBar.classList.toggle("is-paused",musicaSilenciada);
-    if(musicaSilenciada){if(audioActual)audioActual.pause()}
-    else if(audioActual){audioActual.play().catch(()=>{})}
+    $("aiMute").textContent=musicaSilenciada?"🔇 Música":"🔊 Música";
+    if(musicaSilenciada){if(audioActual)audioActual.pause();document.body.classList.remove("musica-activa")}
+    else if(audioActual){audioActual.play().catch(()=>{});document.body.classList.add("musica-activa")}
     else playConjuntoAudio(currentConjunto);
-    startEq();
-  }
-  $("aiMute")?.addEventListener("click",toggleMusica);
-  if(eqBar){eqBar.addEventListener("click",toggleMusica);eqBar.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleMusica()}})}
+  });
+  if(eqBar){eqBar.addEventListener("click",()=>$("aiMute")?.click());eqBar.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("aiMute")?.click()}})}
   startEq();
   let conjuntoGuardado="deportivo";
   try{const saved=localStorage.getItem("sensiKingConjunto");if(["urbano","elegante","deportivo"].includes(saved))conjuntoGuardado=saved}catch(e){}
