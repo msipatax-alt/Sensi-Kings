@@ -566,6 +566,77 @@ button:disabled:active, .btn[disabled]:active, .hr[disabled]:active { transform:
   button:active, .btn:active, .tab:active, .hr:active, .wa:active { transform: translateY(1px) !important; }
 }
 
+
+/* === EFECTO ANIMADO PRO: FLOTA + BRILLO + ONDA AL CLICK === */
+button, .btn, .btn-ai-entry, .tab, .hr, .wa, .ai-chip, .style-opt {
+  overflow: visible;
+  isolation: isolate;
+}
+/* Halo de brillo detrás del botón (siempre sutil, explota al click) */
+button::before, .btn::before, .btn-ai-entry::before, .tab::before, .hr::before, .wa::before, .ai-chip::before, .style-opt::before {
+  content:""; position:absolute; inset:-4px; border-radius:inherit; z-index:-1;
+  background: radial-gradient(ellipse at center, rgba(56,189,248,.45), rgba(56,189,248,0) 70%);
+  opacity:0; filter: blur(10px); transform: scale(.85);
+  transition: opacity .25s ease, transform .35s cubic-bezier(.34,1.56,.64,1);
+  pointer-events:none;
+}
+.wa::before { background: radial-gradient(ellipse at center, rgba(37,211,102,.55), rgba(37,211,102,0) 70%); }
+.tab.on::before, .hr.on::before { opacity:.55; transform:scale(1); }
+/* Al pasar el mouse: flota un poquito + halo */
+button:hover, .btn:hover, .btn-ai-entry:hover, .tab:hover, .hr:hover, .wa:hover, .ai-chip:hover, .style-opt:hover {
+  transform: translateY(-2px) !important;
+}
+button:hover::before, .btn:hover::before, .tab:hover::before, .hr:hover::before, .wa:hover::before, .ai-chip:hover::before, .style-opt:hover::before {
+  opacity:.75; transform: scale(1.12);
+}
+/* Brillo que cruza el botón (destello) */
+button::after, .btn::after, .btn-ai-entry::after, .tab::after, .hr::after, .wa::after, .ai-chip::after, .style-opt::after {
+  content:""; position:absolute; top:0; left:-80%; width:50%; height:100%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
+  transform: skewX(-20deg); opacity:0; pointer-events:none; border-radius:inherit;
+}
+/* AL CLICK: rebote + flotada + destello + halo grande */
+button.btn-clicked, .btn.btn-clicked, .tab.btn-clicked, .hr.btn-clicked, .wa.btn-clicked, .ai-chip.btn-clicked {
+  animation: btnPop .55s cubic-bezier(.34,1.56,.64,1) !important;
+}
+button.btn-clicked::before, .btn.btn-clicked::before, .tab.btn-clicked::before, .hr.btn-clicked::before, .wa.btn-clicked::before {
+  animation: haloBurst .55s ease-out !important; opacity:1 !important;
+}
+button.btn-clicked::after, .btn.btn-clicked::after, .tab.btn-clicked::after, .hr.btn-clicked::after, .wa.btn-clicked::after, .ai-chip.btn-clicked::after {
+  animation: shineSweep .55s ease-out !important;
+}
+@keyframes btnPop {
+  0%{ transform: translateY(2px) scale(.96); }
+  35%{ transform: translateY(-4px) scale(1.06); }
+  60%{ transform: translateY(-1px) scale(1.02); }
+  100%{ transform: translateY(0) scale(1); }
+}
+@keyframes haloBurst {
+  0%{ opacity:1; transform: scale(.9); filter: blur(8px); }
+  100%{ opacity:0; transform: scale(1.7); filter: blur(18px); }
+}
+@keyframes shineSweep {
+  0%{ left:-80%; opacity:0; } 25%{ opacity:1; } 100%{ left:130%; opacity:0; }
+}
+/* Onda / ripple al click */
+.btn-ripple {
+  position:absolute; border-radius:50%; transform: scale(0); pointer-events:none; z-index:2;
+  background: radial-gradient(circle, rgba(255,255,255,.75) 0%, rgba(125,211,252,.45) 45%, transparent 70%);
+  animation: rippleOut .6s ease-out forwards;
+}
+@keyframes rippleOut { to { transform: scale(3.2); opacity:0; } }
+/* Partículas de brillo que salen al click */
+.btn-spark {
+  position:absolute; width:6px; height:6px; border-radius:50%; pointer-events:none; z-index:3;
+  background:#fff; box-shadow:0 0 8px #7dd3fc, 0 0 14px #38bdf8;
+  animation: sparkFly .6s ease-out forwards;
+}
+@keyframes sparkFly { to { transform: translate(var(--sx), var(--sy)) scale(0); opacity:0; } }
+@media (prefers-reduced-motion: reduce) {
+  button.btn-clicked, .btn.btn-clicked { animation:none !important; }
+  .btn-ripple, .btn-spark { display:none !important; }
+}
+
 </style>
 </head>
 <body>
@@ -1847,10 +1918,11 @@ function handleInput(q){
 </script>
 
 <script>
-/* Undimiento táctil: funciona también en móvil donde :active a veces falla */
+/* Undimiento + Animación PRO: flota, brillo, onda y chispas al click */
 (function(){
+  var SEL='button, .btn, .btn-ai-entry, .tab, .hr, .wa, .ai-chip, .style-opt, [role="button"]';
   document.addEventListener('pointerdown', function(e){
-    var b = e.target.closest('button, .btn, .btn-ai-entry, .tab, .hr, .wa, .ai-chip, .style-opt, [role="button"]');
+    var b=e.target.closest(SEL);
     if(b && !b.disabled) b.classList.add('is-pressing');
   }, {passive:true});
   ['pointerup','pointercancel','pointerleave'].forEach(function(ev){
@@ -1858,6 +1930,32 @@ function handleInput(q){
       document.querySelectorAll('.is-pressing').forEach(function(b){ b.classList.remove('is-pressing'); });
     }, {passive:true});
   });
+  document.addEventListener('click', function(e){
+    var b=e.target.closest(SEL);
+    if(!b || b.disabled) return;
+    // 1) Rebote + flotada + halo + destello
+    b.classList.remove('btn-clicked'); void b.offsetWidth; b.classList.add('btn-clicked');
+    setTimeout(function(){ b.classList.remove('btn-clicked'); }, 600);
+    // 2) Onda desde donde hiciste click
+    var r=b.getBoundingClientRect();
+    var x=e.clientX-r.left, y=e.clientY-r.top;
+    var size=Math.max(r.width, r.height);
+    var ripple=document.createElement('span');
+    ripple.className='btn-ripple';
+    ripple.style.cssText='width:'+size+'px;height:'+size+'px;left:'+(x-size/2)+'px;top:'+(y-size/2)+'px;';
+    b.appendChild(ripple);
+    setTimeout(function(){ ripple.remove(); }, 650);
+    // 3) Chispitas de brillo que salen volando
+    for(var i=0;i<6;i++){
+      var s=document.createElement('span');
+      s.className='btn-spark';
+      var ang=(i/6)*Math.PI*2 + Math.random()*.5;
+      var dist=28+Math.random()*26;
+      s.style.cssText='left:'+x+'px;top:'+y+'px;--sx:'+(Math.cos(ang)*dist)+'px;--sy:'+(Math.sin(ang)*dist-10)+'px;';
+      b.appendChild(s);
+      (function(el){ setTimeout(function(){ el.remove(); }, 650); })(s);
+    }
+  }, {passive:true});
 })();
 </script>
 
