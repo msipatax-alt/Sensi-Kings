@@ -277,10 +277,10 @@ body.ai-active .glow{display:none!important}
 }
 .ai-photo-preview.show{display:inline-block}
 
-/* Barra "Sonando": vive debajo de "XECO IA · Barbería Sensi King", no arriba. */
+/* Barra "Sonando": va abajo de todo, debajo de Enviar, con espacio. */
 .now-playing{
-  display:flex;align-items:center;gap:10px;
-  margin:10px 0 0;padding:9px 14px;max-width:100%;width:fit-content;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  margin:14px 0 6px;padding:11px 16px;width:100%;box-sizing:border-box;
   border-radius:99px;border:1px solid var(--xeco-border,rgba(255,255,255,.35));
   background:rgba(0,0,0,.35);color:var(--xeco-tx,#fff);
   font-size:13px;font-weight:700;cursor:pointer;user-select:none;
@@ -613,13 +613,6 @@ body[data-conjunto] .btn.o{color:var(--tx)!important}
 
         <div class="ai-hero-txt">
           <h2><span>XECO IA</span> · Barbería Sensi King</h2>
-          <p id="conjuntoDesc">Conjunto número 3 · Deportivo: estilo activo, degradado limpio y acabado pro en Barbería Sensi King.</p>
-          <div class="now-playing" id="nowPlaying" role="button" tabindex="0" title="Tocar para pausar / sonar la música">
-            <span class="np-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-            <b>Sonando</b>
-            <small id="nowPlayingText">Conjunto 3 · Anuel</small>
-            <span class="np-dot" aria-hidden="true"></span>
-          </div>
           <div class="ai-photo-bar">
             <input type="file" id="facePhotoInput" accept="image/*" style="display:none">
             <button type="button" class="ai-photo-btn" id="facePhotoBtn">📷 Subir foto de rostro</button>
@@ -644,6 +637,12 @@ body[data-conjunto] .btn.o{color:var(--tx)!important}
       <input id="aiInput" type="text" placeholder="Escribe lo que buscas (ej. solo cejas, fade, barba, precios)..." autocomplete="off">
       <button class="btn s ai-send" type="submit">Enviar</button>
     </form>
+    <div class="now-playing" id="nowPlaying" role="button" tabindex="0" title="Tocar para pausar / sonar la música">
+      <span class="np-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <b>Sonando</b>
+      <small id="nowPlayingText">Conjunto 1 · Urbano</small>
+      <span class="np-dot" aria-hidden="true"></span>
+    </div>
   </div>
 </section>
 
@@ -952,7 +951,7 @@ render();
 (function(){
   const box=$("aiBox"),btn=$("aiToggle"),entryAiBtn=$("openAiFromEntry"),closeBtn=$("aiClose");
   const msgs=$("aiMsgs"),chips=$("aiChips"),form=$("aiForm"),inp=$("aiInput");
-  const conjuntoDesc=$("conjuntoDesc"),conjuntoBadge=$("conjuntoEmojiBadge");
+  const conjuntoBadge=$("conjuntoEmojiBadge");
   const photoInput=$("facePhotoInput"),photoBtn=$("facePhotoBtn"),photoPreview=$("facePhotoPreview");
   const xCanvas=$("xecoCanvas"),xCtx=xCanvas.getContext("2d");
 
@@ -1091,13 +1090,6 @@ render();
     document.querySelectorAll(".style-opt").forEach(b=>{
       b.classList.toggle("active",b.dataset.conjunto===k);
     });
-    if(k==="urbano"){
-      if(conjuntoDesc)conjuntoDesc.textContent="Conjunto número 1 · Urbano: estilo callejero, actitud y corte al gusto en Barbería Sensi King.";
-    }else if(k==="elegante"){
-      if(conjuntoDesc)conjuntoDesc.textContent="Conjunto número 2 · Elegante: presencia limpia, acabado fino y detalle de Barbería Sensi King.";
-    }else{
-      if(conjuntoDesc)conjuntoDesc.textContent="Conjunto número 3 · Deportivo: estilo activo, degradado limpio y acabado pro en Barbería Sensi King.";
-    }
     if(conjuntoBadge){
       conjuntoBadge.innerHTML=avatarSvg(k);
       conjuntoBadge.setAttribute("data-conjunto",k);
