@@ -223,26 +223,6 @@ body.ai-active .glow{display:none!important}
   touch-action:manipulation;
 }
 
-
-/* Onda de sonido (en lugar del botón 🔊 Música) */
-.wave-btn{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 12px}
-.wave{display:inline-flex;align-items:center;gap:2px;height:22px}
-.wave i{display:block;width:3px;border-radius:99px;background:var(--xeco-accent,#fff);height:30%;transform-origin:center;transition:height .25s ease,opacity .25s ease}
-.wave-btn.playing .wave i{animation:waveBounce .9s ease-in-out infinite}
-.wave i:nth-child(1){height:22%}.wave i:nth-child(2){height:48%}.wave i:nth-child(3){height:78%}.wave i:nth-child(4){height:38%}
-.wave i:nth-child(5){height:92%}.wave i:nth-child(6){height:58%}.wave i:nth-child(7){height:100%}.wave i:nth-child(8){height:44%}
-.wave i:nth-child(9){height:82%}.wave i:nth-child(10){height:34%}.wave i:nth-child(11){height:68%}.wave i:nth-child(12){height:96%}
-.wave i:nth-child(13){height:52%}.wave i:nth-child(14){height:88%}.wave i:nth-child(15){height:30%}.wave i:nth-child(16){height:74%}
-.wave i:nth-child(17){height:40%}.wave i:nth-child(18){height:98%}.wave i:nth-child(19){height:56%}.wave i:nth-child(20){height:84%}
-.wave i:nth-child(21){height:28%}.wave i:nth-child(22){height:64%}.wave i:nth-child(23){height:90%}.wave i:nth-child(24){height:46%}
-.wave-btn.playing .wave i:nth-child(3n){animation-delay:.12s}
-.wave-btn.playing .wave i:nth-child(3n+1){animation-delay:.28s}
-.wave-btn.playing .wave i:nth-child(4n){animation-delay:.42s}
-.wave-btn.muted .wave i{height:12%!important;opacity:.35;animation:none!important}
-.wave-label{font-size:13px;font-weight:700;white-space:nowrap}
-.wave-artist{font-size:11px;font-weight:600;opacity:.85;white-space:nowrap}
-.conjunto-musica{font-weight:700!important;color:var(--xeco-tx,#fff)!important}
-
 .ai-back{
   background:rgba(255,255,255,.1);color:var(--xeco-tx,#fff);
   border:1px solid var(--xeco-border,rgba(255,255,255,.35));border-radius:99px;
@@ -296,6 +276,35 @@ body.ai-active .glow{display:none!important}
   border:1px solid var(--xeco-accent,#fff);display:none;
 }
 .ai-photo-preview.show{display:inline-block}
+
+/* Barra "Sonando": vive debajo de "XECO IA · Barbería Sensi King", no arriba. */
+.now-playing{
+  display:flex;align-items:center;gap:10px;
+  margin:10px 0 0;padding:9px 14px;max-width:100%;width:fit-content;
+  border-radius:99px;border:1px solid var(--xeco-border,rgba(255,255,255,.35));
+  background:rgba(0,0,0,.35);color:var(--xeco-tx,#fff);
+  font-size:13px;font-weight:700;cursor:pointer;user-select:none;
+  animation:npFloat 3.2s ease-in-out infinite;
+  position:relative;overflow:hidden;
+}
+.now-playing::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);
+  transform:translateX(-130%);animation:npShine 3.2s ease-in-out infinite;pointer-events:none}
+.now-playing b{color:var(--xeco-accent,#facc15);white-space:nowrap}
+.now-playing small{font-weight:500;color:var(--xeco-mut,#cbd5e1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now-playing .np-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 10px #22c55e;flex:0 0 auto;animation:npPulse 1.4s ease-in-out infinite}
+.now-playing.is-paused .np-dot{background:#9ca3af;box-shadow:none;animation:none}
+.now-playing.is-paused .np-eq i{animation-play-state:paused;transform:scaleY(.25)}
+.np-eq{display:flex;align-items:flex-end;gap:3px;height:16px;flex:0 0 auto}
+.np-eq i{display:block;width:3px;border-radius:2px;background:var(--xeco-accent,#facc15);transform-origin:bottom;animation:npEq 0.9s ease-in-out infinite}
+.np-eq i:nth-child(1){animation-delay:0s}.np-eq i:nth-child(2){animation-delay:.15s}.np-eq i:nth-child(3){animation-delay:.3s}
+.np-eq i:nth-child(4){animation-delay:.1s}.np-eq i:nth-child(5){animation-delay:.25s}
+@keyframes npEq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@keyframes npFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes npShine{0%{transform:translateX(-130%)}55%,100%{transform:translateX(130%)}}
+@keyframes npPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.75)}}
+@media(prefers-reduced-motion:reduce){.now-playing,.now-playing::after,.np-eq i,.now-playing .np-dot{animation:none!important}}
+
 
 .style-switcher{
   flex:0 0 176px;
@@ -592,7 +601,7 @@ body[data-conjunto] .btn.o{color:var(--tx)!important}
 
   <header class="ai-top">
     <div class="ai-brand">SALA · <b>XECO IA</b><small>Barbería Sensi King · Conjuntos 1, 2 y 3</small></div>
-    <div style="display:flex;gap:8px"><button class="ai-back wave-btn playing" id="aiMute" type="button" aria-label="Pausar o activar la música"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="wave-label">Sonando</span><span class="wave-artist" id="waveArtist">Conjunto 3 · Anuel</span></button><button class="ai-back" id="aiClose" type="button">← Volver</button></div>
+    <div style="display:flex;gap:8px"><button class="ai-back" id="aiMute" type="button">🔊 Música</button><button class="ai-back" id="aiClose" type="button">← Volver</button></div>
   </header>
 
   <div class="ai-wrap">
@@ -604,7 +613,13 @@ body[data-conjunto] .btn.o{color:var(--tx)!important}
 
         <div class="ai-hero-txt">
           <h2><span>XECO IA</span> · Barbería Sensi King</h2>
-          <p id="conjuntoDesc" class="conjunto-musica">🎵 Conjunto 3 · Anuel</p>
+          <p id="conjuntoDesc">Conjunto número 3 · Deportivo: estilo activo, degradado limpio y acabado pro en Barbería Sensi King.</p>
+          <div class="now-playing" id="nowPlaying" role="button" tabindex="0" title="Tocar para pausar / sonar la música">
+            <span class="np-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <b>Sonando</b>
+            <small id="nowPlayingText">Conjunto 3 · Anuel</small>
+            <span class="np-dot" aria-hidden="true"></span>
+          </div>
           <div class="ai-photo-bar">
             <input type="file" id="facePhotoInput" accept="image/*" style="display:none">
             <button type="button" class="ai-photo-btn" id="facePhotoBtn">📷 Subir foto de rostro</button>
@@ -638,29 +653,15 @@ body[data-conjunto] .btn.o{color:var(--tx)!important}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-let auth=null,db=null,firebaseListo=false,firebaseCargando=null;
-const FIREBASE_CFG={apiKey:"AIzaSyAlU6hNaT0OlFd1IlG3EVV9pN6qIQ0VyMk",authDomain:"sensiking-a10d2.firebaseapp.com",projectId:"sensiking-a10d2",storageBucket:"sensiking-a10d2.firebasestorage.app",messagingSenderId:"74095987518",appId:"1:74095987518:web:d3360e3f58e2b0b5cefa6f"};
-function cargarScript(url){return new Promise((res,rej)=>{const t=document.createElement("script");t.src=url;t.onload=res;t.onerror=()=>rej(new Error("No cargó "+url));document.head.appendChild(t)})}
-async function ensureFirebase(){
-  if(firebaseListo&&auth)return true;
-  if(firebaseCargando)return firebaseCargando;
-  firebaseCargando=(async()=>{
-    try{
-      if(typeof firebase==="undefined"){
-        await cargarScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js");
-        await cargarScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js");
-        await cargarScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js");
-      }
-      if(!firebase.apps||!firebase.apps.length)firebase.initializeApp(FIREBASE_CFG);
-      auth=firebase.auth();db=firebase.firestore();firebaseListo=true;
-      await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
-      startAuthStateListener();
-      return true;
-    }catch(e){console.warn("Firebase aún no disponible:",e);firebaseListo=false;return false}
-    finally{firebaseCargando=null}
-  })();
-  return firebaseCargando;
-}
+firebase.initializeApp({
+  apiKey:"AIzaSyAlU6hNaT0OlFd1IlG3EVV9pN6qIQ0VyMk",
+  authDomain:"sensiking-a10d2.firebaseapp.com",
+  projectId:"sensiking-a10d2",
+  storageBucket:"sensiking-a10d2.firebasestorage.app",
+  messagingSenderId:"74095987518",
+  appId:"1:74095987518:web:d3360e3f58e2b0b5cefa6f"
+});
+const auth=firebase.auth(),db=firebase.firestore();
 const ADMIN="msipatax@gmail.com",WA="51992864467";
 const SV=[
   ["Corte clásico",15],
@@ -727,7 +728,6 @@ function errTxt(e){
 }
 
 function startAuthStateListener(){
-  if(!auth)return;
   auth.onAuthStateChanged(async u=>{
     user=u;
     document.body.classList.toggle("signed-in",!!u);
@@ -746,7 +746,12 @@ function startAuthStateListener(){
 
 /* Mantener la sesión en este navegador incluso al cerrar Chrome o recargar.
    Solo auth.signOut() (botón Salir) debe cerrar la sesión. */
-ensureFirebase();
+auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
+  .then(startAuthStateListener)
+  .catch(error=>{
+    console.warn("No se pudo fijar persistencia LOCAL; se mantiene el inicio de sesión predeterminado de Firebase.",error);
+    startAuthStateListener();
+  });
 
 function render(){
   document.body.classList.toggle("signed-in",!!user);
@@ -767,8 +772,7 @@ function render(){
     <div><label>Correo</label><input id="re" type="email" autocomplete="email"></div>
     <div><label>Contraseña</label><input id="rw" type="password" autocomplete="${mode==="login"?"current-password":"new-password"}"></div></div>
     ${mode==="reg"?`<div class="preg-box"><h3>🔒 Preguntas de seguridad</h3><p class="mut preg-title">Responde estas 4 preguntas. Si olvidas tu contraseña, te las pediremos para recuperarla. Escríbelas tal como las recuerdes.</p><div class="grid"><div><label>¿Cómo se llama tu mascota?</label><input id="rq1" autocomplete="off"></div><div><label>¿Qué plato de comida te gusta?</label><input id="rq2" autocomplete="off"></div><div><label>¿Quién es tu cantante favorito?</label><input id="rq3" autocomplete="off"></div><div><label>¿Cuál es tu deporte favorito?</label><input id="rq4" autocomplete="off"></div></div></div>`: ""}
-    <p><button class="btn" type="button" data-a="${mode==="login"?"login":"reg"}">${mode==="login"?"Entrar":"Registrarme"}</button></p>
-    ${!auth?`<p><button class="btn o s" type="button" data-a="retryFirebase">↻ Reintentar conexión</button> <small class="mut">Si esto no conecta, ábrelo en Chrome, no dentro del chat.</small></p>`:""}
+    <p><button class="btn" data-a="${mode==="login"?"login":"reg"}">${mode==="login"?"Entrar":"Registrarme"}</button></p>
     <div class="msg ${S.err?"e":""}">${esc(S.msg)}</div>
     <p class="mut">${mode==="login"?`¿No tienes cuenta? <a class="l" data-a="tog">Regístrate</a> · <a class="l" data-a="reset">Olvidé mi contraseña</a> · <a class="l" data-a="preg">Responder preguntas</a>`:`¿Ya tienes cuenta? <a class="l" data-a="tog">Inicia sesión</a>`}</p></div>`;
     return;
@@ -862,13 +866,11 @@ document.addEventListener("click",async e=>{
   if(t.dataset.h){S.hour=+t.dataset.h;render();return}
   const a=t.dataset.a;
   try{
-  if(a==="retryFirebase"){say("Conectando…");render();if(await ensureFirebase()){say("¡Conectado! Ya puedes iniciar sesión.");}else{say("Sigue sin conectar. Ábrelo en Chrome (no dentro del chat) y revisa tu internet.",1);}render()}
-  else if(a==="tog"){mode=mode==="login"?"reg":"login";say("");render()}
+  if(a==="tog"){mode=mode==="login"?"reg":"login";say("");render()}
   else if(a==="goBook"){tab="res";render();setTimeout(()=>$("bookingPanel")?.scrollIntoView({behavior:"smooth",block:"start"}),80)}
   else if(a==="openXeco"){openXecoRoom()}
-  else if(a==="login"){const em=$("re").value.trim(),pw=$("rw").value;if(!em||!pw){say("Escribe tu correo y tu contraseña.",1);render();return}if(!(await ensureFirebase())){say("Aún no se pudo conectar con el servidor. Toca «Reintentar conexión» o ábrelo en Chrome.",1);render();return}const b=t;b.disabled=true;const txt=b.textContent;b.textContent="Entrando…";try{await auth.signInWithEmailAndPassword(em,pw)}finally{b.disabled=false;b.textContent=txt}}
+  else if(a==="login"){await auth.signInWithEmailAndPassword($("re").value.trim(),$("rw").value)}
   else if(a==="reg"){
-    if(!(await ensureFirebase())){say("Aún no se pudo conectar con el servidor. Toca «Reintentar conexión».",1);render();return}
     const n=$("rn").value.trim(),p=$("rp").value.trim(),em=$("re").value.trim(),w=$("rw").value;
     if(n.length<2||p.replace(/\D/g,"").length<7){say("Escribe tu nombre y un celular válido.",1);render();return}
     const yaExiste=await db.collection("users").where("email","==",em).get();if(!yaExiste.empty){say("Este correo está registrado, usa otro correo.",1);render();return}
@@ -938,7 +940,7 @@ if(regBtn) regBtn.addEventListener("click",()=>{document.body.classList.add("log
 const sobreLink=$("openSalaPrivada"), sala=$("salaPrivada"), closeSala=$("closeSalaPrivada");
 if(sobreLink&&sala){ sobreLink.addEventListener("click",()=>{ sala.classList.add("open"); sala.setAttribute("aria-hidden","false"); document.body.style.overflow="hidden"; }); }
 if(closeSala&&sala){ closeSala.addEventListener("click",()=>{ sala.classList.remove("open"); sala.setAttribute("aria-hidden","true"); document.body.style.overflow=""; }); sala.addEventListener("click",(e)=>{ if(e.target===sala){ sala.classList.remove("open"); sala.setAttribute("aria-hidden","true"); document.body.style.overflow=""; } }); }
-$("loginFromEntry")?.addEventListener("click",()=>{
+$("loginFromEntry").addEventListener("click",()=>{
   document.body.classList.add("login-open");
   mode="login";say("");render();
   setTimeout(()=>$("app").scrollIntoView({behavior:"smooth",block:"start"}),60);
@@ -970,34 +972,25 @@ render();
     deportivo:"🔥"
   };
 
-  /* Música por conjunto — así queda asignada:
-     Conjunto 1 (urbano)    = BLESSED  -> musica/blessed.mp3
-     Conjunto 2 (elegante)  = UB40     -> musica/ub40.mp3
-     Conjunto 3 (deportivo) = Anuel    -> musica/anuel.mp3
-     Si aún tienes los archivos viejos (conjunto1/2/3.mp3), suenan esos como respaldo. */
+  /* Música por conjunto: sube los MP3 a la carpeta "musica" con estos nombres.
+     "inicio" = segundo desde el que empieza a sonar. */
   const MUSICA={
-    urbano:{src:"musica/blessed.mp3",respaldo:"musica/conjunto1.mp3",inicio:4,numero:1,artista:"BLESSED"},
-    elegante:{src:"musica/ub40.mp3",respaldo:"musica/conjunto2.mp3",inicio:0,numero:2,artista:"UB40"},
-    deportivo:{src:"musica/anuel.mp3",respaldo:"musica/conjunto3.mp3",inicio:0,numero:3,artista:"Anuel"}
+    urbano:{src:"musica/conjunto1.mp3",inicio:4},
+    elegante:{src:"musica/conjunto2.mp3",inicio:0},
+    deportivo:{src:"musica/conjunto3.mp3",inicio:0}
   };
   let audioActual=null,musicaSilenciada=false;
   function stopConjuntoAudio(){
     if(audioActual){try{audioActual.pause();audioActual.currentTime=0}catch(e){}audioActual=null}
   }
-  function playConjuntoAudio(tipo,conRespaldo){
+  function playConjuntoAudio(tipo){
     stopConjuntoAudio();
     if(musicaSilenciada)return;
     const m=MUSICA[tipo];if(!m)return;
-    const src=(conRespaldo&&m.respaldo)?m.respaldo:m.src;
-    const a=new Audio(src);
+    const a=new Audio(m.src);
     a.volume=.6;
     a.addEventListener("loadedmetadata",()=>{try{a.currentTime=m.inicio||0}catch(e){}},{once:true});
-    a.addEventListener("error",()=>{
-      if(audioActual!==a)return;
-      if(!conRespaldo&&m.respaldo){playConjuntoAudio(tipo,true);return}
-      audioActual=null;const b=$("aiMute");if(b)b.classList.remove("playing");
-    });
-    a.addEventListener("ended",()=>{const b=$("aiMute");if(b)b.classList.remove("playing")});
+    a.addEventListener("error",()=>{if(audioActual===a)audioActual=null});
     audioActual=a;
     const pr=a.play();if(pr&&typeof pr.catch==="function")pr.catch(()=>{});
   }
@@ -1098,13 +1091,20 @@ render();
     document.querySelectorAll(".style-opt").forEach(b=>{
       b.classList.toggle("active",b.dataset.conjunto===k);
     });
-    const mm=MUSICA[k];
-    if(conjuntoDesc&&mm)conjuntoDesc.textContent="🎵 Conjunto "+mm.numero+" · "+mm.artista;
-    const wa=$("waveArtist");if(wa&&mm)wa.textContent="Conjunto "+mm.numero+" · "+mm.artista;
+    if(k==="urbano"){
+      if(conjuntoDesc)conjuntoDesc.textContent="Conjunto número 1 · Urbano: estilo callejero, actitud y corte al gusto en Barbería Sensi King.";
+    }else if(k==="elegante"){
+      if(conjuntoDesc)conjuntoDesc.textContent="Conjunto número 2 · Elegante: presencia limpia, acabado fino y detalle de Barbería Sensi King.";
+    }else{
+      if(conjuntoDesc)conjuntoDesc.textContent="Conjunto número 3 · Deportivo: estilo activo, degradado limpio y acabado pro en Barbería Sensi King.";
+    }
     if(conjuntoBadge){
       conjuntoBadge.innerHTML=avatarSvg(k);
       conjuntoBadge.setAttribute("data-conjunto",k);
     }
+    const npTxt=$("nowPlayingText"),npBar=$("nowPlaying");
+    if(npTxt)npTxt.textContent=k==="urbano"?"Conjunto 1 · Urbano":k==="elegante"?"Conjunto 2 · Elegante":"Conjunto 3 · Anuel";
+    if(npBar)npBar.classList.toggle("is-paused",musicaSilenciada);
     if(withSound)playConjuntoAudio(k);
   }
 
@@ -1442,20 +1442,17 @@ render();
   btn.addEventListener("click",openRoom);
   if(entryAiBtn) entryAiBtn.addEventListener("click",openRoom);
   closeBtn.addEventListener("click",closeRoom);
-  function syncWave(){
-    const b=$("aiMute");if(!b)return;
-    b.classList.toggle("muted",musicaSilenciada);
-    b.classList.toggle("playing",!musicaSilenciada);
-    const lab=b.querySelector(".wave-label");if(lab)lab.textContent=musicaSilenciada?"Silenciado":"Sonando";
-    b.setAttribute("aria-label",musicaSilenciada?"Activar la música":"Pausar la música");
-  }
-  $("aiMute")?.addEventListener("click",()=>{
+  function toggleMusica(){
     musicaSilenciada=!musicaSilenciada;
+    const m=$("aiMute");if(m)m.textContent=musicaSilenciada?"🔇 Música":"🔊 Música";
+    const npBar=$("nowPlaying");if(npBar)npBar.classList.toggle("is-paused",musicaSilenciada);
     if(musicaSilenciada){if(audioActual)audioActual.pause()}
     else if(audioActual){audioActual.play().catch(()=>{})}
     else playConjuntoAudio(currentConjunto);
-    syncWave();
-  });
+  }
+  $("aiMute")?.addEventListener("click",toggleMusica);
+  const npBar=$("nowPlaying");
+  if(npBar){npBar.addEventListener("click",toggleMusica);npBar.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleMusica()}})}
   let conjuntoGuardado="deportivo";
   try{const saved=localStorage.getItem("sensiKingConjunto");if(["urbano","elegante","deportivo"].includes(saved))conjuntoGuardado=saved}catch(e){}
   applyConjunto(conjuntoGuardado,false);
@@ -1511,15 +1508,6 @@ render();
   }
   for(let i=0;i<5;i++)setTimeout(spawn,i*500);
   setInterval(spawn,1500);
-})();
-</script>
-
-<script>
-(function(){
-  var b=document.getElementById("loginFromEntry"),r=document.getElementById("registerFromEntry");
-  function abrir(m){document.body.classList.add("login-open");if(typeof mode!=="undefined")mode=m;if(typeof say==="function")say("");if(typeof render==="function")render();setTimeout(function(){var a=document.getElementById("app");if(a)a.scrollIntoView({behavior:"smooth",block:"start"})},60)}
-  if(b&&!b.dataset.respaldo){b.dataset.respaldo="1";b.addEventListener("click",function(){abrir("login")})}
-  if(r&&!r.dataset.respaldo){r.dataset.respaldo="1";r.addEventListener("click",function(){abrir("reg")})}
 })();
 </script>
 </body>
