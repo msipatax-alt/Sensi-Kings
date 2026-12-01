@@ -567,42 +567,43 @@ button:disabled:active, .btn[disabled]:active, .hr[disabled]:active { transform:
 }
 
 
-/* ===== MEGA FIX FINAL — TODO EN UN SOLO BLOQUE, MANDA SOBRE TODO ===== */
-/* --- 1) Paletas por conjunto (una sola, en todos lados) --- */
-body[data-conjunto="urbano"]{ --luz1:#facc15; --luz2:#38bdf8; --luz3:#ef4444; }
-body[data-conjunto="elegante"]{ --luz1:#e8c07a; --luz2:#fff6e0; --luz3:#b45309; }
-body[data-conjunto="deportivo"]{ --luz1:#22c55e; --luz2:#e8eaed; --luz3:#4ade80; }
-.ai-stage.theme-urbano{ --luz1:#facc15; --luz2:#38bdf8; --luz3:#ef4444; }
-.ai-stage.theme-elegante{ --luz1:#e8c07a; --luz2:#fff6e0; --luz3:#b45309; }
-.ai-stage.theme-deportivo{ --luz1:#22c55e; --luz2:#e8eaed; --luz3:#4ade80; }
+/* ===== V4 ONDAS — YA NO GIRA COMO GUSANO, SE SIENTE COMO OLAS ===== */
+/* La clave: 1) sin huecos transparentes (eso hacía el gusano), 2) va y vuelve (alternate), 3) 2 capas que se cruzan y mezclan los colores */
 @property --ang{ syntax:"<angle>"; initial-value:0deg; inherits:false; }
-@keyframes girarLuz{ from{ --ang:0deg; } to{ --ang:360deg; } }
-@keyframes girarExtremo{ from{ --ang:0deg; } to{ --ang:360deg; } }
-/* --- 2) TODA LA WEB: todos los cuadros con borde giratorio infinito --- */
-body .card, body .about-entry, body .dashboard-room, body .sala-privada-card,
-body .ai-hero-card, body .ai-in, body .ai-top, body .ai-msg, body .ai-chip, body .dashboard-action{
-  position:relative !important;
-}
+@property --ang2{ syntax:"<angle>"; initial-value:360deg; inherits:false; }
+@keyframes ondaVaVuelve{ from{ --ang:0deg; } to{ --ang:360deg; } }
+@keyframes ondaVuelveVa{ from{ --ang2:360deg; } to{ --ang2:0deg; } }
+@keyframes ondaExtrema{ from{ --ang:0deg; } to{ --ang:360deg; } }
+@keyframes ondaExtrema2{ from{ --ang2:360deg; } to{ --ang2:0deg; } }
+/* Capa 1: borde-onda principal — degradado CONTINUO y suave, sin cortes */
 body .card::before, body .about-entry::before, body .dashboard-room::before, body .sala-privada-card::before,
-body .ai-hero-card::before, body .ai-in::before, body .ai-top::before, body .ai-msg::before, body .ai-chip::before{
-  content:"" !important; display:block !important;
-  position:absolute !important; inset:-2px !important; border-radius:inherit !important; padding:2px !important;
+body .ai-hero-card::before, body .ai-in::before, body .ai-top::before, body .ai-msg::before, body .ai-chip::before, body .dashboard-action::before{
   background: conic-gradient(from var(--ang),
-    var(--luz1) 0deg, var(--luz2) 110deg, var(--luz3) 210deg, var(--luz1) 320deg, var(--luz2) 360deg) !important;
+    var(--luz1) 0%, var(--luz2) 28%, var(--luz3) 52%, var(--luz1) 76%, var(--luz2) 100%) !important;
+  animation: ondaVaVuelve 4.5s ease-in-out infinite alternate !important;
+  animation-iteration-count: infinite !important; animation-play-state: running !important;
+  filter: none !important;
+}
+/* Capa 2: onda de luz suave por DEBAJO, que va en sentido contrario — al cruzarse, los colores se combinan solos */
+body .card::after, body .about-entry::after, body .dashboard-room::after, body .sala-privada-card::after,
+body .ai-hero-card::after, body .ai-in::after, body .ai-top::after, body .dashboard-action::after{
+  content:"" !important; display:block !important;
+  position:absolute !important; inset:-3px !important; border-radius:inherit !important; padding:3px !important;
+  background: conic-gradient(from var(--ang2),
+    var(--luz3) 0%, var(--luz1) 30%, var(--luz2) 55%, var(--luz3) 80%, var(--luz1) 100%) !important;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
   -webkit-mask-composite: xor !important; mask-composite: exclude !important;
-  animation: girarLuz 3.2s linear infinite !important;
+  animation: ondaVuelveVa 5.5s ease-in-out infinite alternate !important;
   animation-iteration-count: infinite !important; animation-play-state: running !important;
-  pointer-events:none !important; z-index:5 !important;
+  pointer-events:none !important; z-index:4 !important; opacity:.55 !important; filter: blur(1.5px) saturate(1.2) !important;
 }
-/* Mensajes y chips: borde finito */
-body .ai-msg::before, body .ai-chip::before{ inset:-1px !important; padding:1.5px !important; animation-duration:4s !important; }
-/* Input: sin línea blanca tapando, texto clarito */
-body .ai-in::before{ z-index:1 !important; }
-body .ai-in input{ position:relative !important; z-index:3 !important; }
-#aiInput{ color:#fff !important; caret-color:var(--xeco-accent,#facc15) !important; background:rgba(0,0,0,.55) !important; }
-#aiInput::placeholder{ color:rgba(255,255,255,.55) !important; opacity:1 !important; }
-/* --- 3) MODO EXTREMO: conjunto 1 (urbano) + música sonando = TODO A FULL, SIN PARAR --- */
+/* Mensajes y chips: solo 1 onda, más tranquila y fina (si no se ve cargado) */
+body .ai-msg::after, body .ai-chip::after{ display:none !important; content:none !important; }
+body .ai-msg::before, body .ai-chip::before{ animation-duration:5.5s !important; }
+/* Input: la onda 2 no tapa el texto */
+body .ai-in::after{ z-index:1 !important; }
+body .ai-in input{ position:relative !important; z-index:6 !important; }
+/* --- MODO EXTREMO: conjunto 1 + música = olas más rápidas, más luz, pero SIGUEN YENDO Y VOLVIENDO --- */
 body[data-conjunto="urbano"].musica-activa .card::before,
 body[data-conjunto="urbano"].musica-activa .about-entry::before,
 body[data-conjunto="urbano"].musica-activa .dashboard-room::before,
@@ -610,48 +611,26 @@ body[data-conjunto="urbano"].musica-activa .sala-privada-card::before,
 body[data-conjunto="urbano"].musica-activa .ai-hero-card::before,
 body[data-conjunto="urbano"].musica-activa .ai-in::before,
 body[data-conjunto="urbano"].musica-activa .ai-top::before{
-  inset:-3px !important; padding:3px !important;
-  background: conic-gradient(from var(--ang),
-    #facc15 0deg, #38bdf8 70deg, #ef4444 140deg, #facc15 210deg, #38bdf8 280deg, #ef4444 360deg) !important;
-  animation: girarExtremo 1.5s linear infinite !important;
-  animation-iteration-count: infinite !important;
-  filter: saturate(1.5) brightness(1.3) drop-shadow(0 0 6px rgba(250,204,21,.55)) !important;
+  animation: ondaExtrema 2s ease-in-out infinite alternate !important;
+  filter: saturate(1.4) brightness(1.25) !important;
+}
+body[data-conjunto="urbano"].musica-activa .card::after,
+body[data-conjunto="urbano"].musica-activa .about-entry::after,
+body[data-conjunto="urbano"].musica-activa .dashboard-room::after,
+body[data-conjunto="urbano"].musica-activa .sala-privada-card::after,
+body[data-conjunto="urbano"].musica-activa .ai-hero-card::after,
+body[data-conjunto="urbano"].musica-activa .ai-in::after,
+body[data-conjunto="urbano"].musica-activa .ai-top::after{
+  animation: ondaExtrema2 2.6s ease-in-out infinite alternate !important;
+  opacity:.75 !important; filter: blur(2px) saturate(1.4) brightness(1.2) !important;
 }
 body[data-conjunto="urbano"].musica-activa .ai-msg::before,
 body[data-conjunto="urbano"].musica-activa .ai-chip::before{
-  inset:-2px !important; padding:2px !important;
-  animation: girarExtremo 1.5s linear infinite !important;
-  filter: saturate(1.5) brightness(1.3) !important;
-}
-/* En modo extremo los cuadros también respiran con un glow ordenado (no tapa nada) */
-body[data-conjunto="urbano"].musica-activa .card,
-body[data-conjunto="urbano"].musica-activa .about-entry,
-body[data-conjunto="urbano"].musica-activa .dashboard-room,
-body[data-conjunto="urbano"].musica-activa .ai-hero-card{
-  animation: glowExtremo 2.4s ease-in-out infinite !important;
-}
-@keyframes glowExtremo{
-  0%,100%{ box-shadow: 0 0 0 rgba(250,204,21,0), 0 0 18px rgba(56,189,248,.12); }
-  50%{ box-shadow: 0 0 0 rgba(250,204,21,0), 0 0 32px rgba(250,204,21,.28), 0 0 48px rgba(56,189,248,.18); }
-}
-/* --- 4) XECO IA a la DERECHA flotando, WhatsApp arriba --- */
-.ai-btn{
-  position:fixed !important; left:auto !important; right:16px !important;
-  bottom:calc(16px + env(safe-area-inset-bottom,0)) !important; z-index:30 !important;
-  animation: xecoFloat 3s ease-in-out infinite !important;
-}
-.ai-btn:active, .ai-btn.is-pressing{ animation-play-state:paused !important; transform: translateY(2px) scale(.97) !important; }
-@keyframes xecoFloat{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-6px); } }
-.wa{ position:fixed !important; left:auto !important; right:16px !important; bottom:calc(76px + env(safe-area-inset-bottom,0)) !important; z-index:30 !important; }
-/* --- 5) Botones sin lag: solo hundimiento + micro-partículas --- */
-.btn::after{ display:none !important; content:none !important; }
-button:active, .btn:active, .tab:active, .hr:active, .wa:active, .ai-chip:active, .style-opt:active, .ai-btn:active{
-  transform: translateY(1px) scale(.98) !important; filter:none !important;
-  box-shadow: inset 0 2px 4px rgba(0,0,0,.35), 0 1px 2px rgba(0,0,0,.30) !important;
-  transition-duration:.05s !important;
+  animation: ondaExtrema 2s ease-in-out infinite alternate !important;
 }
 @media (prefers-reduced-motion: reduce){
-  body .card::before, body .ai-hero-card::before, body .ai-in::before, .ai-btn{ animation:none !important; }
+  body .card::before, body .card::after, body .ai-hero-card::before, body .ai-hero-card::after,
+  body .ai-in::before, body .ai-in::after{ animation:none !important; }
 }
 
 </style>
