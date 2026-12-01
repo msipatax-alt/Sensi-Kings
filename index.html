@@ -623,9 +623,9 @@ body[data-conjunto] .btn.o{color:var(--tx)!important}
       <aside class="style-switcher" aria-label="Cambiar conjuntos de XECO IA">
         <div class="style-switcher-title">Cambiar conjuntos</div>
         <div class="style-switcher-grid">
-          <button type="button" class="style-opt" data-conjunto="urbano">número 1</button>
+          <button type="button" class="style-opt active" data-conjunto="deportivo">número 1</button>
           <button type="button" class="style-opt" data-conjunto="elegante">número 2</button>
-          <button type="button" class="style-opt active" data-conjunto="deportivo">número 3</button>
+          <button type="button" class="style-opt" data-conjunto="urbano">número 3</button>
         </div>
       </aside>
     </div>
@@ -949,7 +949,7 @@ render();
   const xCanvas=$("xecoCanvas"),xCtx=xCanvas.getContext("2d");
 
   const HOME_CHIPS=["Solo cejas","Corte degradado","Corte + barba","Precios","📷 Subir foto","Asesoría completa"];
-  const SALUDO_CONJUNTO={urbano:"Oe mano, ¿qué fue, causa? ¿Qué tal tu día, mano? Bienvenido a Barbería Sensi King, pe. ¿Qué nos hacemos hoy, causa? ¿Degradado, clásico, barba, cejas o el completo?",elegante:"Hola, mi estimado. Qué gusto saludarlo. ¿Cómo estuvo su día, mi estimado? Bienvenido a Barbería Sensi King. ¿Qué se realizará el día de hoy? ¿Un corte, barba, cejas o el servicio completo?",deportivo:"Hola hermano, ¿qué fue, mano? ¿Qué tal tu día, hermano? Bienvenido a Barbería Sensi King, hermano. ¿Qué nos hacemos hoy? ¿Corte, barba, cejas o el completo?"};
+  const SALUDO_CONJUNTO={urbano:"Oe mano, ¿qué fue, causa? ¿Qué tal tu día, mano? Bienvenido a Barbería Sensi King, pe. ¿Qué nos hacemos hoy, causa? ¿Degradado, clásico, barba, cejas o el completo?",elegante:"Hola, mi estimado. Qué gusto saludarlo, con todo respeto y una sonrisa, mi estimado. ¿Cómo estuvo su día? Bienvenido a Barbería Sensi King. ¿Qué se realizará el día de hoy? ¿Un corte, barba, cejas o el servicio completo?",deportivo:"Hola hermano, ¿qué fue, mano? ¿Qué tal tu día, hermano? Bienvenido a Barbería Sensi King, hermano. ¿Qué nos hacemos hoy? ¿Corte, barba, cejas o el completo?"};
   function saludoConjunto(){return SALUDO_CONJUNTO[currentConjunto]||SALUDO_CONJUNTO.deportivo;}
   const SUGERENCIAS_ROTATIVAS=[["Quiero un Mid Fade","¿Qué corte me queda bien?","Precios","📷 Subir foto"],["Quiero un Low Fade","Quiero verme fachero","Corte + barba","¿Qué estilo uso?"],["Quiero un Taper Fade","Tengo una fiesta","Solo cejas","Asesoría completa"],["Quiero un French Crop","Tengo una cita","Solo barba","¿Cuánto dura el corte?"],["Quiero un Edgar","Voy a ver a las bellakas 😏","Corte degradado","¿Qué me recomiendas?"],["Quiero un Mullet","Quiero un cambio total","Servicio completo","Horario"],["¿Qué corte me va con mi cara?","Quiero algo elegante","Corte clásico","Reservar cita"],["Quiero un Buzz Cut","Quiero algo urbano","Degradado con diseño","📷 Analiza mi foto"]];
   let idxSugerencia=0, timerSugerencias=null;
@@ -1150,7 +1150,7 @@ render();
     eqHue=EQ_HUE[k]||EQ_HUE.deportivo;
     const eqArtist=$("eqArtist");if(eqArtist)eqArtist.textContent=k==="urbano"?"BLESSED":k==="elegante"?"UB40":"Anuel";
     if(withSound)playConjuntoAudio(k);
-    try{if(document.body.classList.contains("ai-active")){mostrarSaludoUnico();setChips(SUGERENCIAS_ROTATIVAS[0]);}}catch(e){}
+    try{if(document.body.classList.contains("ai-active")){mostrarSaludoUnico();setChips(SUGERENCIAS_ROTATIVAS[0]); const conf = k==="urbano" ? "Listo mano, ya cambié, causa. Ahora te hablo con jerga y todo pe, full peruano, causa. Dime, ¿qué nos hacemos hoy, mano?" : k==="elegante" ? "Perfecto, mi estimado. A partir de ahora le hablo como un caballero, con respeto, con usted, y con un toque de humor, mi estimado. ¿Qué se realizará el día de hoy?" : "Listo hermano, ya cambié. Ahora te hablo como universitario, como amigo, tranquilo, hermano. Dime, ¿qué nos hacemos hoy?"; addMsg(conf,"bot"); }}catch(e){}
   }
 
   let salaVistaAnterior=null;
@@ -1437,8 +1437,9 @@ render();
   function xecoOlvidarTodo(){ try{ localStorage.removeItem(XECO_MEM_KEY); }catch(e){} xecoMem=xecoMemVacia(); }
   function xecoQueRecuerdo(){ const p=[]; if(xecoMem.nombre) p.push("te llamas "+xecoMem.nombre); if(xecoMem.ultimoCorte) p.push("tu último corte fue "+xecoMem.ultimoCorte); if(xecoMem.cortesAnteriores.length) p.push("antes te hiciste: "+xecoMem.cortesAnteriores.slice(-3).join(", ")); if(xecoMem.estilo) p.push("tu estilo es "+xecoMem.estilo); if(xecoMem.ocasion) p.push("la última vez ibas para "+xecoMem.ocasion); if(xecoMem.rostro) p.push("tu rostro es "+xecoMem.rostro); if(xecoMem.piel) p.push("tu piel es "+xecoMem.piel); if(xecoMem.cabello) p.push("tu cabello es "+xecoMem.cabello); if(xecoMem.barba) p.push(xecoMem.barba); if(xecoMem.clima) p.push("por donde vives hace "+xecoMem.clima); if(xecoMem.gustos.length) p.push("te gusta: "+xecoMem.gustos.slice(-3).join(", ")); if(xecoMem.presupuesto) p.push("tu presupuesto es "+xecoMem.presupuesto); if(xecoMem.cuando) p.push("quieres venir "+xecoMem.cuando); if(xecoMem.visitas>1) p.push("ya me visitaste "+xecoMem.visitas+" veces"); if(xecoMem.ultimaVisita) p.push("tu última visita fue el "+new Date(xecoMem.ultimaVisita).toLocaleDateString("es-PE")); return p; }
   function xecoHabla(o){ if(currentConjunto==="urbano") return o.jerga; if(currentConjunto==="elegante") return o.adulto; return o.amigo; }
-  function xecoApertura(){ const n=xecoMem.turno; if(currentConjunto==="urbano"){ const l=["Oe mano,","Qué fue, causa,","Habla bien, causa,","Ah ya, mano,","Ya tú sabes, mano,","De una, causa,","Oe causita,","Qué fue pe, mano,","Ya te capté, mano,","Te entiendo, causa,"]; return l[n%l.length]; } if(currentConjunto==="elegante"){ const l=["Mi estimado,","Con mucho gusto, mi estimado,","Perfecto, mi estimado,","Claro que sí, mi estimado,","Lo entiendo, mi estimado,"]; return l[n%l.length]; } const l=["Hola hermano,","Qué fue, mano,","Ah ya, hermano,","De una, hermano,","Habla bien, hermano,","Qué fue pe, hermano,","Ya te capté, hermano,"]; return l[n%l.length]; }
+  function xecoApertura(){ const n=xecoMem.turno; if(currentConjunto==="urbano"){ const l=["Oe mano,","Qué fue, causa,","Habla bien, causa,","Ah ya, mano,","Ya tú sabes, mano,","De una, causa,","Oe causita,","Qué fue pe, mano,","Ya te capté, mano,","Te entiendo, causa,"]; return l[n%l.length]; } if(currentConjunto==="elegante"){ const l=["Mi estimado,","Con mucho gusto, mi estimado,","Perfecto, mi estimado,","Claro que sí, mi estimado,","Lo entiendo, mi estimado,","Con todo respeto y una sonrisa, mi estimado,","Como un caballero, mi estimado,"]; return l[n%l.length]; } const l=["Hola hermano,","Qué fue, mano,","Ah ya, hermano,","De una, hermano,","Habla bien, hermano,","Qué fue pe, hermano,","Ya te capté, hermano,"]; return l[n%l.length]; }
   function xecoCorregir(s){ let x=" "+s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")+" "; const rep=[["kdobajeiw","que me hago"],["kmehago","que me hago"],["cuantomecuesta","cuanto me cuesta"],["medejasfino","me dejas fino"],["kiero","quiero"],["kero","quiero"],["korte","corte"],["ke","que"],["kuanto","cuanto"],["kambiar","cambiar"],["mako","mano"],["makp","mano"],["vorte","corte"],["crt","corte"],["dgrdd","degradado"],["brb","barba"],["cjs","cejas"],["prc","precio"],["mid feid","mid fade"],["midfay","mid fade"],["mit fade","mid fade"],["lo feid","low fade"],["jai feid","high fade"],["taper fei","taper fade"],["molet","mullet"],["bas kat","buzz cut"],["k fue","que fue"],["toy","estoy"],["tamos","estamos"],["xq","por que"],["bkn","bacan"],["d1","de una"],["al tk","al toque"],["haircut","corte"],["beard","barba"],["price","precio"],["how much","cuanto cuesta"],["ola","hola"],["q tal","que tal"],["q corte","que corte"],["me keda","me queda"],["k significa","que significa"],["k es","que es"],["m llamo","me llamo"],["m nombre","mi nombre"],["mñn","manana"],["mñna","manana"],["oy","hoy"],["pa","para"]]; rep.forEach(([aa,bb])=>{x=x.split(aa).join(bb);}); return x.trim(); }
+  function xecoSinTilde(s){ return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
   function xecoSentimiento(s){ if(/triste|bajonead|deprim|llorar|verguenza|miedo|nervios|ansiedad|me dejaron|terminamos|me fue mal|estoy mal/.test(s)) return "triste"; if(/feliz|contento|alegre|genial|emocionad|estoy bien|todo bien/.test(s)) return "feliz"; if(/apurado|rapido|al toque|urgente|de una/.test(s)) return "apurado"; if(/enojad|molesto|rabia|me quedo mal|me malograron|no me gusto|me cagaron|queja|reclamo/.test(s)) return "molesto"; if(/indeciso|no se|duda|nose|que me hago|ayudame/.test(s)) return "indeciso"; return ""; }
   /* --- CEREBRO AUTÓNOMO: entiende intención, entidades, seguimiento, corrección, comparación --- */
   function xecoEntender(s){
@@ -1470,7 +1471,7 @@ render();
     else if(/tarea|examen|matematica|colegio|universidad|estudio/.test(s)) r.offtopic="estudio";
     else if(/novia|flaca|enamorado|amor|corazon roto/.test(s)) r.offtopic="amor";
     // cortes mencionados (hasta 2 para comparar)
-    const encontrados=XECO_CORTES.filter(c=>s.includes(c.toLowerCase()));
+    const encontrados=XECO_CORTES.filter(c=>s.includes(xecoSinTilde(c)));
     if(encontrados.length>=1) r.corte=encontrados[0];
     if(encontrados.length>=2){ r.corte2=encontrados[1]; r.comparar=true; }
     if(/mid|low|high|taper|drop|burst|skin/.test(s) && !r.corte){ const m=s.match(/(mid|low|high|taper|drop|burst|skin)\s*fade/); if(m) r.corte=m[0].split(" ").map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(" "); }
@@ -1493,7 +1494,7 @@ render();
     const desc={"Mid Fade":"ni tan alto ni tan bajo, el más versátil, queda bien casi con todo","Low Fade":"más suave, más elegante, se nota menos el degradado","High Fade":"más marcado, más fuerte, se ve el degradado desde arriba","Taper Fade":"limpio y prolijo, ideal para trabajo y compromisos","Buzz Cut":"rapado, fresco, fácil de mantener","Mullet":"más largo atrás, más urbano, más atrevido","French Crop":"flequillo al frente, moderno y fácil de peinar","Slick Back":"todo para atrás, elegante, con presencia"};
     return {c1:desc[c1]||"limpio y versátil", c2:desc[c2]||"limpio y versátil"};
   }
-  function xecoResponder(textoOriginal, esFoto){
+  function xecoResponder(textoOriginal, esFoto){ try{const __sv=localStorage.getItem("sensiKingConjunto"); if(["urbano","elegante","deportivo"].includes(__sv)) currentConjunto=__sv;}catch(e){} 
     xecoMem.turno++;
     const s=xecoCorregir(textoOriginal.toLowerCase());
     const ent=xecoEntender(s);
@@ -1570,10 +1571,11 @@ render();
     // --- Si todavía no sabe tu nombre, preguntarlo 1 sola vez ---
     if(!xecoMem.nombre && !xecoMem.askedNombre){ xecoMem.askedNombre=true; xecoGuardarMemoria(); return {texto: ap+" "+xecoHabla({jerga:"Oe mano, antes de seguir, ¿cómo te llamas, causa? Para acordarme de ti, pe. La próxima vez que entres te saludo por tu nombre y me acuerdo de tu corte, tu estilo y todo, mano.", adulto:"Mi estimado, antes de seguir, ¿cómo se llama usted? Para recordarlo. La próxima vez que entre lo saludo por su nombre y recuerdo su corte, su estilo y todo.", amigo:"Oye hermano, antes de seguir, ¿cómo te llamas, mano? Para acordarme de ti. La próxima vez que entres te saludo por tu nombre y me acuerdo de tu corte, tu estilo y todo."}) , chips:["Me llamo...","Quiero un Mid Fade","📷 Subir foto","Precios"]}; }
     // --- Recomendación final: 1 corte, con PORQUÉ basado en TODO lo que dijo + memoria ---
-    const pedido=ent.corte||XECO_CORTES.find(c=>s.includes(c.toLowerCase()));
-    let ci; if(pedido){ ci=[pedido,"Te va bien porque es limpio y combina con tu estilo y tu ocasión.",1]; xecoMem.propuestos.push(pedido); } else { ci=xecoCorte(xecoMem.rostro||"", xecoMem.estilo||"", xecoMem.ocasion||""); xecoMem.propuestos.push(ci[0]); }
+    const pedido=ent.corte||XECO_CORTES.find(c=>s.includes(xecoSinTilde(c)));
+    let pedidoExacto=!!pedido; let ci; if(pedido){ ci=[pedido,"Te va bien porque es limpio y combina con tu estilo y tu ocasión.",1]; xecoMem.propuestos.push(pedido); } else { ci=xecoCorte(xecoMem.rostro||"", xecoMem.estilo||"", xecoMem.ocasion||""); xecoMem.propuestos.push(ci[0]); }
     if(xecoMem.ultimoCorte && xecoMem.ultimoCorte!==ci[0] && !xecoMem.cortesAnteriores.includes(xecoMem.ultimoCorte)) xecoMem.cortesAnteriores.push(xecoMem.ultimoCorte);
     xecoMem.ultimoCorte=ci[0]; xecoMem.acepto=ci[2]; xecoMem.ultimoTema="corte"; xecoGuardarMemoria();
+    if(pedidoExacto){ xecoGuardarMemoria(); return {texto: xecoResumir(ap+" "+apoyo+xecoHabla({jerga:"Ya, mano, vamos con "+pedido+", causa. Tú lo pediste, tú mandas, pe. Te lo dejo bien marcado, limpio, te deja "+j1+", causa. "+(xecoMem.rostro?"":"Y ojo, mano, todavía no me has subido foto, así que no te voy a inventar tu rostro, pe. Si subes tu foto te lo afino más, causa. ")+"", adulto:"Ya, mi estimado, vamos con "+pedido+". Usted lo pidió, usted manda. Se lo dejo bien marcado, limpio. "+(xecoMem.rostro?"":"Y ojo, mi estimado, todavía no me ha subido foto, así que no le voy a inventar su rostro. Si sube su foto se lo afino más. ")+"", amigo:"Ya, hermano, vamos con "+pedido+", hermano. Tú lo pediste, tú mandas. Te lo dejo bien marcado, limpio, te deja "+j1+", hermano. "+(xecoMem.rostro?"":"Y ojo, hermano, todavía no me has subido foto, así que no te voy a inventar tu rostro. Si subes tu foto te lo afino más, hermano. ")+""}), text), chips:["Sí, ese","Probamos con otro corte","Precios","Reservar cita"]}; }
     const porque = (dijoEstilo||dijoOcasion||dijoRostro||xecoMem.rostro) ? xecoHabla({jerga:" Te lo digo porque me dijiste que tu estilo es "+(dijoEstilo||xecoMem.estilo||"urbano")+(dijoOcasion?" y vas para "+dijoOcasion:"")+(dijoRostro||xecoMem.rostro?" y tu rostro es "+(dijoRostro||xecoMem.rostro):"")+", causa.", adulto:" Se lo recomiendo porque me indicó que su estilo es "+(dijoEstilo||xecoMem.estilo||"elegante")+(dijoOcasion?" y va para "+dijoOcasion:"")+(dijoRostro||xecoMem.rostro?" y su rostro es "+(dijoRostro||xecoMem.rostro):"")+", mi estimado.", amigo:" Te lo digo porque me dijiste que tu estilo es "+(dijoEstilo||xecoMem.estilo||"urbano")+(dijoOcasion?" y vas para "+dijoOcasion:"")+(dijoRostro||xecoMem.rostro?" y tu rostro es "+(dijoRostro||xecoMem.rostro):"")+", hermano."}) : "";
     const joda = xecoMem.ocasion==="cita"||/cita|bellak|bella|novia/.test(s) ? xecoHabla({jerga:" Ahh ya mano, de seguro vas a ir a ver a las bellakas, ¿no? Ya tú sabes causa, tranqui que con ese corte vas a llegar fino, de la pitri, las bellakas te van a mirar, mano.", adulto:" Mi estimado, imagino que tiene un compromiso importante, quizás una reunión especial. Será un placer dejarlo impecable, para que llegue con toda la presencia.", amigo:" Ah ya hermano, de seguro vas a ver a alguien especial, ¿no? Tranquilo hermano, con ese corte vas a llegar fino, te lo aseguro, mano."}) : "";
     const recuerdoTxt = xecoMem.nombre ? xecoHabla({jerga:" Ya me acuerdo de ti, "+xecoMem.nombre+", causa. ", adulto:" Ya lo recuerdo, "+xecoMem.nombre+". ", amigo:" Ya me acuerdo de ti, "+xecoMem.nombre+", hermano. "}) : "";
@@ -1586,7 +1588,121 @@ render();
     else { cierre=" "+xecoHabla({jerga:"¿Te va este, mano? Te deja "+j1+", causa.", adulto:"¿Le va bien este corte, mi estimado?", amigo:"¿Te va este, hermano? Te deja "+j1+", mano."}); }
     return {texto: ap+" "+apoyo+recuerdoTxt+xecoHabla({jerga:"Te propongo "+ci[0]+", causa. "+ci[1]+porque+joda+extraBarba+extraCuando, adulto:"Le propongo "+ci[0]+", mi estimado. "+ci[1]+porque+joda+extraBarba+extraCuando, amigo:"Te propongo "+ci[0]+", hermano. "+ci[1]+porque+joda+extraBarba+extraCuando})+cierre, chips:["Sí, ese","Probamos con otro corte","Precios","Reservar cita"]};
   }
-  async function askAI(text, imgB64){ if(aiBusy) return; aiBusy=true; const wait=addMsg("XECO IA está preparando una respuesta...","bot"); try{ await new Promise(r=>setTimeout(r,450+Math.random()*350)); const out=xecoResponder(text, !!imgB64); wait.remove(); addMsg(out.texto,"bot", out.cta); setChips(out.chips||SUGERENCIAS_ROTATIVAS[0]); } catch(e){ wait.remove(); addMsg(xecoHabla({jerga:"Oe mano, ya te entendí, causa. Dime, ¿qué estilo usas y para dónde vas con el corte, mano?", adulto:"Mi estimado, con mucho gusto. Dime, ¿qué estilo usa y para dónde va con el corte?", amigo:"Hermano, ya te entendí. Dime, ¿qué estilo usas y para dónde vas con el corte, mano?"}),"bot"); } finally{ aiBusy=false; } }
+  function xecoResumir(texto, raw){ try{ const r=(raw||"").toLowerCase(); if(/por que|porque|explica|detalla|cuentame|cuéntame|mas detalle|más detalle|desarrolla|extiende|razona|piensa/.test(r)) return texto; if(!texto||texto.length<=420) return texto; const partes=texto.split(/(?<=[.!?])\s+/); if(partes.length<=2) return texto; return partes.slice(0,2).join(" ")+" ¿Te lo explico más a detalle?"; }catch(e){ return texto; } }
+  
+  /* ============ XECO IA EXTREMA: razonamiento ChatGPT/Gemini/Claude + descripciones naturales ============ */
+  function xecoInteligente(raw, tieneFoto){
+    try{
+      if(tieneFoto) return null;
+      const s=xecoSinTilde(raw||"");
+      const mem=xecoMem||{};
+      const H=(j,a,am)=>xecoHabla({jerga:j,adulto:a,amigo:am});
+      const chipsBase=["Sí, ese","Probamos con otro corte","Precios","Reservar cita"];
+      const guardarCorte=(c)=>{ try{ xecoMem.ultimoCorte=c; xecoMem.propuestos.push(c); xecoGuardarMemoria(); }catch(e){} };
+      if(/pelado|rapado|casi calvo|todo corto|bien cortito|todo parejo|todo a la maquina|todo a la máquina|medio pelado|todo pelado|peladito/.test(s)){
+        guardarCorte("Buzz Cut");
+        return {texto: H("Ya mano, te entendí al toque, causa. Cuando dices todo medio pelado, es Buzz Cut, pe. Todo parejo, bien cortito, a la máquina, limpio, causa. ¿Vamos con Buzz Cut, mano?","Mi estimado, le entendí al toque. Cuando dice todo medio pelado, es Buzz Cut. Todo parejo, bien cortito, a la máquina, limpio, mi estimado. ¿Vamos con Buzz Cut?","Hermano, te entendí al toque. Cuando dices todo medio pelado, es Buzz Cut, hermano. Todo parejo, bien cortito, a la máquina, limpio. ¿Vamos con Buzz Cut?"), chips:["Sí, Buzz Cut","Más largo que eso","Con diseño","Precios"]};
+      }
+      if(/con diseno|con diseño|con linea|con línea|con dibujo|con figura/.test(s)){
+        guardarCorte("Degradado con diseño");
+        return {texto: H("Ya mano, te entendí, causa. Cuando dices con diseño, con línea, con dibujo, es Degradado con diseño, pe. Degradado bien marcado + tu diseño, causa. ¿Vamos con Degradado con diseño, mano?","Mi estimado, le entendí. Cuando dice con diseño, con línea, con dibujo, es Degradado con diseño. Degradado bien marcado + su diseño, mi estimado. ¿Vamos con Degradado con diseño?","Hermano, te entendí. Cuando dices con diseño, con línea, con dibujo, es Degradado con diseño, hermano. Degradado bien marcado + tu diseño. ¿Vamos con Degradado con diseño?"), chips:["Sí, Degradado con diseño","Sin diseño","Precios","Reservar cita"]};
+      }
+      if(/largo arriba|con volumen|con flequillo|flequillo|con copete|con cerquillo/.test(s)){
+        guardarCorte("French Crop");
+        return {texto: H("Ya mano, te entendí, causa. Largo arriba, con volumen, con flequillo, eso es French Crop, pe. Arriba con volumen, lados más pegados, causa. ¿Vamos con French Crop, mano?","Mi estimado, le entendí. Largo arriba, con volumen, con flequillo, eso es French Crop. Arriba con volumen, lados más pegados, mi estimado. ¿Vamos con French Crop?","Hermano, te entendí. Largo arriba, con volumen, con flequillo, eso es French Crop, hermano. Arriba con volumen, lados más pegados. ¿Vamos con French Crop?"), chips:["Sí, French Crop","Más corto arriba","Edgar","Precios"]};
+      }
+      if(/bien pegado|bien marcado|bien limpio|bien degradado|degradado/.test(s) && !/diseno|diseño/.test(s)){
+        if(!mem.ultimoCorte){
+          guardarCorte("Mid Fade");
+          return {texto: H("Ya mano, te entendí, causa. Bien pegado, bien marcado, bien degradado, eso es Mid Fade, pe. Ni tan alto ni tan bajo, bien limpio, causa. ¿Vamos con Mid Fade, mano?","Mi estimado, le entendí. Bien pegado, bien marcado, bien degradado, eso es Mid Fade. Ni tan alto ni tan bajo, bien limpio, mi estimado. ¿Vamos con Mid Fade?","Hermano, te entendí. Bien pegado, bien marcado, bien degradado, eso es Mid Fade, hermano. Ni tan alto ni tan bajo, bien limpio. ¿Vamos con Mid Fade?"), chips:["Sí, Mid Fade","Más bajo","Más alto","Precios"]};
+        }
+      }
+      if(/sobrio|tranquilo|clasico|clásico|para trabajo|para oficina|para universidad|elegante/.test(s) && /corte|quiero|hazme|recomienda/.test(s)){
+        guardarCorte("Taper Fade");
+        return {texto: H("Ya mano, te entendí, causa. Sobrio, tranquilo, clásico, para trabajo, eso es Taper Fade, pe. Limpio, sin exagerar, causa. ¿Vamos con Taper Fade, mano?","Mi estimado, le entendí. Sobrio, tranquilo, clásico, para trabajo, eso es Taper Fade. Limpio, sin exagerar, mi estimado. ¿Vamos con Taper Fade?","Hermano, te entendí. Sobrio, tranquilo, clásico, para trabajo, eso es Taper Fade, hermano. Limpio, sin exagerar. ¿Vamos con Taper Fade?"), chips:["Sí, Taper Fade","Más urbano","Clásico","Precios"]};
+      }
+      if(/loco|exagerado|que se note|bien urbano|bien callejero|bien fachero/.test(s) && /corte|quiero|hazme/.test(s)){
+        guardarCorte("Mullet");
+        return {texto: H("Ya mano, te entendí, causa. Loco, exagerado, que se note, bien urbano, eso es Mullet, pe. Atrás largo, adelante con actitud, causa. ¿Vamos con Mullet, mano?","Mi estimado, le entendí, con todo respeto y una sonrisa. Loco, exagerado, que se note, eso es Mullet. Atrás largo, adelante con actitud, mi estimado. ¿Vamos con Mullet?","Hermano, te entendí. Loco, exagerado, que se note, bien urbano, eso es Mullet, hermano. Atrás largo, adelante con actitud. ¿Vamos con Mullet?"), chips:["Sí, Mullet","Menos loco","Edgar","Precios"]};
+      }
+      if(/como te gusta|como te gustan|que corte te gusta|como prefieres|preguntame como|pregúntame como|como te gusta a ti/.test(s)){
+        return {texto: H("Oe mano, buena pregunta, causa. A mí no, a ti, pe. Dime cómo te gusta a ti, mano: ¿lados bien pegados o más larguitos? ¿Arriba cortito o con volumen? ¿Con diseño o sin diseño, causa?","Mi estimado, buena pregunta. A mí no, a usted. Dígame cómo le gusta a usted: ¿lados bien pegados o más larguitos? ¿Arriba cortito o con volumen? ¿Con diseño o sin diseño, mi estimado?","Hermano, buena pregunta. A mí no, a ti. Dime cómo te gusta a ti: ¿lados bien pegados o más larguitos? ¿Arriba cortito o con volumen? ¿Con diseño o sin diseño, hermano?"), chips:["Bien pegados","Más larguitos","Arriba con volumen","Con diseño","Todo medio pelado"]};
+      }
+      if(/piensa bien|razona|usa tu inteligencia|se inteligente|sé inteligente|piensa como chatgpt|piensa como gemini|piensa como claude/.test(s)){
+        const p1=mem.rostro?("Paso 1: tu rostro es "+mem.rostro+"."):"Paso 1: todavía no me has dicho tu rostro, así que no invento.";
+        const p2=mem.estilo?("Paso 2: tu estilo es "+mem.estilo+"."):"Paso 2: todavía no me has dicho tu estilo.";
+        const p3=mem.ocasion?("Paso 3: vas para "+mem.ocasion+"."):"Paso 3: todavía no me has dicho para dónde vas.";
+        return {texto: H("Ya mano, pienso paso a paso, causa. "+p1+" "+p2+" "+p3+" Con eso te recomiendo el corte que más combina, pe, no al azar, mano. Dime lo que falta y te lo cierro de una, causa.","Mi estimado, pienso paso a paso. "+p1+" "+p2+" "+p3+" Con eso le recomiendo el corte que más combina, no al azar. Dígame lo que falta y se lo cierro de una, mi estimado.","Hermano, pienso paso a paso. "+p1+" "+p2+" "+p3+" Con eso te recomiendo el corte que más combina, no al azar, hermano. Dime lo que falta y te lo cierro de una, hermano."), chips:["Mi rostro es ovalado","Mi estilo es urbano","Voy a una fiesta","📷 Subir foto"]};
+      }
+      if(/que sabes de mi|que recuerdas|que te dije|como me llamo|que corte me hice|que me hice|mi ultimo corte|mi último corte/.test(s)){
+        const partes=[];
+        if(mem.nombre) partes.push("te llamas "+mem.nombre);
+        if(mem.ultimoCorte) partes.push("tu último corte fue "+mem.ultimoCorte);
+        if(mem.cortesAnteriores&&mem.cortesAnteriores.length) partes.push("antes te hiciste: "+mem.cortesAnteriores.slice(-3).join(", "));
+        if(mem.estilo) partes.push("tu estilo es "+mem.estilo);
+        if(mem.ocasion) partes.push("la última vez ibas para "+mem.ocasion);
+        if(mem.rostro) partes.push("tu rostro es "+mem.rostro);
+        if(mem.piel) partes.push("tu piel es "+mem.piel);
+        if(mem.cabello) partes.push("tu cabello es "+mem.cabello);
+        if(mem.barba) partes.push("tu barba es "+mem.barba);
+        if(mem.presupuesto) partes.push("tu presupuesto es "+mem.presupuesto);
+        if(!partes.length) return {texto: H("Oe mano, todavía no me has contado mucho, causa. Dime tu nombre y qué corte quieres y ya me acuerdo, pe.","Mi estimado, todavía no me ha contado mucho. Dígame su nombre y qué corte desea y lo recordaré.","Hermano, todavía no me has contado mucho. Dime tu nombre y qué corte quieres y ya me acuerdo, hermano."), chips:["Me llamo...","Quiero un Mid Fade","📷 Subir foto","Precios"]};
+        return {texto: H("Ya mano, esto me acuerdo de ti, causa: "+partes.join(", ")+".","Mi estimado, esto recuerdo de usted: "+partes.join(", ")+".","Hermano, esto me acuerdo de ti: "+partes.join(", ")+"."), chips:chipsBase};
+      }
+      let mCara=s.match(/mi (cara|rostro) es (ovalado|redond[oa]|cuadrad[oa]|alargad[oa]|diamante)/); if(mCara){ const mapa={redonda:"Redondo",cuadrada:"Cuadrado",alargada:"Alargado"}; mCara[2]=mapa[mCara[2]]||mCara[2]; }
+      if(mCara && (!mem.rostro || xecoSinTilde(mem.rostro)!==mCara[2].toLowerCase())){
+        const antes=mem.rostro||""; const nuevo=mCara[2].charAt(0).toUpperCase()+mCara[2].slice(1);
+        mem.rostro=nuevo; xecoGuardarMemoria();
+        return {texto: H("Ya mano, corregido, causa. "+(antes?"Antes tenía guardado que tu rostro era "+antes+", ahora lo cambio a "+nuevo+", pe. ":"Ya guardé que tu rostro es "+nuevo+", causa. ")+"Con eso te recomiendo mejor, mano. ¿Quieres que te diga qué corte te queda con rostro "+nuevo+"?","Mi estimado, corregido. "+(antes?"Antes tenía guardado que su rostro era "+antes+", ahora lo cambio a "+nuevo+". ":"Ya guardé que su rostro es "+nuevo+". ")+"Con eso le recomiendo mejor. ¿Desea que le diga qué corte le queda con rostro "+nuevo+"?","Hermano, corregido. "+(antes?"Antes tenía guardado que tu rostro era "+antes+", ahora lo cambio a "+nuevo+". ":"Ya guardé que tu rostro es "+nuevo+". ")+"Con eso te recomiendo mejor, hermano. ¿Quieres que te diga qué corte te queda con rostro "+nuevo+"?"), chips:["Sí, dime","Probamos con otro corte","📷 Subir foto","Precios"]};
+      }
+      const cortesEnMsg=XECO_CORTES.filter(c=>s.includes(xecoSinTilde(c)));
+      if(/ o | vs |versus|diferencia|cual mejor|cual me queda|comparar/.test(s) && cortesEnMsg.length>=2){
+        const a=cortesEnMsg[0], b=cortesEnMsg[1];
+        const rostro=mem.rostro||"", estilo=mem.estilo||"urbano";
+        const gana = /redondo|cuadrado/.test(xecoSinTilde(rostro)) ? a : (/elegante|trabajo|oficina/.test(s+" "+estilo) ? b : a);
+        return {texto: H("Ya mano, te los comparo, causa. "+a+": más marcado, más urbano, se nota más el degradado, pe. "+b+": más sobrio, más limpio, más tranquilo, causa. Con tu rostro "+(rostro||"que todavía no me has confirmado")+" y tu estilo "+estilo+", yo me iría con "+gana+", mano. ¿Vamos con "+gana+"?","Mi estimado, le los comparo. "+a+": más marcado, más urbano, se nota más el degradado. "+b+": más sobrio, más limpio, más tranquilo. Con su rostro "+(rostro||"que todavía no me ha confirmado")+" y su estilo "+estilo+", yo me iría con "+gana+", mi estimado. ¿Vamos con "+gana+"?","Hermano, te los comparo. "+a+": más marcado, más urbano, se nota más el degradado. "+b+": más sobrio, más limpio, más tranquilo, hermano. Con tu rostro "+(rostro||"que todavía no me has confirmado")+" y tu estilo "+estilo+", yo me iría con "+gana+", hermano. ¿Vamos con "+gana+"?"), chips:["Sí, "+gana,"Vamos con "+a,"Vamos con "+b,"Precios"]};
+      }
+      if(/^(ese|ese mismo|ese pe|el mismo|el de siempre|dale|ya|si ese|si, ese|confirmo)/.test(s.trim())){
+        const ult=mem.ultimoCorte||(mem.propuestos&&mem.propuestos[mem.propuestos.length-1]);
+        if(ult) return {texto: H("Ya mano, vamos con "+ult+", causa. Te lo dejo bien marcado, limpio, pe. ¿Lo quieres con barba o solo corte, mano?","Mi estimado, vamos con "+ult+". Se lo dejo bien marcado, limpio. ¿Lo desea con barba o solo corte?","Hermano, vamos con "+ult+". Te lo dejo bien marcado, limpio, hermano. ¿Lo quieres con barba o solo corte?"), chips:["Con barba","Solo corte","Reservar cita","Precios"]};
+      }
+      if(/mas corto|más corto|mas largo|más largo|mas marcado|más marcado|menos marcado|con barba|sin barba|mas barato|más barato|mas caro/.test(s)){
+        const ult=mem.ultimoCorte||"Mid Fade";
+        const ajuste=/mas corto|más corto/.test(s)?"más corto, más pegado a los lados":/mas largo|más largo/.test(s)?"más largo arriba, con más volumen":/mas marcado|más marcado/.test(s)?"más marcado, más contraste":/con barba/.test(s)?"con barba bien perfilada":/sin barba/.test(s)?"sin barba, solo corte":/mas barato|más barato/.test(s)?"en versión más económica, sin extras":"";
+        return {texto: H("Ya mano, te lo ajusto, causa. Vamos con "+ult+" "+ajuste+", pe. ¿Así está bien, mano?","Mi estimado, se lo ajusto. Vamos con "+ult+" "+ajuste+". ¿Así está bien?","Hermano, te lo ajusto. Vamos con "+ult+" "+ajuste+". ¿Así está bien, hermano?"), chips:["Sí, así","Reservar cita","Probamos con otro corte","Precios"]};
+      }
+      if(/por que|porque me queda|como sabes|como lo sabes|en que te basas|razona/.test(s)){
+        const partes=[];
+        if(mem.rostro) partes.push("tu rostro es "+mem.rostro);
+        if(mem.estilo) partes.push("tu estilo es "+mem.estilo);
+        if(mem.ocasion) partes.push("vas para "+mem.ocasion);
+        if(mem.cabello) partes.push("tu cabello es "+mem.cabello);
+        if(mem.piel) partes.push("tu piel es "+mem.piel);
+        if(!partes.length) return {texto: H("Oe mano, te soy sincero, causa: todavía no me has dicho tu rostro ni tu estilo, pe. Por eso no te invento nada. Dime tu rostro o sube tu foto y ahí sí te razono bien, mano.","Mi estimado, le soy sincero: todavía no me ha dicho su rostro ni su estilo. Por eso no le invento nada. Dígame su rostro o suba su foto y ahí sí le razono bien.","Hermano, te soy sincero: todavía no me has dicho tu rostro ni tu estilo. Por eso no te invento nada. Dime tu rostro o sube tu foto y ahí sí te razono bien, hermano."), chips:["📷 Subir foto","Mi rostro es ovalado","Mi estilo es urbano","Precios"]};
+        return {texto: H("Ya mano, te razono, causa: "+partes.join(", ")+". Con eso, el corte que te dije no es al azar, pe, es porque combina con todo eso, mano. Si me subes foto te lo afino más, causa.","Mi estimado, le razono: "+partes.join(", ")+". Con eso, el corte que le dije no es al azar, es porque combina con todo eso. Si me sube foto se lo afino más.","Hermano, te razono: "+partes.join(", ")+". Con eso, el corte que te dije no es al azar, es porque combina con todo eso, hermano. Si me subes foto te lo afino más, hermano."), chips:chipsBase};
+      }
+      if(/^y si |^y si tengo|^y si voy/.test(s.trim())){
+        if(/fiesta|tono|salida|bellak/.test(s)) return {texto: H("Ya mano, si vas para fiesta, causa, vamos con algo que se note, pe: degradado marcado, bien limpio, te deja fachero, mano. ¿Vamos con eso?","Mi estimado, si va para fiesta, vamos con algo que se note: degradado marcado, bien limpio. ¿Vamos con eso?","Hermano, si vas para fiesta, vamos con algo que se note: degradado marcado, bien limpio, te deja fachero, hermano. ¿Vamos con eso?"), chips:["Sí, ese","Mid Fade","Low Fade","Reservar cita"]};
+        if(/trabajo|oficina|entrevista|universidad|clase/.test(s)) return {texto: H("Ya mano, si es para trabajo o universidad, vamos con algo limpio y sobrio, causa, no tan marcado, pe. ¿Vamos con un clásico o un Low Fade?","Mi estimado, si es para trabajo o universidad, vamos con algo limpio y sobrio, no tan marcado. ¿Vamos con un clásico o un Low Fade?","Hermano, si es para trabajo o universidad, vamos con algo limpio y sobrio, no tan marcado. ¿Vamos con un clásico o un Low Fade?"), chips:["Clásico","Low Fade","Taper Fade","Reservar cita"]};
+        if(/cara redonda|rostro redondo/.test(s)) return {texto: H("Ya mano, si tu rostro es redondo, causa, vamos con algo que te alargue la cara, pe: más volumen arriba, lados más pegados, mano. ¿Vamos con eso?","Mi estimado, si su rostro es redondo, vamos con algo que le alargue la cara: más volumen arriba, lados más pegados. ¿Vamos con eso?","Hermano, si tu rostro es redondo, vamos con algo que te alargue la cara: más volumen arriba, lados más pegados, hermano. ¿Vamos con eso?"), chips:["Sí, ese","Mid Fade","French Crop","📷 Subir foto"]};
+      }
+      if(/quiero algo|algo bacan|algo bonito|algo que me quede|recomiendame algo|recomiéndame algo|que me recomiendas/.test(s) && !mem.rostro && !/foto/.test(s)){
+        return {texto: H("Ya mano, te ayudo, causa. Para no inventarte nada, dime 1 cosa, pe: ¿qué forma tiene tu rostro? ¿Ovalado, redondo, cuadrado o alargado, mano?","Mi estimado, le ayudo. Para no inventarle nada, dígame 1 cosa: ¿qué forma tiene su rostro? ¿Ovalado, redondo, cuadrado o alargado?","Hermano, te ayudo. Para no inventarte nada, dime 1 cosa: ¿qué forma tiene tu rostro? ¿Ovalado, redondo, cuadrado o alargado, hermano?"), chips:["Ovalado","Redondo","Cuadrado","Alargado","📷 Subir foto"]};
+      }
+      if(/no me entiendes|no entiendes|siempre dices lo mismo|estas mal|estás mal|no sirve|que malo/.test(s)){
+        return {texto: H("Ya mano, tranquilo, causa, te entiendo, pe. Perdóname si te repetí lo mismo, mano. Dime en 1 frase qué quieres: ¿qué corte, para dónde vas y qué rostro tienes? Y te lo resuelvo de una, causa.","Mi estimado, tranquilo, le entiendo. Discúlpeme si le repetí lo mismo. Dígame en 1 frase qué desea: ¿qué corte, para dónde va y qué rostro tiene? Y se lo resuelvo de una, mi estimado.","Hermano, tranquilo, te entiendo. Perdóname si te repetí lo mismo, hermano. Dime en 1 frase qué quieres: ¿qué corte, para dónde vas y qué rostro tienes? Y te lo resuelvo de una, hermano."), chips:["Quiero un Mid Fade","Quiero algo elegante","📷 Subir foto","Hablar con barbero"]};
+      }
+      if(/corte/.test(s) && /barba/.test(s) && /cuanto|precio|cuesta|cuánto/.test(s)){
+        return {texto: H("Ya mano, te lo junto todo, causa: corte + barba, bien marcado, limpio, pe. El precio exacto te lo confirma el barbero al reservar, mano, porque varía por servicio, causa. ¿Reservamos corte + barba?","Mi estimado, se lo junto todo: corte + barba, bien marcado, limpio. El precio exacto se lo confirma el barbero al reservar, porque varía por servicio. ¿Reservamos corte + barba?","Hermano, te lo junto todo: corte + barba, bien marcado, limpio. El precio exacto te lo confirma el barbero al reservar, porque varía por servicio, hermano. ¿Reservamos corte + barba?"), chips:["Sí, reservar","Solo corte","Solo barba","Precios"]};
+      }
+      if(/eres chatgpt|eres gemini|eres claude|eres ia|que ia eres|quien eres/.test(s)){
+        return {texto: H("Oe mano, yo soy XECO IA, causa, la IA de Barbería Sensi King, pe. No soy ChatGPT ni Gemini ni Claude, mano. Soy de acá, para ayudarte con tu corte, tu barba y tu reserva, causa.","Mi estimado, yo soy XECO IA, la IA de Barbería Sensi King. No soy ChatGPT ni Gemini ni Claude. Soy de acá, para ayudarle con su corte, su barba y su reserva, mi estimado.","Hermano, yo soy XECO IA, la IA de Barbería Sensi King. No soy ChatGPT ni Gemini ni Claude, hermano. Soy de acá, para ayudarte con tu corte, tu barba y tu reserva, hermano."), chips:["Quiero un corte","Precios","Reservar cita","📷 Subir foto"]};
+      }
+      return null;
+    }catch(e){ return null; }
+  }
+
+  async function askAI(text, imgB64){ try{const __sv=localStorage.getItem("sensiKingConjunto"); if(["urbano","elegante","deportivo"].includes(__sv)) currentConjunto=__sv;}catch(e){}  if(aiBusy) return; aiBusy=true; const wait=addMsg("XECO IA está preparando una respuesta...","bot"); try{ await new Promise(r=>setTimeout(r,450+Math.random()*350)); const out=((typeof xecoInteligente==="function" && !imgB64) ? (xecoInteligente(text, !!imgB64) || xecoResponder(text, !!imgB64)) : xecoResponder(text, !!imgB64)); wait.remove(); addMsg(xecoResumir(out.texto, text),"bot", out.cta); setChips(out.chips||SUGERENCIAS_ROTATIVAS[0]); } catch(e){ wait.remove(); addMsg(xecoHabla({jerga:"Oe mano, ya te entendí, causa. Dime, ¿qué estilo usas y para dónde vas con el corte, mano?", adulto:"Mi estimado, con mucho gusto. Dime, ¿qué estilo usa y para dónde va con el corte?", amigo:"Hermano, ya te entendí. Dime, ¿qué estilo usas y para dónde vas con el corte, mano?"}),"bot"); } finally{ aiBusy=false; } }
   function xecoSaludoConMemoria(){ if(xecoMem.nombre || xecoMem.ultimoCorte || xecoMem.visitas>0){ const n=xecoMem.nombre||""; if(currentConjunto==="urbano") return "Oe "+n+", ¿qué fue, causa? ¿Qué tal tu día, mano? Ya me acuerdo de ti, pe. "+(xecoMem.ultimoCorte?"La última vez te hiciste "+xecoMem.ultimoCorte+", causa. ":"")+"Bienvenido de nuevo a Barbería Sensi King, mano. ¿Qué nos hacemos hoy, causa?"; if(currentConjunto==="elegante") return "Hola, "+(n||"mi estimado")+". Qué gusto saludarlo de nuevo. ¿Cómo estuvo su día, mi estimado? "+(xecoMem.ultimoCorte?"La última vez se realizó "+xecoMem.ultimoCorte+". ":"")+"Bienvenido de nuevo a Barbería Sensi King. ¿Qué se realizará el día de hoy?"; return "Hola "+(n||"hermano")+", ¿qué fue, mano? ¿Qué tal tu día, hermano? Ya me acuerdo de ti. "+(xecoMem.ultimoCorte?"La última vez te hiciste "+xecoMem.ultimoCorte+", hermano. ":"")+"Bienvenido de nuevo a Barbería Sensi King, hermano. ¿Qué nos hacemos hoy?"; } return saludoConjunto(); }
 function handleInput(q){
     const raw=q.trim();
