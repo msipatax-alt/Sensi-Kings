@@ -287,7 +287,7 @@ body.ai-active .glow{display:none!important}
 @property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
 body[data-conjunto="urbano"]{--luz1:#facc15;--luz2:#ef4444}
 body[data-conjunto="elegante"]{--luz1:#e8c07a;--luz2:#fff6e0}
-body[data-conjunto="deportivo"]{--luz1:#22d3ee;--luz2:#ffffff}
+body[data-conjunto="deportivo"]{--luz1:#e8eaed;--luz2:#22c55e}
 /* Luces: ya NO en el cuadro del chat (.ai-msgs). Ahora en el input (escribir + enviar) y en toda la web */
 body.musica-activa .ai-hero-card,body.musica-activa .sala-privada-card,body.musica-activa .card,body.musica-activa .ai-in,body.musica-activa .ai-top,body.musica-activa .about-entry,body.musica-activa .dashboard-room{position:relative}
 body.musica-activa .ai-hero-card::before,body.musica-activa .sala-privada-card::before,body.musica-activa .card::before,body.musica-activa .ai-in::before,body.musica-activa .ai-top::before,body.musica-activa .about-entry::before,body.musica-activa .dashboard-room::before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--ang),transparent 0deg,var(--luz1) 60deg,var(--luz2) 130deg,transparent 200deg,var(--luz1) 300deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:girarLuz 3.2s linear infinite;pointer-events:none;z-index:2}
@@ -1531,13 +1531,27 @@ render();
     '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
     '<rect x="8" y="3" width="8" height="18" rx="4"/><path d="M8 9l8-3M8 14l8-3M8 19l8-3"/>'
   ];
+  /* Conjunto 3 (deportivo): billetes, dolar, cadenas y armas estilizadas */
+  const ICONS_DEPORTIVO=[
+    '<rect x="2" y="7" width="20" height="10" rx="2"/><path d="M12 9.5v5M9.5 12h5"/><circle cx="12" cy="12" r="2.2"/>',
+    '<circle cx="12" cy="12" r="9"/><path d="M12 5.5v13M15 8.5c-.8-1-1.9-1.5-3-1.5-1.7 0-3 .9-3 2.4 0 3.4 6 1.8 6 5.2 0 1.5-1.3 2.4-3 2.4-1.1 0-2.2-.5-3-1.5"/>',
+    '<rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 10v4M18 10v4M12 9.5v5"/>',
+    '<path d="M6 3a3 3 0 0 0-3 3v3a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M18 12a3 3 0 0 0-3 3v3a3 3 0 0 0 6 0v-3a3 3 0 0 0-3-3z"/><path d="M8 8l8 8M9 5l6 4M9 15l6 4"/>',
+    '<path d="M3 4h13v4H8v3H5v3H3z"/><path d="M8 11l2 2M5 17l1 3h3l1-3"/>',
+    '<path d="M4 5h12l2 3v3h-4l-1-2H9l-1 3H4z"/><path d="M9 14l1 4h2l1-4"/>',
+    '<path d="M12 3l2.5 5 5.5.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9L9.5 8z"/>',
+    '<circle cx="12" cy="12" r="9"/><path d="M12 5.5v13M15 8.5c-.8-1-1.9-1.5-3-1.5-1.7 0-3 .9-3 2.4 0 3.4 6 1.8 6 5.2 0 1.5-1.3 2.4-3 2.4-1.1 0-2.2-.5-3-1.5"/>'
+  ];
   const box=$("flo");let n=0;
   function spawn(){
     if(document.hidden||box.children.length>9)return;
     const s=document.createElementNS("http://www.w3.org/2000/svg","svg");
-    const size=44+Math.random()*60,col=Math.random()<.55?"#ffffff":"#38bdf8";
+    const size=44+Math.random()*60;
+    const esDep=document.body.dataset.conjunto==="deportivo";
+    const col=esDep?(Math.random()<.5?"#e8eaed":"#22c55e"):(Math.random()<.55?"#ffffff":"#38bdf8");
     s.setAttribute("viewBox","0 0 24 24");s.setAttribute("class","fl");
-    s.innerHTML=ICONS[n++%ICONS.length];
+    const lista=esDep?ICONS_DEPORTIVO:ICONS;
+    s.innerHTML=lista[n++%lista.length];
     s.style.cssText="left:"+(Math.random()*92)+"%;width:"+size+"px;height:"+size+"px;stroke:"+col+";filter:drop-shadow(0 0 6px "+col+");animation-duration:"+(9+Math.random()*7)+"s;--rot:"+((Math.random()-.5)*160)+"deg";
     s.addEventListener("animationend",()=>s.remove());
     box.appendChild(s);
