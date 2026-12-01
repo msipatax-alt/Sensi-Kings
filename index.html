@@ -567,66 +567,42 @@ button:disabled:active, .btn[disabled]:active, .hr[disabled]:active { transform:
 }
 
 
-/* ===== FIX FINAL V2 — BORDES QUE GIRAN PARA SIEMPRE + XECO A LA DERECHA + INPUT LIMPIO ===== */
-/* Paleta única por conjunto (misma arriba y abajo, nunca se cruza) */
+/* ===== V3 FINAL — BORDE GIRATORIO QUE SÍ SE VE, EN TODOS LOS CUADROS ===== */
+/* Apaga el intento anterior (capa 220% que tapaba el borde) */
+.ai-stage .ai-hero-card::after, .ai-stage .ai-in::after, .ai-stage .ai-top::after{ display:none !important; content:none !important; }
+.ai-stage .ai-hero-card, .ai-stage .ai-in, .ai-stage .ai-top{ overflow:visible !important; }
+/* Técnica del anillo: borde de 3px con máscara, gira con --ang, infinito real */
+@property --ang{ syntax:"<angle>"; initial-value:0deg; inherits:false; }
+@keyframes girarLuz{ from{ --ang:0deg; } to{ --ang:360deg; } }
+.ai-stage.ai-stage .ai-hero-card::before,
+.ai-stage.ai-stage .ai-in::before,
+.ai-stage.ai-stage .ai-top::before,
+.ai-stage.ai-stage .ai-msg::before,
+.ai-stage.ai-stage .ai-chip::before{
+  content:"" !important; display:block !important;
+  position:absolute !important; inset:-3px !important; border-radius:inherit !important; padding:3px !important;
+  background: conic-gradient(from var(--ang),
+    var(--luz1) 0deg, var(--luz2) 90deg, var(--luz3) 180deg, var(--luz1) 270deg, var(--luz2) 360deg) !important;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
+  -webkit-mask-composite: xor !important; mask-composite: exclude !important;
+  animation: girarLuz 2.8s linear infinite !important;
+  animation-iteration-count: infinite !important; animation-play-state: running !important;
+  pointer-events:none !important; z-index:5 !important;
+  filter: saturate(1.3) brightness(1.15) !important;
+}
+.ai-stage.ai-stage .ai-hero-card, .ai-stage.ai-stage .ai-in, .ai-stage.ai-stage .ai-top,
+.ai-stage.ai-stage .ai-msg, .ai-stage.ai-stage .ai-chip{ position:relative !important; }
+/* Que el borde no quede tapado por el fondo del cuadro */
+.ai-stage .ai-hero-card, .ai-stage .ai-in{ background-clip: padding-box !important; }
+/* Mensajes y chips: borde más finito para que no se vea pesado */
+.ai-stage.ai-stage .ai-msg::before, .ai-stage.ai-stage .ai-chip::before{ inset:-2px !important; padding:2px !important; animation-duration:3.6s !important; }
+/* Paletas por conjunto — mandan sobre todo */
 .ai-stage.theme-deportivo{ --luz1:#22c55e; --luz2:#e8eaed; --luz3:#4ade80; }
 .ai-stage.theme-elegante{ --luz1:#e8c07a; --luz2:#fff6e0; --luz3:#b45309; }
 .ai-stage.theme-urbano{ --luz1:#facc15; --luz2:#38bdf8; --luz3:#ef4444; }
-body[data-conjunto="urbano"]{ --luz1:#facc15; --luz2:#38bdf8; --luz3:#ef4444; }
-body[data-conjunto="elegante"]{ --luz1:#e8c07a; --luz2:#fff6e0; --luz3:#b45309; }
-body[data-conjunto="deportivo"]{ --luz1:#22c55e; --luz2:#e8eaed; --luz3:#4ade80; }
-/* --- GIRO INFINITO DE VERDAD: gira con transform, no con variable --ang ---
-   La variable --ang se trababa en celular al cambiar de conjunto y solo daba 1 vuelta.
-   Con transform:rotate + infinite NUNCA para, aunque cambies de conjunto 100 veces. */
-.ai-stage .ai-hero-card, .ai-stage .ai-in, .ai-stage .ai-top{
-  position:relative !important; overflow:hidden !important; isolation:isolate !important;
-}
-.ai-stage .ai-hero-card::before, .ai-stage .ai-in::before, .ai-stage .ai-top::before{
-  content:"" !important; display:block !important;
-  position:absolute !important; left:50% !important; top:50% !important;
-  width:220% !important; height:220% !important; z-index:0 !important;
-  background: conic-gradient(from 0deg,
-    transparent 0deg, var(--luz1) 45deg, var(--luz2) 120deg, var(--luz3) 195deg,
-    transparent 265deg, var(--luz1) 325deg, transparent 360deg) !important;
-  transform: translate(-50%,-50%) rotate(0deg) !important;
-  animation: bordeGiraInfinito 3.2s linear infinite !important;
-  animation-iteration-count: infinite !important; animation-play-state: running !important;
-  pointer-events:none !important;
-}
-@keyframes bordeGiraInfinito{ from{ transform: translate(-50%,-50%) rotate(0deg); } to{ transform: translate(-50%,-50%) rotate(360deg); } }
-/* Capa interior que tapa el centro y deja solo el borde girando */
-.ai-stage .ai-hero-card::after, .ai-stage .ai-in::after, .ai-stage .ai-top::after{
-  content:"" !important; display:block !important;
-  position:absolute !important; inset:2px !important; z-index:1 !important; pointer-events:none !important;
-  border-radius:calc(inherit - 2px) !important; border-radius:20px !important;
-  background: var(--xeco-panel, rgba(18,18,21,.96)) !important;
-}
-.ai-stage .ai-hero-card > *, .ai-stage .ai-in > *, .ai-stage .ai-top > *{ position:relative !important; z-index:2 !important; }
-/* Input: texto blanco clarito, sin línea blanca que lo tape */
-.ai-stage .ai-in{ background:rgba(10,10,14,.96) !important; }
-#aiInput{ color:#fff !important; caret-color:var(--xeco-accent,#facc15) !important; background:rgba(0,0,0,.55) !important; font-weight:500 !important; }
-#aiInput::placeholder{ color:rgba(255,255,255,.55) !important; opacity:1 !important; }
-/* Pulso al cambiar de conjunto: solo brillo del cuadro, NUNCA toca la animación de giro */
-.ai-stage.conjunto-cambiado{ animation: conjuntoPulso .7s ease-out !important; }
-@keyframes conjuntoPulso{ 0%{ filter:brightness(1.35); } 100%{ filter:brightness(1); } }
-/* XECO IA: siempre abajo a la DERECHA, flotando */
-.ai-btn{
-  position:fixed !important; left:auto !important; right:16px !important;
-  bottom:calc(16px + env(safe-area-inset-bottom,0)) !important; z-index:30 !important;
-  animation: xecoFloat 3s ease-in-out infinite !important;
-}
-.ai-btn:active, .ai-btn.is-pressing{ animation-play-state:paused !important; transform: translateY(2px) scale(.97) !important; }
-@keyframes xecoFloat{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-6px); } }
-.wa{ position:fixed !important; left:auto !important; right:16px !important; bottom:calc(76px + env(safe-area-inset-bottom,0)) !important; z-index:30 !important; }
-/* Botones sin lag: sin destello pesado, solo hundimiento */
-.btn::after{ display:none !important; content:none !important; }
-button:active, .btn:active, .tab:active, .hr:active, .wa:active, .ai-chip:active, .style-opt:active, .ai-btn:active{
-  transform: translateY(1px) scale(.98) !important; filter:none !important;
-  box-shadow: inset 0 2px 4px rgba(0,0,0,.35), 0 1px 2px rgba(0,0,0,.30) !important;
-  transition-duration:.05s !important;
-}
 @media (prefers-reduced-motion: reduce){
-  .ai-stage .ai-hero-card::before, .ai-stage .ai-in::before, .ai-stage .ai-top::before, .ai-btn{ animation:none !important; }
+  .ai-stage.ai-stage .ai-hero-card::before, .ai-stage.ai-stage .ai-in::before, .ai-stage.ai-stage .ai-top::before,
+  .ai-stage.ai-stage .ai-msg::before, .ai-stage.ai-stage .ai-chip::before{ animation:none !important; }
 }
 
 </style>
@@ -1228,7 +1204,6 @@ render();
     const metaTheme=document.querySelector('meta[name="theme-color"]');
     if(metaTheme)metaTheme.setAttribute("content",k==="urbano"?"#111318":k==="elegante"?"#1b120d":"#07090a");
     box.classList.remove("theme-urbano","theme-elegante","theme-deportivo");
-    box.classList.remove('conjunto-cambiado'); void box.offsetWidth; box.classList.add('conjunto-cambiado'); setTimeout(function(){ box.classList.remove('conjunto-cambiado'); },700);
     box.classList.add("theme-"+k);
     document.querySelectorAll(".style-opt").forEach(b=>{
       b.classList.toggle("active",b.dataset.conjunto===k);
