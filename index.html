@@ -533,6 +533,15 @@ body[data-conjunto] .btn.o{color:var(--tx)!important}
 .btn,.tab,.hr,.ai-chip,.style-opt,.ai-btn,.ai-back,.btn-ai-entry{transition:transform .15s ease,box-shadow .25s ease,filter .2s ease,background .2s ease}
 .btn:active,.tab:active,.hr:active,.ai-chip:active,.style-opt:active,.ai-btn:active,.ai-back:active,.btn-ai-entry:active{transform:scale(.96);filter:brightness(1.15);box-shadow:0 0 0 3px color-mix(in srgb,var(--g) 35%,transparent),0 0 22px var(--g),0 0 44px color-mix(in srgb,var(--g) 55%,transparent)}
 .btn.o:active,.ai-back:active{box-shadow:0 0 0 3px rgba(255,255,255,.22),0 0 18px rgba(255,255,255,.35),0 0 32px rgba(255,255,255,.15)}
+
+/* Sala Sobre Nosotros: logo girando + flotando + musica */
+.sala-logo-wrap{display:flex;flex-direction:column;align-items:center;margin:6px 0 14px}
+.sala-logo{width:190px;height:190px;object-fit:cover;border-radius:50%;border:3px solid #38bdf8;box-shadow:0 0 24px #38bdf899,0 0 60px #38bdf844;animation:salaSpin 14s linear infinite, salaFloat 3.2s ease-in-out infinite}
+@keyframes salaSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes salaFloat{0%,100%{translate:0 -6px}50%{translate:0 8px}}
+.sala-music-bar{position:sticky;top:0;z-index:5;display:flex;justify-content:flex-end;margin:-6px -4px 10px}
+.sala-music-btn{background:#0b0f11;color:#fff;border:1px solid #38bdf8;border-radius:99px;padding:9px 16px;font-weight:700;cursor:pointer;box-shadow:0 0 14px #38bdf866}
+.sala-music-btn.off{opacity:.65}
 </style>
 </head>
 <body>
@@ -564,6 +573,9 @@ body[data-conjunto] .btn.o{color:var(--tx)!important}
   <section class="sala-privada" id="salaPrivada" aria-hidden="true">
     <div class="sala-privada-card">
       <button class="sala-close" id="closeSalaPrivada" type="button">✕ Cerrar</button>
+      <div class="sala-music-bar"><button class="sala-music-btn" id="salaMusicBtn" type="button">🔊 Apagar música</button></div>
+      <div class="sala-logo-wrap"><img class="sala-logo" src="logo-sensi-king.jpg" alt="Logo Barbería Sensi King"><small class="mut">Barbería Sensi King 👑</small></div>
+      <audio id="salaAudio" src="sala-sobre-nosotros.mp3" preload="auto" loop playsinline></audio>
       <span class="about-badge">Barbería Sensi King</span>
       <h2>Sobre <span>nosotros</span></h2>
       <p class="mut">Bienvenido a nuestra sala privada. Aquí no solo cortamos cabello, creamos estilo.</p>
@@ -930,8 +942,16 @@ document.addEventListener("change",e=>{
 const regBtn=$("registerFromEntry");
 if(regBtn) regBtn.addEventListener("click",()=>{document.body.classList.add("login-open");mode="reg";say("");render();setTimeout(()=>$("app").scrollIntoView({behavior:"smooth",block:"start"}),60);});
 const sobreLink=$("openSalaPrivada"), sala=$("salaPrivada"), closeSala=$("closeSalaPrivada");
-if(sobreLink&&sala){ sobreLink.addEventListener("click",()=>{ sala.classList.add("open"); sala.setAttribute("aria-hidden","false"); document.body.style.overflow="hidden"; }); }
-if(closeSala&&sala){ closeSala.addEventListener("click",()=>{ sala.classList.remove("open"); sala.setAttribute("aria-hidden","true"); document.body.style.overflow=""; }); sala.addEventListener("click",(e)=>{ if(e.target===sala){ sala.classList.remove("open"); sala.setAttribute("aria-hidden","true"); document.body.style.overflow=""; } }); }
+/* Sala Sobre Nosotros: musica solo dentro de la sala */
+const salaAudio=$("salaAudio"), salaMusicBtn=$("salaMusicBtn");
+let salaMuted=false;
+function salaStopMusic(){ if(salaAudio){ salaAudio.pause(); salaAudio.currentTime=0; } }
+function salaClose(){ if(!sala) return; sala.classList.remove("open"); sala.setAttribute("aria-hidden","true"); document.body.style.overflow=""; salaStopMusic(); }
+function salaOpen(){ if(!sala) return; sala.classList.add("open"); sala.setAttribute("aria-hidden","false"); document.body.style.overflow="hidden"; if(salaAudio && !salaMuted){ salaAudio.currentTime=0; salaAudio.play().catch(()=>{}); } }
+if(sobreLink&&sala){ sobreLink.addEventListener("click",salaOpen); }
+if(closeSala&&sala){ closeSala.addEventListener("click",salaClose); sala.addEventListener("click",(e)=>{ if(e.target===sala) salaClose(); }); }
+if(salaMusicBtn&&salaAudio){ salaMusicBtn.addEventListener("click",()=>{ salaMuted=!salaMuted; if(salaMuted){ salaAudio.pause(); salaMusicBtn.textContent="🔇 Encender música"; salaMusicBtn.classList.add("off"); } else { salaAudio.play().catch(()=>{}); salaMusicBtn.textContent="🔊 Apagar música"; salaMusicBtn.classList.remove("off"); } }); }
+document.addEventListener("visibilitychange",()=>{ if(document.hidden) salaStopMusic(); });
 $("loginFromEntry").addEventListener("click",()=>{
   document.body.classList.add("login-open");
   mode="login";say("");render();
