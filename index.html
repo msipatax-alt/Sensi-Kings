@@ -197,54 +197,65 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--g);outline-offset:2
 .sala-music-bar{position:sticky;top:0;z-index:5;display:flex;justify-content:flex-end;margin:-6px -4px 10px}
 .sala-music-btn{background:#0b0f11;color:#fff;border:1px solid #38bdf8;border-radius:99px;padding:9px 16px;font-weight:700;cursor:pointer;box-shadow:0 0 14px #38bdf866}
 .sala-music-btn.off{opacity:.65}
-/* ===== INTRO tipo logo Apple: piezas flotando, se arman, destello de luz ===== */
+
+/* ===== INTRO V2 estilo Apple: logo flotando, piezas que se arman, destello ===== */
 body.intro-lock{overflow:hidden}
-#intro{position:fixed;inset:0;z-index:100;background:#07090a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;animation:introOut .5s ease 2.4s forwards}
-#introLogo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;max-width:92vw}
-.intro-piece{display:inline-block;font-weight:800;font-size:clamp(38px,11vw,72px);line-height:1;opacity:0;transform:translate(var(--x,0px),var(--y,0px)) rotate(var(--r,0deg)) scale(.6);filter:drop-shadow(0 0 18px #38bdf8aa);animation:pieceIn .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,0s)}
-.intro-piece.g{color:var(--g)}
-.intro-piece.crown{font-size:clamp(30px,9vw,56px)}
-@keyframes pieceIn{0%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.6)}55%{opacity:1;transform:translate(calc(var(--x)*.15),calc(var(--y)*.15)) rotate(calc(var(--r)*.2)) scale(1.06)}100%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}}
-#introSub{color:var(--mut);font-size:14px;letter-spacing:3px;text-transform:uppercase;opacity:0;animation:pieceIn .7s ease .9s forwards}
-.intro-dots{display:flex;gap:10px;height:18px;align-items:center}
-.intro-dots i{width:10px;height:10px;border-radius:50%;background:var(--g);display:block;box-shadow:0 0 12px var(--g);animation:dotBounce 1s ease-in-out infinite}
+#intro{position:fixed;inset:0;z-index:9999;background:radial-gradient(600px 400px at 50% 42%,#0e2a4a 0%,#07090a 65%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#introStage{position:relative;width:min(300px,78vw);height:min(300px,78vw);display:flex;align-items:center;justify-content:center}
+#introLogo{width:min(210px,58vw);height:min(210px,58vw);object-fit:cover;border-radius:50%;border:3px solid #38bdf8;box-shadow:0 0 30px #38bdf8cc,0 0 90px #38bdf866,0 0 160px #38bdf844;opacity:0;transform:scale(.4) translateY(40px);animation:logoApple 2.6s cubic-bezier(.2,.9,.25,1.15) forwards}
+@keyframes logoApple{0%{opacity:0;transform:scale(.4) translateY(60px) rotate(-8deg)}25%{opacity:1;transform:scale(1.08) translateY(-14px) rotate(2deg)}40%{transform:scale(.97) translateY(6px) rotate(0deg)}55%{transform:scale(1.03) translateY(-8px)}70%{transform:scale(1) translateY(0)}85%{transform:scale(1.02) translateY(-4px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+#introGlow{position:absolute;inset:-40px;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.45) 0%,transparent 65%);opacity:0;animation:glowPulse 2.6s ease forwards}
+@keyframes glowPulse{0%{opacity:0;transform:scale(.6)}30%{opacity:1;transform:scale(1.1)}60%{opacity:.7;transform:scale(1)}100%{opacity:1;transform:scale(1.15)}}
+.intro-orbit{position:absolute;inset:0;pointer-events:none}
+.intro-bit{position:absolute;left:50%;top:50%;opacity:0;font-size:34px;filter:drop-shadow(0 0 10px #38bdf8);animation:bitIn 1.1s cubic-bezier(.2,.8,.2,1) forwards,bitFloat 2.2s ease-in-out 1.2s infinite}
+.intro-bit i{display:block;font-style:normal}
+@keyframes bitIn{0%{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(var(--fr)) scale(.3)}70%{opacity:1;transform:translate(calc(var(--tx) * 1),calc(var(--ty) * 1)) rotate(0deg) scale(1.15)}100%{opacity:1;transform:translate(var(--tx),var(--ty)) rotate(0deg) scale(1)}}
+@keyframes bitFloat{0%,100%{margin-top:0}50%{margin-top:-10px}}
+#introName{font-size:clamp(28px,8vw,44px);font-weight:800;letter-spacing:-1px;opacity:0;transform:translateY(24px);animation:nameIn .8s ease 1s forwards;text-shadow:0 0 18px #38bdf899}
+#introName b{color:var(--g)}
+@keyframes nameIn{to{opacity:1;transform:translateY(0)}}
+#introSub{color:var(--mut);font-size:12px;letter-spacing:4px;text-transform:uppercase;opacity:0;animation:nameIn .8s ease 1.2s forwards}
+.intro-dots{display:flex;gap:10px;height:18px;align-items:center;margin-top:6px}
+.intro-dots i{width:11px;height:11px;border-radius:50%;background:var(--g);display:block;box-shadow:0 0 14px var(--g);animation:dotBounce 1s ease-in-out infinite}
 .intro-dots i:nth-child(2){animation-delay:.15s}.intro-dots i:nth-child(3){animation-delay:.3s}
-@keyframes dotBounce{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-8px);opacity:1}}
-@keyframes introOut{to{opacity:0;visibility:hidden}}
-#introFlash{position:fixed;inset:0;z-index:99;pointer-events:none;opacity:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.95) 50%,transparent 70%);transform:translateX(-130%)}
-body.intro-flash #introFlash{animation:lightSweep .7s ease forwards}
-@keyframes lightSweep{0%{opacity:0;transform:translateX(-130%)}30%{opacity:1}100%{opacity:0;transform:translateX(130%)}}
-/* Cuadros flotando y pegandose en su lugar */
-body.intro-lock .w>*{opacity:0;transform:translateY(60px) scale(.96)}
-body.intro-done .w>*{animation:settleFloat .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes dotBounce{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-9px);opacity:1}}
+#introFlash{position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 45%,#fff 0%,rgba(125,211,252,.9) 18%,rgba(56,189,248,.45) 42%,transparent 68%)}
+body.intro-flash #introFlash{animation:lightBurst .8s ease forwards}
+@keyframes lightBurst{0%{opacity:0;transform:scale(.7)}25%{opacity:1;transform:scale(1.05)}100%{opacity:0;transform:scale(1.35)}}
+#introRing{position:fixed;left:50%;top:45%;width:20px;height:20px;border:3px solid #7dd3fc;border-radius:50%;z-index:9998;pointer-events:none;opacity:0;transform:translate(-50%,-50%)}
+body.intro-flash #introRing{animation:ringOut .8s ease forwards}
+@keyframes ringOut{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(26)}}
+body.intro-lock .w>*{opacity:0;transform:translateY(70px) scale(.95)}
+body.intro-done .w>*{animation:settleFloat .9s cubic-bezier(.2,.8,.2,1) both}
 body.intro-done .w>*:nth-child(1){animation-delay:0s}
-body.intro-done .w>*:nth-child(2){animation-delay:.08s}
-body.intro-done .w>*:nth-child(3){animation-delay:.16s}
-body.intro-done .w>*:nth-child(4){animation-delay:.24s}
-body.intro-done .w>*:nth-child(5){animation-delay:.32s}
-@keyframes settleFloat{0%{opacity:0;transform:translateY(60px) scale(.96) rotate(-1deg)}60%{opacity:1;transform:translateY(-8px) scale(1.01) rotate(.4deg)}100%{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){#intro{display:none!important}body.intro-lock{overflow:auto}body.intro-lock .w>*{opacity:1;transform:none}}
+body.intro-done .w>*:nth-child(2){animation-delay:.1s}
+body.intro-done .w>*:nth-child(3){animation-delay:.2s}
+body.intro-done .w>*:nth-child(4){animation-delay:.3s}
+body.intro-done .w>*:nth-child(5){animation-delay:.4s}
+@keyframes settleFloat{0%{opacity:0;transform:translateY(70px) scale(.95) rotate(-1deg)}60%{opacity:1;transform:translateY(-10px) scale(1.015) rotate(.4deg)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#intro,#introFlash,#introRing{display:none!important}body.intro-lock{overflow:auto}body.intro-lock .w>*{opacity:1;transform:none}}
 </style>
 </head>
 <body class="intro-lock">
 <div id="intro" aria-hidden="true">
-  <div id="introLogo">
-    <span class="intro-piece crown" style="--x:-120px;--y:-80px;--r:-30deg;--d:.05s">👑</span>
-    <span class="intro-piece g" style="--x:-80px;--y:90px;--r:20deg;--d:.15s">S</span>
-    <span class="intro-piece" style="--x:90px;--y:-90px;--r:-20deg;--d:.25s">e</span>
-    <span class="intro-piece" style="--x:-100px;--y:60px;--r:25deg;--d:.35s">n</span>
-    <span class="intro-piece g" style="--x:110px;--y:70px;--r:-25deg;--d:.45s">s</span>
-    <span class="intro-piece" style="--x:-90px;--y:-70px;--r:15deg;--d:.55s">i</span>
-    <span class="intro-piece crown" style="--x:120px;--y:-60px;--r:30deg;--d:.65s">✂️</span>
-    <span class="intro-piece g" style="--x:80px;--y:100px;--r:-15deg;--d:.75s">K</span>
-    <span class="intro-piece" style="--x:-110px;--y:80px;--r:20deg;--d:.85s">i</span>
-    <span class="intro-piece" style="--x:100px;--y:-100px;--r:-20deg;--d:.95s">n</span>
-    <span class="intro-piece g" style="--x:-70px;--y:110px;--r:25deg;--d:1.05s">g</span>
+  <div id="introStage">
+    <div id="introGlow"></div>
+    <img id="introLogo" src="logo-sensi-king.jpg" alt="">
+    <div class="intro-orbit">
+      <span class="intro-bit" style="--fx:-160px;--fy:-140px;--fr:-40deg;--tx:-128px;--ty:-108px;animation-delay:.15s"><i>👑</i></span>
+      <span class="intro-bit" style="--fx:170px;--fy:-120px;--fr:35deg;--tx:128px;--ty:-100px;animation-delay:.3s"><i>✂️</i></span>
+      <span class="intro-bit" style="--fx:-180px;--fy:130px;--fr:30deg;--tx:-132px;--ty:104px;animation-delay:.45s"><i>💈</i></span>
+      <span class="intro-bit" style="--fx:160px;--fy:150px;--fr:-30deg;--tx:124px;--ty:112px;animation-delay:.6s"><i>⭐</i></span>
+      <span class="intro-bit" style="--fx:0px;--fy:-190px;--fr:20deg;--tx:0px;--ty:-138px;animation-delay:.75s"><i>✨</i></span>
+    </div>
   </div>
-  <div id="introSub">Barbería Sensi King</div>
+  <div id="introName">Sensi <b>King</b></div>
+  <div id="introSub">Barbería · Cortes a tu gusto</div>
   <div class="intro-dots"><i></i><i></i><i></i></div>
 </div>
 <div id="introFlash" aria-hidden="true"></div>
+<div id="introRing" aria-hidden="true"></div>
+
 
 <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
 <canvas id="fx"></canvas>
@@ -672,20 +683,22 @@ $("loginFromEntry").addEventListener("click",()=>{
 });
 
 
-/* ===== INTRO: piezas -> se arman -> destello de luz -> se puede usar ===== */
+
+/* ===== INTRO V2: logo flotante estilo Apple, piezas que se arman, destello ===== */
 (function(){
   var intro=document.getElementById("intro");
   if(!intro)return;
+  var done=false;
   function terminar(){
+    if(done)return; done=true;
     document.body.classList.remove("intro-lock");
     document.body.classList.add("intro-done");
-    setTimeout(function(){ if(intro) intro.style.display="none"; },600);
+    setTimeout(function(){ if(intro) intro.style.display="none"; },500);
   }
   if(matchMedia("(prefers-reduced-motion: reduce)").matches){ terminar(); return; }
-  setTimeout(function(){ document.body.classList.add("intro-flash"); },1150);
-  setTimeout(terminar,1550);
-  /* Seguridad: si algo falla, nunca dejar la web bloqueada */
-  setTimeout(terminar,3200);
+  setTimeout(function(){ document.body.classList.add("intro-flash"); },2100);
+  setTimeout(terminar,2800);
+  setTimeout(terminar,4500);
 })();
 
 render();
