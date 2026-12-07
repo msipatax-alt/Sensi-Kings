@@ -196,9 +196,56 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--g);outline-offset:2
 @keyframes salaFloat{0%,100%{translate:0 -6px}50%{translate:0 8px}}
 .sala-music-bar{position:sticky;top:0;z-index:5;display:flex;justify-content:flex-end;margin:-6px -4px 10px}
 .sala-music-btn{background:#0b0f11;color:#fff;border:1px solid #38bdf8;border-radius:99px;padding:9px 16px;font-weight:700;cursor:pointer;box-shadow:0 0 14px #38bdf866}
-.sala-music-btn.off{opacity:.65}</style>
+.sala-music-btn.off{opacity:.65}
+/* ===== INTRO tipo logo Apple: piezas flotando, se arman, destello de luz ===== */
+body.intro-lock{overflow:hidden}
+#intro{position:fixed;inset:0;z-index:100;background:#07090a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;animation:introOut .5s ease 2.4s forwards}
+#introLogo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;max-width:92vw}
+.intro-piece{display:inline-block;font-weight:800;font-size:clamp(38px,11vw,72px);line-height:1;opacity:0;transform:translate(var(--x,0px),var(--y,0px)) rotate(var(--r,0deg)) scale(.6);filter:drop-shadow(0 0 18px #38bdf8aa);animation:pieceIn .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,0s)}
+.intro-piece.g{color:var(--g)}
+.intro-piece.crown{font-size:clamp(30px,9vw,56px)}
+@keyframes pieceIn{0%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.6)}55%{opacity:1;transform:translate(calc(var(--x)*.15),calc(var(--y)*.15)) rotate(calc(var(--r)*.2)) scale(1.06)}100%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}}
+#introSub{color:var(--mut);font-size:14px;letter-spacing:3px;text-transform:uppercase;opacity:0;animation:pieceIn .7s ease .9s forwards}
+.intro-dots{display:flex;gap:10px;height:18px;align-items:center}
+.intro-dots i{width:10px;height:10px;border-radius:50%;background:var(--g);display:block;box-shadow:0 0 12px var(--g);animation:dotBounce 1s ease-in-out infinite}
+.intro-dots i:nth-child(2){animation-delay:.15s}.intro-dots i:nth-child(3){animation-delay:.3s}
+@keyframes dotBounce{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-8px);opacity:1}}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+#introFlash{position:fixed;inset:0;z-index:99;pointer-events:none;opacity:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.95) 50%,transparent 70%);transform:translateX(-130%)}
+body.intro-flash #introFlash{animation:lightSweep .7s ease forwards}
+@keyframes lightSweep{0%{opacity:0;transform:translateX(-130%)}30%{opacity:1}100%{opacity:0;transform:translateX(130%)}}
+/* Cuadros flotando y pegandose en su lugar */
+body.intro-lock .w>*{opacity:0;transform:translateY(60px) scale(.96)}
+body.intro-done .w>*{animation:settleFloat .8s cubic-bezier(.2,.8,.2,1) both}
+body.intro-done .w>*:nth-child(1){animation-delay:0s}
+body.intro-done .w>*:nth-child(2){animation-delay:.08s}
+body.intro-done .w>*:nth-child(3){animation-delay:.16s}
+body.intro-done .w>*:nth-child(4){animation-delay:.24s}
+body.intro-done .w>*:nth-child(5){animation-delay:.32s}
+@keyframes settleFloat{0%{opacity:0;transform:translateY(60px) scale(.96) rotate(-1deg)}60%{opacity:1;transform:translateY(-8px) scale(1.01) rotate(.4deg)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#intro{display:none!important}body.intro-lock{overflow:auto}body.intro-lock .w>*{opacity:1;transform:none}}
+</style>
 </head>
-<body>
+<body class="intro-lock">
+<div id="intro" aria-hidden="true">
+  <div id="introLogo">
+    <span class="intro-piece crown" style="--x:-120px;--y:-80px;--r:-30deg;--d:.05s">👑</span>
+    <span class="intro-piece g" style="--x:-80px;--y:90px;--r:20deg;--d:.15s">S</span>
+    <span class="intro-piece" style="--x:90px;--y:-90px;--r:-20deg;--d:.25s">e</span>
+    <span class="intro-piece" style="--x:-100px;--y:60px;--r:25deg;--d:.35s">n</span>
+    <span class="intro-piece g" style="--x:110px;--y:70px;--r:-25deg;--d:.45s">s</span>
+    <span class="intro-piece" style="--x:-90px;--y:-70px;--r:15deg;--d:.55s">i</span>
+    <span class="intro-piece crown" style="--x:120px;--y:-60px;--r:30deg;--d:.65s">✂️</span>
+    <span class="intro-piece g" style="--x:80px;--y:100px;--r:-15deg;--d:.75s">K</span>
+    <span class="intro-piece" style="--x:-110px;--y:80px;--r:20deg;--d:.85s">i</span>
+    <span class="intro-piece" style="--x:100px;--y:-100px;--r:-20deg;--d:.95s">n</span>
+    <span class="intro-piece g" style="--x:-70px;--y:110px;--r:25deg;--d:1.05s">g</span>
+  </div>
+  <div id="introSub">Barbería Sensi King</div>
+  <div class="intro-dots"><i></i><i></i><i></i></div>
+</div>
+<div id="introFlash" aria-hidden="true"></div>
+
 <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
 <canvas id="fx"></canvas>
 <div id="flo"></div>
@@ -265,6 +312,9 @@ firebase.initializeApp({
 });
 const auth=firebase.auth(),db=firebase.firestore();
 const ADMIN="msipatax@gmail.com",WA="51992864467";
+const ADMIN_EMAILS=[ADMIN,"mcipatax@gmail.com","mcipatax.com"];
+function esAdminEmail(em){return ADMIN_EMAILS.includes(String(em||"").trim().toLowerCase())}
+function esAdmin(em,ver){return esAdminEmail(em)&&!!ver;}
 const SV=[
   ["Corte clásico",15],
   ["Corte degradado (fade)",20],
@@ -314,7 +364,7 @@ async function notify(title,msg){
 
 let recEmail="",recUid="",recStep=1,recDoc=null;
 let user=null,isAdmin=false,tab="res",mode="login";
-const S={svc:0,date:today(),hour:null,taken:{},mine:[],adm:[],sales:[],adate:today(),msg:"",err:false,wal:""};
+const S={svc:0,date:today(),hour:null,taken:{},mine:[],adm:[],sales:[],adate:today(),msg:"",err:false,wal:"",hist:[],histSales:[],histBookings:[],histFiltro:"todo"};
 
 function say(m,e){S.msg=m;S.err=!!e}
 function errTxt(e){
@@ -334,11 +384,11 @@ function startAuthStateListener(){
     user=u;
     document.body.classList.toggle("signed-in",!!u);
     if(u)document.body.classList.remove("login-open");
-    isAdmin=!!u&&u.email===ADMIN&&u.emailVerified;
+    isAdmin=esAdmin(u&&u.email,u&&u.emailVerified);
     if(u){
       await u.reload().catch(()=>{});
       user=auth.currentUser;
-      isAdmin=!!user&&user.email===ADMIN&&user.emailVerified;
+      isAdmin=esAdmin(user&&user.email,user&&user.emailVerified);
     }
     say("");
     render();
@@ -386,11 +436,11 @@ function render(){
       <button class="btn dashboard-action" type="button" data-a="goBook">✂️ Agendar cita</button>
     </div>
   </section>
-  <div class="tabs"><button class="tab ${tab==="res"?"on":""}" data-t="res">Reservar</button><button class="tab ${tab==="mis"?"on":""}" data-t="mis">Mis citas</button>${isAdmin?`<button class="tab ${tab==="adm"?"on":""}" data-t="adm">Agenda</button><button class="tab ${tab==="ven"?"on":""}" data-t="ven">Ventas</button>`:""}</div>`;
-  if(user.email===ADMIN&&!user.emailVerified)h+=`<div class="card"><b>Verifica tu correo de administrador · Barbería Sensi King</b><p class="mut">Te enviamos un mensaje a ${esc(user.email)}. Ábrelo, toca el enlace y luego pulsa el botón.</p><button class="btn s" data-a="ver">Ya verifiqué</button> <button class="btn o s" data-a="resend">Reenviar correo</button></div>`;
+  <div class="tabs"><button class="tab ${tab==="res"?"on":""}" data-t="res">Reservar</button><button class="tab ${tab==="mis"?"on":""}" data-t="mis">Mis citas</button>${isAdmin?`<button class="tab ${tab==="adm"?"on":""}" data-t="adm">Agenda</button><button class="tab ${tab==="ven"?"on":""}" data-t="ven">Ventas</button><button class="tab ${tab==="his"?"on":""}" data-t="his">Historial</button>`:""}</div>`;
+  if(esAdminEmail(user.email)&&!user.emailVerified)h+=`<div class="card"><b>Verifica tu correo de administrador · Barbería Sensi King</b><p class="mut">Te enviamos un mensaje a ${esc(user.email)}. Ábrelo, toca el enlace y luego pulsa el botón.</p><button class="btn s" data-a="ver">Ya verifiqué</button> <button class="btn o s" data-a="resend">Reenviar correo</button></div>`;
   if(S.wal&&tab==="mis")h+=`<div class="card"><b>Último paso: avisa a Barbería Sensi King</b><p class="mut">Toca el botón y luego <b>Enviar</b> en WhatsApp para que el barbero reciba tu cita al instante.</p><div class="aviso-wa"><a class="btn" href="${esc(S.wal)}" target="_blank" rel="noopener">Enviar aviso por WhatsApp</a><button class="btn o s" data-a="xwa">Cerrar</button></div></div>`;
   h+=`<div class="msg ${S.err?"e":""}">${esc(S.msg)}</div>`;
-  if(tab==="res")h+=viewRes();else if(tab==="mis")h+=viewMis();else if(tab==="adm"&&isAdmin)h+=viewAdm();else if(tab==="ven"&&isAdmin)h+=viewVen();
+  if(tab==="res")h+=viewRes();else if(tab==="mis")h+=viewMis();else if(tab==="adm"&&isAdmin)h+=viewAdm();else if(tab==="ven"&&isAdmin)h+=viewVen();else if(tab==="his"&&isAdmin)h+=viewHist();
   a.innerHTML=h;
 }
 
@@ -442,6 +492,73 @@ async function loadSales(){
   try{const q=await db.collection("sales").orderBy("ts","desc").limit(50).get();S.sales=q.docs.map(d=>({id:d.id,...d.data()}))}catch(e){say(errTxt(e),1)}
   render();
 }
+
+/* ===== HISTORIAL SOLO ADMIN: movimientos, ventas, citas hechas y anuladas ===== */
+async function logMovimiento(tipo,detalle,monto){
+  try{
+    await db.collection("movimientos").add({tipo:tipo,detalle:detalle||"",monto:Number(monto)||0,fecha:today(),por:(user&&user.email)||"",nombre:(user&&user.displayName)||"",ts:firebase.firestore.FieldValue.serverTimestamp()});
+  }catch(e){/* Si las reglas no permiten escribir, el resto sigue funcionando */}
+}
+function histFecha(m){
+  try{
+    if(m.ts&&m.ts.toDate)return fechaHoraLima(m.ts.toDate());
+    if(m.ts&&m.ts.seconds)return fechaHoraLima(new Date(m.ts.seconds*1000));
+  }catch(e){}
+  return m.fecha?fechaLima(m.fecha):"";
+}
+function histEtiqueta(tipo){
+  if(tipo==="venta")return "🛒 Venta";
+  if(tipo==="cita_hecha")return "✅ Cita hecha";
+  if(tipo==="cita_anulada")return "❌ Cita anulada";
+  if(tipo==="venta_eliminada")return "🗑️ Venta eliminada";
+  return "• Movimiento";
+}
+async function loadHist(){
+  if(!isAdmin)return;
+  try{
+    const q=await db.collection("movimientos").orderBy("ts","desc").limit(200).get();
+    S.hist=q.docs.map(d=>({id:d.id,...d.data()}));
+  }catch(e){S.hist=[]}
+  try{
+    const q2=await db.collection("sales").orderBy("ts","desc").limit(100).get();
+    S.histSales=q2.docs.map(d=>({id:d.id,...d.data()}));
+  }catch(e){S.histSales=S.sales||[]}
+  try{
+    const q3=await db.collection("bookings").orderBy("ts","desc").limit(100).get();
+    S.histBookings=q3.docs.map(d=>({id:d.id,...d.data()}));
+  }catch(e){S.histBookings=[]}
+  render();
+}
+function viewHist(){
+  if(!isAdmin)return "";
+  const mov=S.hist||[];
+  const ventasMov=mov.filter(m=>m.tipo==="venta");
+  const hechas=mov.filter(m=>m.tipo==="cita_hecha");
+  const anuladas=mov.filter(m=>m.tipo==="cita_anulada");
+  const ventasElim=mov.filter(m=>m.tipo==="venta_eliminada");
+  const totalVentas=(S.histSales||[]).reduce((a,x)=>a+(Number(x.qty)||1)*(Number(x.price)||0),0);
+  const totalHechas=S.histBookings.length;
+  const filt=S.histFiltro||"todo";
+  let lista=mov;
+  if(filt==="venta")lista=ventasMov;
+  else if(filt==="cita_hecha")lista=hechas;
+  else if(filt==="cita_anulada")lista=anuladas;
+  else if(filt==="venta_eliminada")lista=ventasElim;
+  const filtros=[["todo","Todo"],["venta","Ventas"],["cita_hecha","Citas hechas"],["cita_anulada","Citas anuladas"],["venta_eliminada","Ventas eliminadas"]];
+  return `<div class="card"><h2>Historial · Solo tú</h2><p class="mut">Movimientos de Barbería Sensi King. Solo se muestra con tu correo de administrador. Los demás clientes nunca ven esta pestaña.</p>
+  <div class="grid">
+    <div class="card" style="margin:0"><b>Total ventas</b><div class="tot">S/ ${totalVentas.toFixed(2)}</div><small class="mut">${(S.histSales||[]).length} ventas registradas</small></div>
+    <div class="card" style="margin:0"><b>Citas hechas</b><div class="tot">${hechas.length||totalHechas}</div><small class="mut">Registradas en el historial</small></div>
+    <div class="card" style="margin:0"><b>Citas anuladas</b><div class="tot">${anuladas.length}</div><small class="mut">Quedan guardadas, no se borran del historial</small></div>
+    <div class="card" style="margin:0"><b>Ventas eliminadas</b><div class="tot">${ventasElim.length}</div><small class="mut">También quedan en el historial</small></div>
+  </div>
+  <div class="tabs">${filtros.map(f=>`<button class="tab ${filt===f[0]?"on":""}" data-a="histFiltro" data-f="${f[0]}">${f[1]}</button>`).join("")}</div>
+  ${lista.length?lista.map(m=>`<div class="row"><div><b>${histEtiqueta(m.tipo)}</b><small>${esc(m.detalle||"")} · ${esc(histFecha(m))}${m.por?` · ${esc(m.por)}`:""}</small></div><div><b>${m.monto?("S/ "+Number(m.monto).toFixed(2)):""}</b></div></div>`).join(""):'<p class="mut">Aún no hay movimientos en este filtro. Desde ahora, cada venta, cita y anulación se guarda aquí automáticamente. Las ventas y citas de antes aparecen en las pestañas Ventas y Agenda.</p>'}
+  <p><button class="btn o s" data-a="csvh">Exportar historial (CSV)</button></p></div>
+  <div class="card"><h2>Productos vendidos</h2>${(S.histSales||[]).length?(S.histSales||[]).map(x=>`<div class="row"><div>${esc(x.product)} × ${x.qty}<small>${esc(x.client||"Sin cliente")} · ${esc(x.date||"")}</small></div><div><b>S/ ${((Number(x.qty)||1)*(Number(x.price)||0)).toFixed(2)}</b></div></div>`).join(""):'<p class="mut">Sin ventas todavía.</p>'}</div>
+  <div class="card"><h2>Citas registradas</h2>${(S.histBookings||[]).length?(S.histBookings||[]).map(b=>`<div class="row"><div><b>${esc(b.date||"")} · ${hlabel(b.hour)}</b> · ${esc(b.name||"")}<small>${esc(b.service||"")} · S/ ${b.price||0} · ${esc(b.phone||"")}</small></div></div>`).join(""):'<p class="mut">Sin citas registradas.</p>'}</div>`;
+}
+
 function csv(name,rows){
   const t=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\n");
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+t],{type:"text/csv"}));a.download=name;a.click();
@@ -449,7 +566,7 @@ function csv(name,rows){
 async function cancelB(id){
   if(!confirm("¿Cancelar esta cita en Barbería Sensi King?"))return;
   const bk=S.mine.find(x=>x.id===id)||S.adm.find(x=>x.id===id)||{};
-  try{const b=db.batch();b.delete(db.doc("bookings/"+id));b.delete(db.doc("slots/"+id));await b.commit();say("Cita cancelada en Barbería Sensi King.");
+  try{await logMovimiento("cita_anulada",((bk.service||"Cita")+" · "+fechaLima(bk.date||id.split("_")[0])+" · "+hlabel(Number.isFinite(+bk.hour)?+bk.hour:+id.split("_")[1])+" · "+(bk.name||"")+" · "+(bk.phone||"")),(bk.price||0));const b=db.batch();b.delete(db.doc("bookings/"+id));b.delete(db.doc("slots/"+id));await b.commit();say("Cita cancelada en Barbería Sensi King.");
   const cancelAt=fechaHoraLima(new Date());
   const sent=await notify("CITA CANCELADA | SENSI KING",
     "✂️ BARBERÍA SENSI KING\n\n"+
@@ -463,7 +580,7 @@ async function cancelB(id){
 
 document.addEventListener("click",async e=>{
   const t=e.target.closest("[data-t],[data-h],[data-a]");if(!t)return;
-  if(t.dataset.t){tab=t.dataset.t;say("");if(tab==="mis")loadMine();else if(tab==="adm")loadAdm();else if(tab==="ven")loadSales();else render();return}
+  if(t.dataset.t){tab=t.dataset.t;say("");if(tab==="mis")loadMine();else if(tab==="adm")loadAdm();else if(tab==="ven")loadSales();else if(tab==="his"&&isAdmin)loadHist();else render();return}
   if(t.dataset.h){S.hour=+t.dataset.h;render();return}
   const a=t.dataset.a;
   try{
@@ -488,7 +605,7 @@ document.addEventListener("click",async e=>{
   else if(a==="pregCambiar"){const npw=$("npw")?$("npw").value:"",cpw=$("cpw")?$("cpw").value:"";if(!recDoc||!recDoc.security){say("Primero busca tu correo.",1);render();return}const ok=normResp($("aq1")?$("aq1").value:"")===recDoc.security.pet&&normResp($("aq2")?$("aq2").value:"")===recDoc.security.food&&normResp($("aq3")?$("aq3").value:"")===recDoc.security.singer&&normResp($("aq4")?$("aq4").value:"")===recDoc.security.sport;if(!ok){say("Alguna respuesta no coincide con la que pusiste al registrarte. Inténtalo de nuevo.",1);render();return}if(npw.length<6){say("La contraseña nueva debe tener al menos 6 caracteres.",1);render();return}if(npw!==cpw){say("Las contraseñas nuevas no coinciden.",1);render();return}await auth.sendPasswordResetEmail(recEmail);mode="login";recStep=1;say("¡Respuestas correctas! Te enviamos un correo a "+recEmail+" para poner tu contraseña nueva. Ábrelo y luego inicia sesión.");render()}
   else if(a==="reset"){const em=$("re").value.trim();if(!em){say("Escribe tu correo arriba.",1);render();return}await auth.sendPasswordResetEmail(em);say("Te enviamos un correo para restablecer tu contraseña en Barbería Sensi King.");render()}
   else if(a==="out"){await auth.signOut();tab="res"}
-  else if(a==="ver"){await user.reload();await user.getIdToken(true);user=auth.currentUser;isAdmin=!!user&&user.email===ADMIN&&user.emailVerified;say(isAdmin?"Administrador de Barbería Sensi King activado.":"Tu correo aún no está verificado.",!isAdmin);render()}
+  else if(a==="ver"){await user.reload();await user.getIdToken(true);user=auth.currentUser;isAdmin=esAdmin(user&&user.email,user&&user.emailVerified);say(isAdmin?"Administrador de Barbería Sensi King activado.":"Tu correo aún no está verificado.",!isAdmin);render()}
   else if(a==="resend"){await user.sendEmailVerification();say("Correo de verificación reenviado.");render()}
   else if(a==="book"){
     const s=SV[S.svc],h=S.hour,id=S.date+"_"+pad(h);
@@ -496,7 +613,7 @@ document.addEventListener("click",async e=>{
     const b=db.batch();
     b.set(db.doc("bookings/"+id),{uid:user.uid,name:user.displayName||"",phone:p,email:user.email,service:s[0],price:s[1],date:S.date,hour:h,ts:firebase.firestore.FieldValue.serverTimestamp()});
     b.set(db.doc("slots/"+id),{uid:user.uid,date:S.date,hour:h});
-    await b.commit();S.hour=null;
+    await b.commit();S.hour=null;await logMovimiento("cita_hecha",(s[0]+" · "+fechaLima(S.date)+" · "+hlabel(h)+" · "+(user.displayName||user.email)),s[1]);
     const reservaRegistradaEn=fechaHoraLima(new Date());
     S.wal="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola quiero reservar mi cita con "+s[0]+" a S/ "+s[1]+" el "+fechaLima(S.date)+" a las "+hlabel(h)+".");
     const avisoEnviado=await notify("✂️ NUEVA RESERVA | SENSI KING",
@@ -520,12 +637,12 @@ document.addEventListener("click",async e=>{
   else if(a==="sale"){
     const p=$("vp").value.trim(),q=+$("vq").value,r=+$("vr").value;
     if(!p||q<1||$("vr").value===""||r<0){say("Completa producto, cantidad y precio.",1);render();return}
-    await db.collection("sales").add({product:p,qty:q,price:r,client:$("vc").value.trim(),date:today(),ts:firebase.firestore.FieldValue.serverTimestamp()});
+    await db.collection("sales").add({product:p,qty:q,price:r,client:$("vc").value.trim(),date:today(),ts:firebase.firestore.FieldValue.serverTimestamp()});await logMovimiento("venta",(p+" × "+q+" · "+($("vc").value.trim()||"Sin cliente")),q*r);
     say("Venta guardada en Barbería Sensi King.");await loadSales();
   }
-  else if(a==="dsale"){if(confirm("¿Eliminar este registro de venta de Barbería Sensi King?")){await db.doc("sales/"+t.dataset.id).delete();await loadSales()}}
+  else if(a==="dsale"){if(confirm("¿Eliminar este registro de venta de Barbería Sensi King?")){const sv=(S.sales||[]).find(x=>x.id===t.dataset.id)||{};await logMovimiento("venta_eliminada",((sv.product||"Venta")+" × "+(sv.qty||1)+" · "+(sv.client||"Sin cliente")),((Number(sv.qty)||1)*(Number(sv.price)||0)));await db.doc("sales/"+t.dataset.id).delete();await loadSales()}}
   else if(a==="csvb")csv("agenda-"+S.adate+".csv",[["Hora","Cliente","Celular","Servicio","Precio"],...S.adm.map(b=>[hlabel(b.hour),b.name,b.phone,b.service,b.price])]);
-  else if(a==="csvv")csv("ventas.csv",[["Fecha","Producto","Cantidad","Precio","Cliente"],...S.sales.map(s=>[s.date,s.product,s.qty,s.price,s.client])]);
+  else if(a==="histFiltro"){S.histFiltro=t.dataset.f||"todo";render()}else if(a==="csvh")csv("historial-sensi-king.csv",[["Fecha","Tipo","Detalle","Monto","Por"],...S.hist.map(m=>[histFecha(m),m.tipo,m.detalle,m.monto,m.por])]);else if(a==="csvv")csv("ventas.csv",[["Fecha","Producto","Cantidad","Precio","Cliente"],...S.sales.map(s=>[s.date,s.product,s.qty,s.price,s.client])]);
   }catch(err){say(errTxt(err),1);render()}
 });
 
@@ -553,6 +670,23 @@ $("loginFromEntry").addEventListener("click",()=>{
   mode="login";say("");render();
   setTimeout(()=>$("app").scrollIntoView({behavior:"smooth",block:"start"}),60);
 });
+
+
+/* ===== INTRO: piezas -> se arman -> destello de luz -> se puede usar ===== */
+(function(){
+  var intro=document.getElementById("intro");
+  if(!intro)return;
+  function terminar(){
+    document.body.classList.remove("intro-lock");
+    document.body.classList.add("intro-done");
+    setTimeout(function(){ if(intro) intro.style.display="none"; },600);
+  }
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){ terminar(); return; }
+  setTimeout(function(){ document.body.classList.add("intro-flash"); },1150);
+  setTimeout(terminar,1550);
+  /* Seguridad: si algo falla, nunca dejar la web bloqueada */
+  setTimeout(terminar,3200);
+})();
 
 render();
 
